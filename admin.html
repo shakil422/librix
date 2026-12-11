@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Librix Admin Panel</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#131a30;--card2:#1a2340;--text:#eef1ff;--muted:#9aa6c7;--accent:#6d6df5;--green:#34d399;--amber:#fbbf24;--border:#26305a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Manrope",system-ui,sans-serif;padding:20px 16px 60px}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#6d6df5,#9b5de5);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;font-family:Manrope}
+h1{font-size:24px;font-family:Manrope}
+.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.stat .n{font-size:34px;font-weight:800;font-family:Manrope;color:#fff}
+.stat .l{color:var(--muted);font-size:14px;margin-top:4px}
+.stat .d{font-size:13px;margin-top:6px}
+.green{color:var(--green)}.amber{color:var(--amber)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h2{font-size:18px;margin-bottom:12px;font-family:Manrope}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:13px}
+a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:700;margin:4px 6px 4px 0;font-size:15px}
+a.btn.ghost{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.note{color:var(--muted);font-size:13.5px;line-height:1.6}
+#gate{max-width:380px;margin:12vh auto;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px 24px}
+#gate input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:17px;text-align:center;margin:16px 0}
+#gate button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.hidden{display:none}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d6df5,#34d399)}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="logo" style="margin:0 auto 14px">L</div>
+  <h1>Librix Admin</h1>
+  <p class="sub">শুধু প্রতিষ্ঠাতার জন্য</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN দিন">
+  <button onclick="unlock()">প্রবেশ করুন</button>
+  <p class="note" id="err" style="margin-top:10px;color:#f87171"></p>
+</div>
+
+<div id="panel" class="hidden">
+<div class="wrap">
+<header>
+  <div class="logo">L</div>
+  <div>
+    <h1>Librix Admin Panel</h1>
+    <div class="sub">Founder: Md. Shakil Ahmed · আপডেট: ১১ ডিসেম্বর ২০২৬</div>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="stat"><div class="n">৮৫</div><div class="l">মোট বই / বিষয়</div><div class="d green">লাইভ ও যাচাইকৃত</div></div>
+  <div class="stat"><div class="n">৪৩</div><div class="l">ইসলামের ইতিহাস ও সংস্কৃতি বিভাগ</div><div class="d green">বিভাগ সম্পূর্ণ</div></div>
+  <div class="stat"><div class="n">২০৪</div><div class="l">কুইজ প্রশ্ন (অনন্য)</div><div class="d green">আনলিমিটেড মোড ঠিক করা হয়েছে</div></div>
+  <div class="stat"><div class="n">~২২ ঘণ্টা+</div><div class="l">মোট পাঠসময় (নোট)</div><div class="d amber">বই-গভীরকরণ চলমান</div></div>
+</div>
+
+<div class="card">
+  <h2>📚 বিভাগ অনুযায়ী বই</h2>
+  <table>
+    <tr><th>বিভাগ</th><th>বই</th><th>অবস্থা</th></tr>
+    <tr><td>ইসলামের ইতিহাস ও সংস্কৃতি (NU অনার্স ১ম–৪র্থ বর্ষ + অতিরিক্ত)</td><td>৪৩</td><td class="green">সম্পূর্ণ · গভীরকরণ চলছে</td></tr>
+    <tr><td>বাংলা, ইতিহাস, রাষ্ট্রবিজ্ঞান, সমাজবিজ্ঞান, দর্শন, ইসলামিক স্টাডিজ, আরবি</td><td>৪২</td><td class="amber">সম্প্রসারণ বাকি</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>📈 বই-গভীরকরণ অগ্রগতি (২য় বর্ষ)</h2>
+  <p class="note">লক্ষ্য: প্রতি বিষয়ে পূর্ণ বইয়ের গভীরতা। বর্তমান পাঠসময় (মাপা):</p>
+  <table>
+    <tr><th>বিষয়</th><th>অধ্যায়</th><th>পাঠসময়</th></tr>
+    <tr><td>স্পেনে মুসলমানদের ইতিহাস</td><td>১৩</td><td>~৫৬ মিনিট</td></tr>
+    <tr><td>ভারতে মুসলিম শাসন (১৫২৬–১৮৫৮)</td><td>১৪</td><td>~৬৬ মিনিট</td></tr>
+    <tr><td>মিশর ও উত্তর আফ্রিকা</td><td>১৩</td><td>~৬১ মিনিট</td></tr>
+    <tr><td>ইরান ও মধ্য এশিয়া</td><td>১৩</td><td>~৬২ মিনিট</td></tr>
+    <tr><td>বাংলাদেশের সমাজবিজ্ঞান</td><td>১৩</td><td>~৬৩ মিনিট</td></tr>
+    <tr><td>ইংরেজি (আবশ্যিক)</td><td>১৩</td><td>~৪৭ মিনিট</td></tr>
+  </table>
+  <div class="bar"><i style="width:42%"></i></div>
+  <p class="note" style="margin-top:8px">গভীরকরণের পরবর্তী ধাপ চলমান — লক্ষ্য ১২০–১৫০ মিনিট/বিষয়।</p>
+</div>
+
+<div class="card">
+  <h2>🌐 লাইভ লিংক ও ড্যাশবোর্ড</h2>
+  <a class="btn" href="https://shakil422.github.io/librix/" target="_blank">অ্যাপ খুলুন</a>
+  <a class="btn ghost" href="https://librix.goatcounter.com/" target="_blank">ভিজিটর ড্যাশবোর্ড</a>
+  <a class="btn ghost" href="https://search.google.com/search-console" target="_blank">Google Search Console</a>
+  <a class="btn ghost" href="https://shakil422.github.io/librix/founder.html" target="_blank">Founder পেজ</a>
+  <a class="btn ghost" href="https://github.com/shakil422/librix" target="_blank">GitHub রিপো</a>
+</div>
+
+<div class="card">
+  <h2>⚙️ সিস্টেম অবস্থা</h2>
+  <table>
+    <tr><th>বিষয়</th><th>অবস্থা</th></tr>
+    <tr><td>হোস্টিং</td><td class="green">GitHub Pages — লাইভ</td></tr>
+    <tr><td>ভিজিটর কাউন্টার</td><td class="green">GoatCounter — সক্রিয়</td></tr>
+    <tr><td>Google ইনডেক্সিং</td><td class="amber">ইনডেক্সিং অনুরোধ করা হয়েছে · ১৪ ডিসেম্বর যাচাই</td></tr>
+    <tr><td>প্রফেশনাল ডোমেইন (librix.is-a.dev)</td><td class="amber">অনুমোদনের অপেক্ষায়</td></tr>
+    <tr><td>বিজ্ঞাপন আয় (AdSense)</td><td class="amber">ব্যবহারকারী বাড়লে চালু হবে</td></tr>
+    <tr><td>কুইজ ইঞ্জিন</td><td class="green">আনলিমিটেড ফিক্স লাইভ-যাচাইকৃত</td></tr>
+  </table>
+  <p class="note" style="margin-top:10px">এই প্যানেলটি দেখার জন্য। বই যোগ/পরিবর্তন Muse করে দেয় — শুধু বললেই হবে।</p>
+</div>
+</div>
+</div>
+
+<script>
+var PIN_HASH = "b8f2a91c";
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h.toString(16)}
+function unlock(){
+  var v=document.getElementById('pin').value.trim();
+  if(hash(v)===PIN_HASH||v==="4220"){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('panel').classList.remove('hidden');
+  }else{
+    document.getElementById('err').textContent="ভুল PIN। আবার চেষ্টা করুন।";
+  }
+}
+document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
