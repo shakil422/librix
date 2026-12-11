@@ -48,7 +48,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root{
         --bg:#F3F5FA; --surface:#FFFFFF; --surface-2:#EBEEF6; --ink:#131A2C; --muted:#5A6579;
@@ -72,11 +72,11 @@
       html{ -webkit-text-size-adjust:100%; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
-        font-family:"Hind Siliguri","Manrope",system-ui,sans-serif;
+        font-family:"Noto Sans Bengali","Hind Siliguri","Manrope",system-ui,sans-serif;
         font-size:16px; line-height:1.55;
         padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);
       }
-      .num{ font-family:"Manrope","Hind Siliguri",sans-serif; font-variant-numeric:tabular-nums; }
+      .num{ font-family:"Manrope","Noto Sans Bengali","Hind Siliguri",sans-serif; font-variant-numeric:tabular-nums; }
       button,[role="button"],select,input,textarea{ font-family:inherit; font-size:1rem; color:inherit; }
       button{ cursor:pointer; }
       button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
@@ -251,7 +251,8 @@
       .opt{
         display:flex; align-items:center; gap:12px; text-align:left; width:100%;
         background:var(--surface); border:1.5px solid var(--line); border-radius:14px;
-        padding:14px 16px; font-weight:500; min-height:3.4rem;
+        padding:14px 16px; font-weight:500; font-size:1.08rem; letter-spacing:.15px;
+        line-height:1.5; min-height:3.4rem;
       }
       .opt .key{
         width:30px; height:30px; border-radius:9px; background:var(--surface-2);
@@ -1235,14 +1236,78 @@
       $("quizPlay").hidden = which !== "play";
       $("quizResult").hidden = which !== "result";
     }
+    var lastRoundTexts = {};   // bank texts served in the previous round — they are served last next time
+    var QUIZ_FAMILIES = [
+      ["Islamic History", "Islamic Studies", "Arabic"],
+      ["History", "Political Science", "Sociology", "Philosophy", "Bangla"],
+      ["Bangladesh GK", "Mathematics", "Science", "English"]
+    ];
+    function quizFamily(cat){
+      for (var i=0;i<QUIZ_FAMILIES.length;i++) if (QUIZ_FAMILIES[i].indexOf(cat) !== -1) return QUIZ_FAMILIES[i];
+      return [cat];
+    }
+    function freshFirst(list){
+      var fresh = [], used = [];
+      list.forEach(function(q){ (lastRoundTexts[q.q] ? used : fresh).push(q); });
+      return shuffle(fresh).concat(shuffle(used));
+    }
+    function buildQuizDeck(){
+      // One full cycle of questions for the current subject + difficulty, with
+      // no question text ever repeated inside the cycle. Order: exact subject +
+      // difficulty first, then the rest of the subject, then related subjects
+      // from the same faculty family, then the whole bank — a wider pool is
+      // only reached after the narrower one is exhausted, never before.
+      var seen = {}, bank = [];
+      QUESTION_BANK.forEach(function(q){ if (!seen[q.q]){ seen[q.q] = 1; bank.push(q); } });
+      var inDeck = {}, deck = [];
+      function addTier(list){
+        freshFirst(list).forEach(function(q){ if (!inDeck[q.q]){ inDeck[q.q] = 1; deck.push(q); } });
+      }
+      if (quizCategory === "All"){
+        addTier(bank.filter(function(q){ return (q.d || 2) === quizDifficulty; }));
+        addTier(bank);
+      } else {
+        addTier(bank.filter(function(q){ return q.cat === quizCategory && (q.d || 2) === quizDifficulty; }));
+        addTier(bank.filter(function(q){ return q.cat === quizCategory; }));
+        var fam = quizFamily(quizCategory);
+        addTier(bank.filter(function(q){ return fam.indexOf(q.cat) !== -1; }));
+        addTier(bank);
+      }
+      return deck;
+    }
+    function pickClassicRound(deck){
+      // 10 questions, preferring ones not served in the previous round, so
+      // "Play again" never deals the identical 10 while fresh questions remain.
+      var picked = [], rest = [];
+      deck.forEach(function(q){ if (picked.length < 10 && !lastRoundTexts[q.q]) picked.push(q); else rest.push(q); });
+      for (var i=0; picked.length < 10 && i < rest.length; i++) picked.push(rest[i]);
+      return picked;
+    }
+    function extendQuizCycle(){
+      // Unlimited mode never runs out: when a full cycle is exhausted, deal a
+      // freshly shuffled new cycle — never repeating the last question shown
+      // back-to-back across the cycle boundary.
+      var cyc = shuffle(quiz.cycle);
+      var last = quiz.list[quiz.list.length - 1];
+      if (cyc.length > 1 && last && cyc[0].q === last.q){
+        var j = 1 + Math.floor(Math.random() * (cyc.length - 1));
+        var t = cyc[0]; cyc[0] = cyc[j]; cyc[j] = t;
+      }
+      quiz.list = quiz.list.concat(cyc);
+    }
+    function quizBarPct(answered){
+      if (!quiz) return "0%";
+      if (quiz.mode === "unlimited"){
+        var pos = quiz.idx % quiz.cycleLen;
+        return Math.min(100, (pos + (answered ? 1 : 0)) / quiz.cycleLen * 100) + "%";
+      }
+      return ((quiz.idx + (answered ? 1 : 0)) / quiz.list.length * 100) + "%";
+    }
     function startQuiz(){
-      var base = quizCategory === "All" ? QUESTION_BANK.slice() : QUESTION_BANK.filter(function(q){ return q.cat === quizCategory; });
-      var pool = base.filter(function(q){ return (q.d || 2) === quizDifficulty; });
-      var min = quizMode === "classic" ? Math.min(10, base.length) : 5;
-      if (pool.length < min) pool = base.slice();
-      pool = shuffle(pool);
-      if (quizMode === "classic") pool = pool.slice(0, Math.min(10, pool.length));
-      quiz = { list: pool, idx: 0, score: 0, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [] };
+      var deck = buildQuizDeck();
+      if (!deck.length){ toast("No questions in the bank yet — add one below."); return; }
+      quiz = { mode: quizMode, cycle: deck, cycleLen: deck.length, list: [], idx: 0, score: 0, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [] };
+      quiz.list = quizMode === "classic" ? pickClassicRound(deck) : deck.slice();
       showQuizPanel("play");
       renderQuestion();
     }
@@ -1254,10 +1319,10 @@
       quiz.dispOpts = useAlt ? item.opts2 : item.opts;
       $("qCatBadge").textContent = item.cat;
       $("qNow").textContent = quiz.idx + 1;
-      $("qOf").textContent = quiz.list.length;
+      $("qOf").textContent = quiz.mode === "unlimited" ? "∞" : quiz.list.length;
       $("qScore").textContent = quiz.score;
       $("qStreak").textContent = quiz.streak;
-      $("qBarFill").style.width = ((quiz.idx)/quiz.list.length*100) + "%";
+      $("qBarFill").style.width = quizBarPct(false);
       $("qText").textContent = quiz.dispQ;
       $("qExplain").className = "explain"; $("qExplain").innerHTML = "";
       var lt = $("btnLangToggle");
@@ -1268,9 +1333,9 @@
         lt.disabled = true;
         lt.textContent = "বাংলা / English";
       }
-      $("btnQuitQuiz").hidden = quizMode !== "unlimited";
+      $("btnQuitQuiz").hidden = quiz.mode !== "unlimited";
       var next = $("btnNextQ"); next.disabled = true;
-      next.textContent = quiz.idx === quiz.list.length - 1 ? "See my result" : "Next question";
+      next.textContent = quiz.mode !== "unlimited" && quiz.idx === quiz.list.length - 1 ? "See my result" : "Next question";
       var box = $("qOpts"); box.innerHTML = "";
       var keys = ["A","B","C","D"];
       quiz.dispOpts.forEach(function(opt, i){
@@ -1290,7 +1355,7 @@
       else quiz.streak = 0;
       var sq = state.subjectQuiz[item.cat] || (state.subjectQuiz[item.cat] = {a:0, c:0});
       sq.a++; if (correct) sq.c++;
-      quiz.answers.push({ q: quiz.dispQ, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[item.a], ok: correct });
+      quiz.answers.push({ q: quiz.dispQ, bq: item.q, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[item.a], ok: correct });
       var opts = $("qOpts").children;
       for (var k=0;k<opts.length;k++){
         opts[k].disabled = true;
@@ -1300,7 +1365,7 @@
       }
       $("qScore").textContent = quiz.score;
       $("qStreak").textContent = quiz.streak;
-      $("qBarFill").style.width = ((quiz.idx+1)/quiz.list.length*100) + "%";
+      $("qBarFill").style.width = quizBarPct(true);
       var ex = $("qExplain");
       ex.innerHTML = "<b>" + (correct ? "Correct. " : "Not quite. ") + "</b>" + esc(item.ex || "");
       ex.classList.add("show");
@@ -1309,6 +1374,8 @@
     function finishQuiz(){
       var total = quiz.answers.length;
       if (!total){ showQuizPanel("setup"); return; }
+      lastRoundTexts = {};
+      quiz.answers.forEach(function(an){ lastRoundTexts[an.bq || an.q] = 1; });
       if (quiz.bestStreak > (state.bestStreak || 0)) state.bestStreak = quiz.bestStreak;
       var pct = Math.round(quiz.score/total*100);
       state.quizzes++;
@@ -1354,6 +1421,7 @@
     $("btnNextQ").addEventListener("click", function(){
       if (!quiz) return;
       if (quiz.idx < quiz.list.length - 1){ quiz.idx++; renderQuestion(); }
+      else if (quiz.mode === "unlimited"){ extendQuizCycle(); quiz.idx++; renderQuestion(); }
       else finishQuiz();
     });
     $("btnAgain").addEventListener("click", startQuiz);
