@@ -1306,7 +1306,7 @@
     function startQuiz(){
       var deck = buildQuizDeck();
       if (!deck.length){ toast("No questions in the bank yet — add one below."); return; }
-      quiz = { mode: quizMode, cycle: deck, cycleLen: deck.length, list: [], idx: 0, score: 0, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [] };
+      quiz = { mode: quizMode, cycle: deck, cycleLen: deck.length, list: [], idx: 0, score: 0, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [], order: null, orderIdx: -1, dispA: 0 };
       quiz.list = quizMode === "classic" ? pickClassicRound(deck) : deck.slice();
       showQuizPanel("play");
       renderQuestion();
@@ -1316,7 +1316,18 @@
       quiz.locked = false;
       var useAlt = !!(quiz.showAlt && item.q2 && item.opts2);
       quiz.dispQ = useAlt ? item.q2 : item.q;
-      quiz.dispOpts = useAlt ? item.opts2 : item.opts;
+      // Shuffle the options fresh for every question shown, so the correct
+      // answer lands uniformly in A/B/C/D (the bank itself is authored with
+      // most correct answers at B). The বাংলা/English toggle re-renders the
+      // same question index, so it keeps this same shuffled order and the
+      // translated options line up position-for-position.
+      if (quiz.orderIdx !== quiz.idx || !quiz.order || quiz.order.length !== item.opts.length){
+        quiz.order = shuffle(item.opts.map(function(_, i){ return i; }));
+        quiz.orderIdx = quiz.idx;
+      }
+      quiz.dispA = quiz.order.indexOf(item.a);
+      var baseOpts = useAlt ? item.opts2 : item.opts;
+      quiz.dispOpts = quiz.order.map(function(i){ return baseOpts[i]; });
       $("qCatBadge").textContent = item.cat;
       $("qNow").textContent = quiz.idx + 1;
       $("qOf").textContent = quiz.mode === "unlimited" ? "∞" : quiz.list.length;
@@ -1350,16 +1361,16 @@
       if (!quiz || quiz.locked) return;
       quiz.locked = true;
       var item = quiz.list[quiz.idx];
-      var correct = i === item.a;
+      var correct = i === quiz.dispA;
       if (correct){ quiz.score++; quiz.streak++; if (quiz.streak > quiz.bestStreak) quiz.bestStreak = quiz.streak; }
       else quiz.streak = 0;
       var sq = state.subjectQuiz[item.cat] || (state.subjectQuiz[item.cat] = {a:0, c:0});
       sq.a++; if (correct) sq.c++;
-      quiz.answers.push({ q: quiz.dispQ, bq: item.q, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[item.a], ok: correct });
+      quiz.answers.push({ q: quiz.dispQ, bq: item.q, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[quiz.dispA], ok: correct });
       var opts = $("qOpts").children;
       for (var k=0;k<opts.length;k++){
         opts[k].disabled = true;
-        if (k === item.a) opts[k].classList.add("correct");
+        if (k === quiz.dispA) opts[k].classList.add("correct");
         else if (k === i) opts[k].classList.add("wrong");
         else opts[k].classList.add("dim");
       }
