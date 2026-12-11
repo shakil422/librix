@@ -100,6 +100,25 @@ a.btn.ghost{background:var(--card2);border:1px solid var(--border);color:var(--t
 </div>
 
 <div class="card">
+  <h2>📖 নতুন বই যোগ করুন</h2>
+  <p class="note">বইয়ের তথ্য বসান, তারপর "তৈরি করুন" চাপুন। তৈরি লেখাটি কপি করে বা WhatsApp-এ পাঠিয়ে Muse-কে দিলে যাচাই করে অ্যাপে প্রকাশ করা হবে।</p>
+  <div style="display:grid;gap:10px;margin-top:12px">
+    <input id="bTitle" placeholder="বইয়ের নাম (বাংলা) — যেমন: মুঘল সাম্রাজ্যের পতন" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text)">
+    <input id="bTitleEn" placeholder="Book title (English) — e.g. Decline of the Mughal Empire" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text)">
+    <input id="bDept" placeholder="বিভাগ — যেমন: ইসলামের ইতিহাস ও সংস্কৃতি" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text)">
+    <input id="bYear" placeholder="বর্ষ — যেমন: অনার্স ২য় বর্ষ" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text)">
+    <div id="chapters"></div>
+    <button class="btn ghost" style="border:1px solid var(--border);background:var(--card2);color:var(--text);padding:11px;border-radius:12px;cursor:pointer;font-weight:700" onclick="addChapter()">+ অধ্যায় যোগ করুন</button>
+    <button style="background:var(--accent);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer" onclick="buildBook()">তৈরি করুন</button>
+    <textarea id="bOut" rows="8" readonly placeholder="তৈরি লেখা এখানে আসবে…" style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text)"></textarea>
+    <div>
+      <button class="btn" style="border:0;cursor:pointer" onclick="copyOut()">কপি করুন</button>
+      <a class="btn ghost" id="waBtn" href="#" target="_blank">WhatsApp-এ পাঠান</a>
+    </div>
+  </div>
+</div>
+
+<div class="card">
   <h2>⚙️ সিস্টেম অবস্থা</h2>
   <table>
     <tr><th>বিষয়</th><th>অবস্থা</th></tr>
@@ -128,6 +147,30 @@ function unlock(){
   }
 }
 document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+var chN=0;
+function addChapter(){
+  chN++;
+  var d=document.createElement('div');
+  d.style.cssText='border:1px solid var(--border);border-radius:12px;padding:12px;display:grid;gap:8px';
+  d.innerHTML='<b>অধ্যায় '+chN+'</b><input class="chT" placeholder="অধ্যায়ের নাম" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text)"><textarea class="chB" rows="5" placeholder="অধ্যায়ের লেখা (নিজের ভাষায় বিস্তারিত)" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text)"></textarea>';
+  document.getElementById('chapters').appendChild(d);
+}
+addChapter();
+function buildBook(){
+  var t=document.getElementById('bTitle').value.trim();
+  if(!t){alert('বইয়ের নাম দিন');return}
+  var out='📚 নতুন বই: '+t+'\nEnglish: '+document.getElementById('bTitleEn').value.trim()+'\nবিভাগ: '+document.getElementById('bDept').value.trim()+'\nবর্ষ: '+document.getElementById('bYear').value.trim()+'\n';
+  var ts=document.querySelectorAll('.chT'),bs=document.querySelectorAll('.chB');
+  for(var i=0;i<ts.length;i++){out+='\n— অধ্যায় '+(i+1)+': '+ts[i].value.trim()+'\n'+bs[i].value.trim()+'\n'}
+  out+='\n(এই লেখাটি Muse-কে পাঠান — যাচাই করে Librix-এ প্রকাশ করা হবে)';
+  document.getElementById('bOut').value=out;
+  document.getElementById('waBtn').href='https://wa.me/?text='+encodeURIComponent(out);
+}
+function copyOut(){
+  var o=document.getElementById('bOut');o.select();
+  if(navigator.clipboard){navigator.clipboard.writeText(o.value)}else{document.execCommand('copy')}
+  alert('কপি হয়েছে — এখন Muse-কে পাঠিয়ে দিন');
+}
 </script>
 </body>
 </html>
