@@ -4,8 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://librix.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
-    <link rel="icon" href="data:," />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://librix.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="manifest" href="assets/manifest.json" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1E3A8A" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081120" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Librix" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <title>Librix — Free Study App for Bangladeshi Students | SSC, HSC, Honours, Masters, Degree Notes, Quiz &amp; BCS</title>
     <meta name="description" content="Librix is a free study app for Bangladeshi university students: SSC, HSC, National University Honours, Masters and Degree chapter-wise Bengali notes (Islamic History, Bangla, History, Political Science and more), unlimited MCQ quiz, BCS preparation and progress tracking. জাতীয় বিশ্ববিদ্যালয়ের অনার্স শিক্ষার্থীদের জন্য ফ্রি স্টাডি অ্যাপ — অধ্যায়ভিত্তিক নোট, কুইজ ও BCS প্রস্তুতি।" />
     <meta name="keywords" content="Librix, free study app Bangladesh, NU Honours notes, National University Honours notes, chapter-wise Bengali notes, Islamic History notes, Bangla notes, History notes, Political Science notes, unlimited MCQ quiz, BCS preparation, study app for Bangladeshi students, জাতীয় বিশ্ববিদ্যালয় অনার্স নোট, অধ্যায়ভিত্তিক নোট, ফ্রি স্টাডি অ্যাপ, এমসিকিউ কুইজ" />
@@ -246,7 +254,7 @@
       .cat-chips button.on{ background:var(--brand); border-color:var(--brand); color:#fff; }
       .qbar{ height:10px; background:var(--surface-2); border-radius:99px; overflow:hidden; }
       .qbar i{ display:block; height:100%; background:var(--brand); border-radius:99px; transition:width .35s ease; }
-      .qmeta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+      .qmeta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px 10px; }
       .qtext{ font-size:1.22rem; font-weight:600; line-height:1.45; margin:14px 0 18px; }
       .opts{ display:grid; gap:10px; }
       .opt{
@@ -423,6 +431,24 @@
       .notes-panel{ }
       .notes-panel.open{ animation:viewIn .3s ease both; }
       #confettiCanvas{ position:fixed; inset:0; pointer-events:none; z-index:999; }
+      /* ---- Install banner (PWA) ---- */
+      .install-banner{ display:flex; align-items:center; gap:14px; margin:0 0 16px; padding:16px 18px;
+        border-radius:20px; color:#fff; border:none;
+        background:linear-gradient(130deg,#16294F 0%,#1E3A8A 55%,#0E7490 130%); box-shadow:var(--shadow); }
+      .install-banner img{ width:52px; height:52px; border-radius:14px; flex:none; }
+      .install-banner .ib-txt{ flex:1; min-width:0; }
+      .install-banner b{ display:block; font-size:1.05rem; line-height:1.3; }
+      .install-banner small{ opacity:.88; font-size:.86rem; line-height:1.4; display:block; margin-top:2px; }
+      .install-banner .ib-btn{ background:#F2B705; color:#1A1207; border:none; font-weight:800;
+        border-radius:12px; padding:11px 18px; min-height:3rem; flex:none; }
+      .install-banner .ib-x{ background:transparent; border:none; color:#fff; opacity:.8;
+        font-size:1.15rem; line-height:1; padding:8px; min-height:2.5rem; flex:none; }
+      @media (max-width:480px){ .install-banner{ flex-wrap:wrap; } .install-banner .ib-btn{ width:100%; } }
+      /* Quiz language/finish row: compact so it never balloons on phones */
+      .q-actions{ display:flex; gap:8px; margin-bottom:12px; }
+      .q-actions .btn{ flex:1; padding:9px 10px; min-height:2.75rem; font-size:.94rem; }
+      /* Sticky app bar must not cover scrolled-to cards/questions */
+      .card,.book,#quizPlay,#libGrid{ scroll-margin-top:76px; }
       @media (prefers-reduced-motion: reduce){
         .view.active,.rise,.opt.correct,.opt.wrong,.explain.show,.notes-panel.open,.pulse{ animation:none !important; }
         .btn,.cat-chips button,.qa button,.subject,.tab,.book,.level-opt,.qbar i{ transition:none !important; }
@@ -458,6 +484,16 @@
           <p class="greet" id="greetTitle">Welcome back, Scholar</p>
           <p class="greet-sub" id="greetSub">SSC, HSC, Honours, Masters ও Degree-র অধ্যায়ভিত্তিক নোট, বিশাল প্রশ্ন ব্যাংক আর BCS প্রস্তুতি — সব এক জায়গায়, সম্পূর্ণ ফ্রি।</p>
           <p class="greet-date" id="greetDate"></p>
+        </div>
+
+        <div class="install-banner" id="installBanner" hidden>
+          <img src="assets/icon-192.png" alt="" width="52" height="52" />
+          <div class="ib-txt">
+            <b>Librix অ্যাপ ইনস্টল করো</b>
+            <small id="installHint">ফোনের হোম স্ক্রিনে রাখুন — এক ট্যাপে খুলবে, অফলাইনেও শেল চলবে।</small>
+          </div>
+          <button type="button" class="ib-btn" id="btnInstall">অ্যাপ ইনস্টল করো</button>
+          <button type="button" class="ib-x" id="btnInstallDismiss" aria-label="ইনস্টল ব্যানার বন্ধ করুন">✕</button>
         </div>
 
         <div class="grid grid-2">
@@ -612,7 +648,7 @@
         <div id="quizSetup">
           <div class="card">
             <h2 style="font-size:1.3rem">Quiz Arena — Unlimited MCQ Quiz Practice in Bangla &amp; English</h2>
-            <p class="muted" style="margin-top:4px">প্রতিবার নতুন করে এলোমেলো সাজানো প্রশ্ন — রিফ্রেশ করলেও আগেরবার দেখা প্রশ্নগুলো সবার শেষে আসবে, তাই একই প্রশ্ন ঘুরে আসবে না। প্রতিটি প্রশ্নে বাংলা / English টগল আছে। Hard + Unlimited ডিফল্ট।</p>
+            <p class="muted" style="margin-top:4px">প্রতিবার নতুন করে এলোমেলো সাজানো প্রশ্ন — রিফ্রেশ করলেও আগেরবার দেখা প্রশ্নগুলো সবার শেষে আসবে, তাই একই প্রশ্ন ঘুরে আসবে না। বেশিরভাগ প্রশ্নে বাংলা / English টগল আছে (Generated প্রশ্নে নয়)। Hard + Unlimited ডিফল্ট।</p>
             <p class="muted small" style="margin-top:10px;background:var(--accent-soft);border-radius:12px;padding:11px 14px"><strong>প্রশ্নের নির্ভুলতা:</strong> Curated প্রশ্ন যাচাই করে তৈরি। <strong>Generated</strong> প্রশ্ন আমাদের নোটের তারিখ-তালিকা ও পরিভাষা থেকে স্বয়ংক্রিয়ভাবে তৈরি হয় — প্রশ্নে “Generated” লেবেল থাকে এবং উত্তরের ব্যাখ্যায় উৎস নোটের নাম দেওয়া থাকে। কোনো উত্তর ভুল মনে হলে প্রশ্নের নিচের <strong>Report</strong> বাটনে জানান — আমরা যাচাই করে ঠিক করব। পরীক্ষার আগে মূল বইয়ের সঙ্গে মিলিয়ে নেওয়াই সবচেয়ে নিরাপদ।</p>
             <h3 style="margin:18px 0 4px;font-size:1rem">আপনার স্তর বেছে নিন — Choose your level</h3>
             <p class="muted small">স্তরের মেনুতে ঢুকলে শুধু ওই স্তরের বিষয়গুলোই একসাথে আসবে।</p>
@@ -689,9 +725,9 @@
             <span class="muted small">Question <span class="num" id="qNow">1</span> of <span class="num" id="qOf">10</span> · Score <span class="num" id="qScore">0</span> · Streak <span class="num" id="qStreak">0</span></span>
             <span class="q-timer num" id="qTimer" hidden>00:00</span>
           </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px">
-            <button type="button" class="btn" id="btnLangToggle" style="flex:1">বাংলা / English</button>
-            <button type="button" class="btn" id="btnQuitQuiz" style="flex:1" hidden>Finish &amp; see result</button>
+          <div class="q-actions">
+            <button type="button" class="btn" id="btnLangToggle">বাংলা / English</button>
+            <button type="button" class="btn" id="btnQuitQuiz" hidden>Finish &amp; see result</button>
           </div>
           <div class="qbar"><i id="qBarFill" style="width:10%"></i></div>
           <p class="qtext" id="qText"></p>
@@ -848,7 +884,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v4.0</p>
+          <p class="muted small">Version v4.1</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -894,6 +930,7 @@
             <li><strong>No advertising at present.</strong> Librix currently shows no ads and loads no ad-network code. If advertising (such as Google AdSense) is introduced in the future, the Privacy Policy will be updated first to explain any cookies and your choices.</li>
             <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser (localStorage) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
             <li><strong>Protected rendering.</strong> Everything you type — including imported backup files — is validated and sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page is served under a strict Content Security Policy.</li>
+            <li><strong>Installable &amp; offline-ready.</strong> Librix can be installed on your home screen like an app. A service worker caches the app shell and study files you open on your device so it opens offline; updates are fetched fresh whenever you are online. This cache holds app files only — your notes and scores remain in local storage as described above.</li>
             <li><strong>Export, import or delete — anytime.</strong> Use the controls below to download a backup of your data, restore it on another device, or erase everything from this browser instantly — no request, no waiting.</li>
           </ul>
           <div style="margin-top:16px">
@@ -958,7 +995,7 @@
           <button type="button" data-goto="privacy">Privacy Policy</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.0</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.1</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1166,8 +1203,13 @@
       clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
     }
 
-    /* ---------------- Navigation ---------------- */
-    function go(view){
+    /* ---------------- Navigation ----------------
+       Views are hash-routed (#quiz, #library, ...) so the phone's
+       Back button returns to the previous screen instead of leaving
+       the app — essential once installed on the home screen. */
+    var currentView = "home";
+    function go(view, fromHistory){
+      if (!document.getElementById("view-" + view)) view = "home";
       var views = document.querySelectorAll(".view");
       for (var i=0;i<views.length;i++) views[i].classList.toggle("active", views[i].id === "view-"+view);
       var tabs = document.querySelectorAll(".tab");
@@ -1192,7 +1234,15 @@
            openLevel / search set libPendingNav to land on their own view. */
         if (libPendingNav) libPendingNav = false; else showLibMenu();
       }
+      if (!fromHistory && view !== currentView){
+        try { history.pushState({ view: view }, "", "#" + view); } catch(e){}
+      }
+      currentView = view;
     }
+    window.addEventListener("popstate", function(e){
+      var v = (e.state && e.state.view) || (location.hash || "").replace("#", "") || "home";
+      go(v, true);
+    });
     document.addEventListener("click", function(e){
       var el = e.target.closest("[data-goto]");
       if (el) go(el.getAttribute("data-goto"));
@@ -2364,7 +2414,7 @@
       function tick(){
         var remain = Math.max(0, Math.round((quiz.deadline - Date.now())/1000));
         el.textContent = "⏱ " + fmtClock(remain);
-        if (remain <= 0){ stopQuizTimer(); toast("সময় শেষ! উত্তরপত্র জমা হয়ে গেছে।"); finishQuiz(); }
+        if (remain <= 0){ stopQuizTimer(); toast("সময় শেষ! উত্তরপত্র জমা হয়ে গেছে।"); finishQuiz(); go("quiz"); }
       }
       tick();
       quiz.timerInt = setInterval(tick, 500);
@@ -2468,7 +2518,10 @@
       quiz.dispA = quiz.order.indexOf(item.a);
       var baseOpts = useAlt ? (item.opts2 || item.opts) : item.opts;
       quiz.dispOpts = quiz.order.map(function(i){ return baseOpts[i]; });
-      $("qCatBadge").textContent = item.sub ? (item.cat === "Islamic History" ? item.sub : item.cat + " · " + item.sub) : item.cat;
+      $("qCatBadge").textContent = !item.sub ? item.cat
+        : item.cat === "Islamic History" ? item.sub
+        : item.cat.indexOf(item.sub) !== -1 ? item.cat
+        : item.cat + " · " + item.sub;
       $("qGenBadge").hidden = !item.gen;
       $("reportPanel").hidden = true; $("reportNote").value = "";
       quiz.lastChosen = null;
@@ -2482,7 +2535,7 @@
       var lt = $("btnLangToggle");
       if (item.q2){
         lt.disabled = false;
-        lt.textContent = useAlt ? "মূল ভাষায় দেখুন · Show original" : (item.m === "en" ? "বাংলায় দেখুন · View in Bangla" : "View in English · ইংরেজিতে দেখুন");
+        lt.textContent = useAlt ? "মূল ভাষায় ফিরুন" : (item.m === "en" ? "বাংলায় দেখুন" : "English-এ দেখুন");
       } else {
         lt.disabled = true;
         lt.textContent = "বাংলা / English";
@@ -2529,12 +2582,22 @@
                  : "এই প্রশ্নের ব্যাখ্যা এখনো যোগ হয়নি — নিচের Report বাটনে জানালে যোগ করে দেব।") +
         (quiz.negative && !correct ? " <b>(নেগেটিভ মার্কিং: −০.৫)</b>" : "");
       ex.classList.add("show");
-      $("btnNextQ").disabled = false;
+      $("btnLangToggle").disabled = true; /* no silent dead tap after answering */
+      var nextBtn = $("btnNextQ");
+      nextBtn.disabled = false;
+      /* The explanation pushes Next below the bottom nav on phones —
+         nudge just enough that it is tappable without scrolling. */
+      var r = nextBtn.getBoundingClientRect();
+      var navH = window.innerWidth < 900 ? 72 : 0;
+      if (r.bottom > window.innerHeight - navH)
+        window.scrollBy(0, r.bottom - (window.innerHeight - navH) + 10);
     }
     function finishQuiz(){
+      if (!quiz || quiz.finished) return; /* never count one round twice */
+      quiz.finished = true;
       stopQuizTimer();
       var total = quiz.answers.length;
-      if (!total){ showQuizPanel("setup"); return; }
+      if (!total){ quiz.finished = false; showQuizPanel("setup"); return; }
       lastRoundTexts = {};
       quiz.answers.forEach(function(an){ lastRoundTexts[an.bq || an.q] = 1; });
       if (quiz.bestStreak > (state.bestStreak || 0)) state.bestStreak = quiz.bestStreak;
@@ -2600,7 +2663,8 @@
       if (!quiz) return;
       if (quiz.idx < quiz.list.length - 1){ quiz.idx++; renderQuestion(); }
       else if (quiz.mode === "unlimited"){ extendQuizCycle(); quiz.idx++; renderQuestion(); }
-      else finishQuiz();
+      else { finishQuiz(); return; }
+      $("quizPlay").scrollIntoView({ block: "start" });
     });
     $("btnAgain").addEventListener("click", function(){ startQuiz(lastQuizOpts); });
     $("btnBcsModel50").addEventListener("click", function(){ startQuiz({ category:"__BCS_ALL__", mode:"classic", difficulty:bcsDifficulty, count:50, timedSec:50*60, negative:true }); });
@@ -2703,6 +2767,14 @@
           $("noteTitle").focus();
         });
         btns[1].addEventListener("click", function(){
+          if (!btns[1]._armed){
+            btns[1]._armed = true;
+            btns[1].style.background = "var(--red-soft)";
+            btns[1].setAttribute("aria-label", "Tap again to delete this note");
+            toast("নোটটি মুছতে আবার ট্যাপ করুন — Delete note?");
+            setTimeout(function(){ btns[1]._armed = false; btns[1].style.background = ""; }, 3500);
+            return;
+          }
           state.notes = state.notes.filter(function(x){ return x.id !== n.id; });
           if (state.editingNote === n.id){ state.editingNote = null; $("noteSubmit").textContent = "Save note"; $("noteForm").reset(); }
           saveUserData();
@@ -3699,7 +3771,21 @@ function librixCountUp(el, to, fmt){
         }).catch(showArea);
       } else showArea();
     });
+    var wipeArmed = false, wipeTimer = null;
     $("btnWipe").addEventListener("click", function(){
+      if (!wipeArmed){
+        wipeArmed = true;
+        this.textContent = "নিশ্চিত? সব ডেটা মুছে যাবে — আবার ট্যাপ করুন";
+        this.style.background = "var(--red-soft)";
+        var btn = this;
+        clearTimeout(wipeTimer);
+        wipeTimer = setTimeout(function(){
+          wipeArmed = false; btn.textContent = "Delete all my data"; btn.style.background = "";
+        }, 5000);
+        return;
+      }
+      wipeArmed = false; clearTimeout(wipeTimer);
+      this.textContent = "Delete all my data"; this.style.background = "";
       state.quizMinutes = 0;
       state.quizzes = 0; state.scores = []; state.best = null; state.bestStreak = 0;
       state.subjectQuiz = {};
@@ -3714,6 +3800,8 @@ function librixCountUp(el, to, fmt){
     });
 
     /* ---------------- Init (home only; other views build on entry) ---------------- */
+    try { history.replaceState({ view: (location.hash || "#home").replace("#", "") || "home" }, "", location.hash || "#home"); } catch(e){}
+    if (location.hash && location.hash !== "#home") go(location.hash.replace("#", ""), true);
     greet();
     renderDashboard();
     renderDataSummary();
@@ -3743,6 +3831,73 @@ function librixCountUp(el, to, fmt){
       setTimeout(function(){ grid.scrollIntoView({ block: "start" }); }, 60);
     });
 
+    </script>
+    <script>
+    /* ---- PWA: install prompt + service worker ----
+       Chrome/Android fires beforeinstallprompt when the manifest +
+       icons check out; we surface our own banner instead of the
+       mini-infobar. iOS Safari has no prompt event, so iPhone/iPad
+       visitors get the Share -> Add to Home Screen steps. The banner
+       never shows once installed (standalone) or for 14 days after
+       being dismissed. */
+    (function(){
+      var banner = document.getElementById("installBanner");
+      var btn = document.getElementById("btnInstall");
+      var hint = document.getElementById("installHint");
+      var dismiss = document.getElementById("btnInstallDismiss");
+      var deferred = null;
+      var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                       window.navigator.standalone === true;
+      function dismissedRecently(){
+        try {
+          var t = +window.localStorage.getItem("librix_install_dismissed_at") || 0;
+          return Date.now() - t < 14 * 24 * 60 * 60 * 1000;
+        } catch(e){ return false; }
+      }
+      function show(){ if (banner && !standalone && !dismissedRecently()) banner.hidden = false; }
+      function hide(){ if (banner) banner.hidden = true; }
+      window.addEventListener("beforeinstallprompt", function(e){
+        e.preventDefault();
+        deferred = e;
+        show();
+      });
+      window.addEventListener("appinstalled", function(){
+        deferred = null; hide();
+        var t = document.getElementById("toast");
+        if (t){ t.textContent = "Librix ইনস্টল হয়েছে — হোম স্ক্রিন থেকে খুলুন। ধন্যবাদ!"; t.classList.add("show");
+                setTimeout(function(){ t.classList.remove("show"); }, 3200); }
+      });
+      var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+      if (isIOS && !standalone){
+        if (hint) hint.textContent = "iPhone/iPad-এ: Safari-র Share বাটন → “Add to Home Screen” চাপলেই Librix অ্যাপ হিসেবে ইনস্টল হবে।";
+        show();
+      }
+      if (btn) btn.addEventListener("click", function(){
+        if (deferred){
+          deferred["prompt"](); /* install prompt API, not a dialog */
+          deferred.userChoice.then(function(choice){
+            if (choice && choice.outcome === "accepted") hide();
+            deferred = null;
+          }).catch(function(){ deferred = null; });
+        } else if (isIOS){
+          if (hint) hint.textContent = "ধাপ: ১) নিচের Share (⬆) বাটন  ২) “Add to Home Screen”  ৩) “Add” — ব্যস, Librix হোম স্ক্রিনে।";
+        }
+      });
+      if (dismiss) dismiss.addEventListener("click", function(){
+        hide();
+        try { window.localStorage.setItem("librix_install_dismissed_at", String(Date.now())); } catch(e){}
+      });
+      /* Service worker: root sw.js controls the whole app on the live
+         site; assets/sw.js is the fallback where only assets/ is
+         served. Registration failure never breaks the app. */
+      if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+        window.addEventListener("load", function(){
+          navigator.serviceWorker.register("sw.js").catch(function(){
+            return navigator.serviceWorker.register("assets/sw.js");
+          }).catch(function(){ /* offline shell unavailable here; app still works online */ });
+        });
+      }
+    })();
     </script>
     <script data-goatcounter="https://librix.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
