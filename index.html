@@ -350,7 +350,7 @@
 
       /* ---------- Professional redesign (2026-12) ---------- */
       :root{ --bg:#F4F6FA; --surface:#FFFFFF; --surface-2:#EDF1F7; --ink:#0E1B33; --muted:#5B6B84; --line:#DCE3EE; --brand:#1D4ED8; --brand-strong:#1E3A8A; --brand-soft:#E3EBFD; --accent:#B45309; --accent-soft:#FDF0DC; --radius:16px; --shadow:0 1px 2px rgba(14,27,51,.05),0 10px 28px -14px rgba(14,27,51,.16); }
-      @media (prefers-color-scheme: dark){ :root{ --bg:#081120; --surface:#101D33; --surface-2:#16263F; --ink:#EDF2FB; --muted:#9FB0C9; --line:#223453; --brand:#5B8DEF; --brand-strong:#93B8F5; --brand-soft:#1A2C4E; } }
+      @media (prefers-color-scheme: dark){ :root{ --bg:#081120; --surface:#101D33; --surface-2:#16263F; --ink:#EDF2FB; --muted:#9FB0C9; --line:#223453; --brand:#5B8DEF; --brand-strong:#93B8F5; --brand-soft:#1A2C4E; --accent:#F5A623; --accent-soft:#33270F; --green:#2FBF8F; --green-soft:#0E2E24; --red:#F26D5B; --red-soft:#3A1712; --teal:#38BDF8; --violet:#A78BFA; --pink:#F472B6; } }
       body{ letter-spacing:.1px; }
       .appbar{ background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(10px); }
       .brand-mark{ background:linear-gradient(135deg,#1E3A8A,#0E7490); border-radius:11px; box-shadow:0 6px 16px -6px rgba(30,58,138,.55); }
@@ -933,7 +933,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v4.6</p>
+          <p class="muted small">Version v4.7</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1090,7 +1090,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.6</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.7</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1141,8 +1141,8 @@
       .ask-ans{ margin-top:16px; }
       .ask-ans .ask-src{ color:var(--muted); font-size:.88rem; margin-top:2px; }
       .ask-ans p{ margin-top:10px; line-height:1.75; }
-      .ask-star{ background:var(--accent-soft); border-radius:12px; padding:11px 14px; margin-top:12px; line-height:1.7; }
-      .ask-direct{ background:var(--green-soft); border-radius:12px; padding:12px 14px; margin-top:12px; line-height:1.75; }
+      .ask-star{ background:var(--accent-soft); color:var(--ink); border-radius:12px; padding:11px 14px; margin-top:12px; line-height:1.7; }
+      .ask-direct{ background:var(--green-soft); color:var(--ink); border-radius:12px; padding:12px 14px; margin-top:12px; line-height:1.75; }
       .ask-rel{ display:grid; gap:8px; margin-top:12px; }
       .ask-rel button{ text-align:left; border:1px solid var(--line); background:var(--surface);
         border-radius:12px; padding:11px 14px; cursor:pointer; color:var(--ink); font-size:.95rem; }
@@ -1227,7 +1227,7 @@
       .chapter ul{ margin:8px 0 0; padding-left:20px; }
       .chapter li{ margin-top:6px; }
       .chapter li::marker{ color:var(--brand); font-weight:700; }
-      .key-fact{ background:var(--accent-soft); border:1px solid var(--line); border-radius:12px;
+      .key-fact{ background:var(--accent-soft); color:var(--ink); border:1px solid var(--line); border-radius:12px;
         padding:12px 15px 12px 42px; margin-top:14px; position:relative; font-weight:600; }
       .key-fact::before{ content:"★"; position:absolute; left:14px; top:10px; color:var(--accent); font-size:1.05rem; }
       .chapter ul.timeline{ list-style:none; padding-left:18px; margin-left:6px; border-left:2px solid var(--brand-soft); }
@@ -4818,7 +4818,7 @@ function librixCountUp(el, to, fmt){
       html += '<h3 style="margin-top:10px">' + esc(hit.title) + "</h3>";
       if (hit.image) html += '<img class="ask-ext-img" src="' + esc(hit.image) +
         '" alt="' + esc(hit.title) + '" loading="lazy" referrerpolicy="no-referrer" />';
-      html += "<p>" + esc(hit.text) + "</p>";
+      html += "<p>" + inlineFmt(hit.text) + "</p>";
       if (hit.related) html += '<p class="muted">' + esc(hit.related) + "</p>";
       if (hit.url) html += '<a class="ask-more" href="' + esc(hit.url) +
         '" target="_blank" rel="noopener noreferrer">আরও পড়ুন →</a>';
@@ -4858,18 +4858,18 @@ function librixCountUp(el, to, fmt){
         html += '<h3 style="margin-top:10px">' + esc(win.ch.c.h || win.b.t) + "</h3>";
         html += '<p class="ask-src">উৎস: ' + esc(win.b.t) + " · " + esc(win.b.dept) + "</p>";
         if (win.direct){
-          html += '<div class="ask-direct"><strong>সরাসরি উত্তর:</strong> ' + esc(win.direct.a) + "</div>";
+          html += '<div class="ask-direct"><strong>সরাসরি উত্তর:</strong> ' + inlineFmt(win.direct.a) + "</div>";
         }
         askStarLines(win.ch.c.b, tokens).forEach(function(l){
-          html += '<div class="ask-star">★ ' + esc(l) + "</div>";
+          html += '<div class="ask-star">★ ' + inlineFmt(l) + "</div>";
         });
         var paras = askParas(win.ch.c.b, tokens, 3);
         if (!paras.length && win.notes.sum) paras = [win.notes.sum];
-        paras.forEach(function(par){ html += "<p>" + esc(par.replace(/\*\*/g, "")) + "</p>"; });
+        paras.forEach(function(par){ html += "<p>" + inlineFmt(par) + "</p>"; });
         var kp = (win.notes.kp || []).filter(function(k){ return askScoreText(k, tokens) > 0; }).slice(0, 3);
         if (kp.length){
           html += '<p style="font-weight:700;margin-top:14px">মূল পয়েন্ট</p><ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">' +
-            kp.map(function(k){ return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>";
+            kp.map(function(k){ return "<li>" + inlineFmt(k) + "</li>"; }).join("") + "</ul>";
         }
         html += askOpenBtn(win.b, win.ch.ci, "পুরো অধ্যায় পড়ো →");
         var rel = cands.slice(1).filter(function(x){ return x.ch && x.total >= 3; });
