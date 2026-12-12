@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://librix.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://librix.goatcounter.com https://bn.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="manifest" href="assets/manifest.json" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1E3A8A" />
@@ -575,7 +575,7 @@
               </button>
               <button type="button" data-goto="ask">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
-                <span>প্রশ্ন করো — উত্তর খোঁজো<small>প্রশ্ন লিখুন, Librix-এর নোট থেকে উত্তর পান</small></span>
+                <span>প্রশ্ন করো — উত্তর খোঁজো<small>Librix নোট, Wikipedia ও DuckDuckGo থেকে উত্তর খুঁজুন</small></span>
                 <span class="arr">→</span>
               </button>
               <button type="button" data-goto="notes">
@@ -971,6 +971,7 @@
           <ul>
             <li><strong>No accounts, no sign-up.</strong> We never ask for your name, password, phone number or payment details.</li>
             <li><strong>Anonymous visit counting only.</strong> We use GoatCounter, a privacy-friendly, cookie-free counter, to see aggregate visit numbers. It does not track you across other websites and does not collect personal data. There are no advertising trackers.</li>
+            <li><strong>Ask searches.</strong> When you use “প্রশ্ন করো”, the question you type is sent to Wikipedia (Bangla/English) and DuckDuckGo to find an answer, alongside searching Librix notes on your device. Do not enter personal or sensitive information in a question.</li>
             <li><strong>No advertising at present.</strong> Librix currently shows no ads and loads no ad-network code. If advertising (such as Google AdSense) is introduced in the future, the Privacy Policy will be updated first to explain any cookies and your choices.</li>
             <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser (localStorage) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
             <li><strong>Protected rendering.</strong> Everything you type — including imported backup files — is validated and sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page carries a Content Security Policy (CSP) that limits where scripts and resources may load from.</li>
@@ -1018,7 +1019,8 @@
           <p>Because your study data is kept in your browser's local storage, it survives page reloads on the same device and browser. It stays there until you delete it: the <strong>“Delete all my data”</strong> button in the About section erases your notes, custom questions, scores and saved reports from this browser immediately, at any time. You can also <strong>Export</strong> a backup file (JSON) of your data and <strong>Import</strong> it later or on another device, from the same place. Clearing your browser's site data, switching browsers, or using private/incognito mode can remove or prevent this storage, so export a backup of anything important. On a shared device, remember that anyone using the same browser profile can see locally stored notes — delete them when you are done, and do not store sensitive personal information in study notes.</p>
           <h3>3. Advertising</h3>
           <p>Librix currently displays <strong>no advertising</strong> and loads no advertising-network code or ad cookies. If advertising is introduced in the future — for example through Google AdSense — this policy will be updated before ads go live to explain which partners are used, that advertising partners may use cookies or similar technologies to serve and measure ads, and how you can manage ad personalisation through Google's Privacy &amp; Terms pages and your Google Ads Settings, or by disabling cookies in your browser. The core study features will continue to work either way.</p>
-          <h3>4. Analytics</h3>
+          <h3>4. Ask searches and analytics</h3>
+          <p>When you use the “প্রশ্ন করো” (Ask) feature, Librix searches its own notes and also sends the question you typed to Wikipedia (Bangla and English editions) and DuckDuckGo so those services can return matching summaries or instant answers. Those providers receive the question and ordinary technical request information (such as IP address and browser details) under their own privacy policies. Librix does not attach your account identity—there is no account—or your locally stored study data to the question. Please do not enter personal, sensitive, or confidential information in an Ask question.</p>
           <p>We use GoatCounter, a privacy-friendly visitor counter, to count how many people visit Librix, so we can see how the app is being used and improve it. Its small counting script is the only analytics code on the site. GoatCounter counting is anonymous and cookie-free: it does not use cookies, does not track you across other websites, and does not collect personal data — no names, accounts or anything that identifies you as an individual. Only aggregate visit counts are recorded. This matches the “Security &amp; Privacy” summary in the About section.</p>
           <h3>5. Children's privacy</h3>
           <p>Librix is an educational tool suitable for students. We do not knowingly collect personal information from children. Because the app has no accounts and keeps study data only in the user's own browser on their device, no personal data about children is transmitted to us.</p>
@@ -1060,7 +1062,7 @@
       <section class="view" id="view-ask">
         <div class="card" style="margin-top:18px">
           <h2 style="font-size:1.3rem">প্রশ্ন করো — উত্তর খোঁজো</h2>
-          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — Librix-এর বই ও অধ্যায়ভিত্তিক নোট থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা বা English, দুই ভাষাতেই প্রশ্ন করা যাবে।</p>
+          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — প্রথমে Librix-এর নোট, তারপর বাংলা ও English Wikipedia এবং DuckDuckGo থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা বা English, দুই ভাষাতেই প্রশ্ন করা যাবে। বাইরের উৎসে খুঁজতে প্রশ্নটি ওই সেবাগুলোতে পাঠানো হয়; ব্যক্তিগত তথ্য লিখবেন না।</p>
           <form id="askForm" style="margin-top:14px">
             <div class="field">
               <label for="askInput">আপনার প্রশ্ন</label>
@@ -1083,7 +1085,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.4</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.5</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1141,6 +1143,12 @@
         border-radius:12px; padding:11px 14px; cursor:pointer; color:var(--ink); font-size:.95rem; }
       .ask-rel button:hover{ border-color:var(--brand); }
       .ask-rel small{ display:block; color:var(--muted); margin-top:2px; }
+      .ask-badge{ display:inline-block; border:1px solid var(--line); background:var(--surface-2);
+        color:var(--brand); border-radius:99px; padding:3px 10px; font-size:.8rem; font-weight:700; }
+      .ask-ext-img{ display:block; width:100%; max-height:280px; object-fit:cover;
+        border-radius:14px; margin-top:14px; border:1px solid var(--line); }
+      .ask-more{ display:inline-block; margin-top:14px; font-weight:700; color:var(--brand); }
+      .ask-note{ margin-top:16px; }
       .footer{ margin-top:28px; padding:18px 6px 10px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:.88rem; }
       .footer-links{ display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:center; margin-bottom:8px; }
       .footer-links button,.footer-links a{
@@ -4367,11 +4375,12 @@ function librixCountUp(el, to, fmt){
     });
 
     /* ---------------- Ask (প্রশ্ন করো) ----------------
-       Client-side answer finder: ranks books from the in-memory
-       LX_META index by question keywords, loads only the top
-       2-3 books' note JSON, then picks the most relevant
-       chapter / short-answer / key points as the answer.
-       No API, no key, nothing leaves the device. */
+       Multi-source answer finder. Librix notes are ranked locally
+       from LX_META and only the top 2-3 books' JSON is loaded.
+       In parallel, the typed question is sent to the free,
+       key-less Bangla/English Wikipedia and DuckDuckGo Instant
+       Answer APIs. Every external field is escaped and every URL
+       is host-checked before rendering. */
     var ASK_STOP = {};
     ("কী কি কেন কবে কোথায় কে কারা কোন কোনটি কেমন কত কতটি কীভাবে হলো হয় হন আছে ছিল ছিলেন এবং ও বা এর এতে এটা এটি সেই এই তা তার তাদের আমার আপনার আমাদের জন্য থেকে দিয়ে করে করা করো করুন বলো বলুন জানতে চাই সম্পর্কে মধ্যে উপর নিয়ে প্রতি দ্বারা হলে তবে কিন্তু যদি যেন আরো আরও সব প্রতিটি একজন একটি একটা the a an is are was were what when where who whom why how which of in on at to for and or with by from as it its this that these those be been do does did can could should would about into between explain describe define give list name tell me please")
       .split(/\s+/).forEach(function(w){ ASK_STOP[w] = 1; });
@@ -4381,7 +4390,9 @@ function librixCountUp(el, to, fmt){
       "GDP কী?",
       "What is photosynthesis?",
       "পানিপথের যুদ্ধ কেন গুরুত্বপূর্ণ?",
-      "সালোকসংশ্লেষণ কীভাবে হয়?"
+      "আইনস্টাইন কে ছিলেন?",
+      "জাপানের রাজধানী কোথায়?",
+      "What is gravity?"
     ];
     var ASK_SYN = { photosynthesis:"সালোকসংশ্লেষণ", gravity:"অভিকর্ষ", cell:"কোষ",
       atom:"পরমাণু", economy:"অর্থনীতি", war:"যুদ্ধ", river:"নদী", constitution:"সংবিধান",
@@ -4491,34 +4502,135 @@ function librixCountUp(el, to, fmt){
       return '<button type="button" class="btn primary" data-ask-open="' + esc(book.t) +
         '" data-ask-ch="' + ci + '" style="margin-top:14px">' + label + "</button>";
     }
-    function askSearch(raw){
-      var q = String(raw || "").trim();
-      if (!q) return;
-      var tokens = askTokens(q);
-      var seq = ++askSeq;
-      if (!tokens.length){
-        askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
-        return;
+    function askFetchJson(url){
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+      return fetch(url, { headers: { "Accept": "application/json" },
+                          signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(data){ if (timer) clearTimeout(timer); return data; },
+              function(err){ if (timer) clearTimeout(timer); throw err; });
+    }
+    function askSafeUrl(url, hosts){
+      try {
+        var u = new URL(String(url || ""));
+        return (u.protocol === "https:" && hosts.indexOf(u.hostname) !== -1) ? u.href : "";
+      } catch (e) { return ""; }
+    }
+    function askTopicWords(q){
+      return normQ(q).replace(/[^\u0980-\u09FFa-z0-9\s-]/g, " ").split(/\s+/)
+        .filter(function(w){ return w.length >= 2 && !ASK_STOP[w]; });
+    }
+    function askTopicCandidates(q, tokens){
+      var words = askTopicWords(q), seen = {}, out = [];
+      function add(v){
+        v = String(v || "").trim();
+        if (v.length >= 2 && !seen[v]){ seen[v] = 1; out.push(v); }
       }
+      add(words.join(" "));
+      add(tokens.join(" "));
+      for (var n = Math.min(4, words.length); n >= 2; n--){
+        add(words.slice(-n).join(" "));
+        add(words.slice(0, n).join(" "));
+      }
+      words.slice().sort(function(a, b){ return b.length - a.length; }).slice(0, 3).forEach(add);
+      return out.slice(0, 6);
+    }
+    function askOverlap(text, tokens){
+      var t = normQ(text), hits = 0;
+      tokens.forEach(function(tok){ if (t.indexOf(tok) !== -1) hits++; });
+      return tokens.length ? hits / tokens.length : 0;
+    }
+    function askWikiSummary(lang, title, tokens, langBonus){
+      var url = "https://" + lang + ".wikipedia.org/api/rest_v1/page/summary/" +
+        encodeURIComponent(String(title).replace(/\s+/g, "_"));
+      return askFetchJson(url).then(function(d){
+        var extract = String((d && (d.extract || d.description)) || "").trim();
+        if (!extract || d.type === "disambiguation") return null;
+        /* Avoid a merely neighbouring article (e.g. "বাংলাদেশ" for a
+           river question): the title itself must match the topic. */
+        if (askOverlap(d.title, tokens) < (tokens.length > 1 ? 0.5 : 1)) return null;
+        var page = askSafeUrl(d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page,
+                              [lang + ".wikipedia.org"]) ||
+                   ("https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(String(title).replace(/\s+/g, "_")));
+        var thumb = askSafeUrl(d.thumbnail && d.thumbnail.source,
+                               ["upload.wikimedia.org", "thumb.wikimedia.org"]);
+        var score = 35 + langBonus + askOverlap(d.title, tokens) * 45 +
+                    askOverlap(extract, tokens) * 20;
+        return { kind: "wiki", score: score, title: d.title || title,
+                 label: lang === "bn" ? "বাংলা Wikipedia" : "English Wikipedia",
+                 text: extract, url: page, image: thumb };
+      });
+    }
+    function askWiki(lang, q, tokens, langBonus){
+      var candidates = askTopicCandidates(q, tokens);
+      function tryCandidate(i){
+        if (i >= candidates.length) return Promise.resolve(null);
+        var url = "https://" + lang + ".wikipedia.org/w/api.php?action=opensearch&search=" +
+          encodeURIComponent(candidates[i]) + "&limit=5&namespace=0&format=json&origin=*";
+        return askFetchJson(url).then(function(d){
+          var titles = ((d && d[1]) || []).filter(function(t){
+            return askOverlap(t, tokens) >= (tokens.length > 1 ? 0.5 : 1);
+          });
+          if (!titles.length) return tryCandidate(i + 1);
+          titles = titles.slice().sort(function(a, b){
+            return askOverlap(b, tokens) - askOverlap(a, tokens);
+          });
+          function tryTitle(j){
+            if (j >= Math.min(3, titles.length)) return tryCandidate(i + 1);
+            return askWikiSummary(lang, titles[j], tokens, langBonus)
+              .then(function(hit){ return hit || tryTitle(j + 1); });
+          }
+          return tryTitle(0);
+        });
+      }
+      return tryCandidate(0);
+    }
+    function askDuck(q, tokens){
+      var url = "https://api.duckduckgo.com/?q=" + encodeURIComponent(q) +
+        "&format=json&no_html=1&skip_disambig=1";
+      return askFetchJson(url).then(function(d){
+        var answer = String((d && d.Answer) || "").trim();
+        var text = answer || String((d && (d.AbstractText || d.Definition)) || "").trim();
+        if (!text) return null;
+        var sourceUrl = askSafeUrl(d.AbstractURL || d.DefinitionURL,
+          ["en.wikipedia.org", "bn.wikipedia.org", "duckduckgo.com", "www.duckduckgo.com"]);
+        var related = ((d && d.RelatedTopics) || []).filter(function(x){ return x && x.Text; })[0];
+        return { kind: "duck", score: (answer ? 95 : 42) +
+                   askOverlap((d.Heading || "") + " " + text, tokens) * 35,
+                 title: d.Heading || "DuckDuckGo Instant Answer", label: "DuckDuckGo",
+                 text: text, url: sourceUrl,
+                 related: related ? String(related.Text) : "" };
+      });
+    }
+    function askExternalCard(hit){
+      var html = '<div class="ask-ans card" style="padding:18px">';
+      html += '<span class="ask-badge">' + esc(hit.label) + "</span>";
+      html += '<h3 style="margin-top:10px">' + esc(hit.title) + "</h3>";
+      if (hit.image) html += '<img class="ask-ext-img" src="' + esc(hit.image) +
+        '" alt="' + esc(hit.title) + '" loading="lazy" referrerpolicy="no-referrer" />';
+      html += "<p>" + esc(hit.text) + "</p>";
+      if (hit.related) html += '<p class="muted">' + esc(hit.related) + "</p>";
+      if (hit.url) html += '<a class="ask-more" href="' + esc(hit.url) +
+        '" target="_blank" rel="noopener noreferrer">আরও পড়ুন →</a>';
+      return html + "</div>";
+    }
+    function askLocal(q, tokens){
       askWeights(tokens);
       var ranked = askRankBooks(tokens);
-      if (!ranked.length){
-        askRender('<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের উত্তর Librix-এর নোটে খুঁজে পাইনি।</strong></p>' +
-          '<p class="muted">বানান বদলে বা বিষয়ের মূল শব্দ দিয়ে আবার চেষ্টা করুন — অথবা নিচের উদাহরণ প্রশ্নগুলোর একটা বেছে নিন।</p></div>');
-        return;
-      }
-      askRender('<div class="ask-ans"><p class="muted">উত্তর খোঁজা হচ্ছে…</p></div>');
+      if (!ranked.length) return Promise.resolve(null);
       var top = ranked.slice(0, 3);
-      Promise.all(top.map(function(r){
+      return Promise.all(top.map(function(r){
         return loadBookNotes(r.b).then(function(n){ return { b: r.b, s: r.s, notes: n }; })
           .catch(function(){ return { b: r.b, s: r.s, notes: null }; });
       })).then(function(loaded){
-        if (seq !== askSeq) return;
         loaded = loaded.filter(function(x){ return x.notes; });
-        if (!loaded.length){
-          askRender('<div class="ask-ans"><p><strong>নোট লোড করা যায়নি।</strong></p><p class="muted">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p></div>');
-          return;
-        }
+        if (!loaded.length) return { kind: "local-error", score: 0,
+          html: '<div class="ask-ans card" style="padding:18px"><span class="ask-badge">Librix নোট</span>' +
+            '<p><strong>নোট লোড করা যায়নি।</strong></p><p class="muted">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p></div>' };
         var cands = loaded.map(function(x){
           var ch = askBestChapter(x.notes, tokens);
           return { b: x.b, notes: x.notes, ch: ch, total: x.s + (ch ? ch.s : 0),
@@ -4530,12 +4642,14 @@ function librixCountUp(el, to, fmt){
             return '<button type="button" data-ask-open="' + esc(r.b.t) + '" data-ask-ch="0"><b>' +
               esc(r.b.t) + "</b><small>" + esc(r.b.dept) + "</small></button>";
           }).join("");
-          askRender('<div class="ask-ans"><p><strong>ঠিক এই প্রশ্নের উত্তর নোটে পাইনি।</strong></p>' +
-            '<p class="muted">কাছাকাছি বিষয়ের এই বইগুলো দেখতে পারেন:</p><div class="ask-rel">' + sugg + "</div></div>");
-          return;
+          return { kind: "local-suggest", score: 5,
+            html: '<div class="ask-ans card" style="padding:18px"><span class="ask-badge">Librix নোট</span>' +
+              '<p><strong>ঠিক এই প্রশ্নের উত্তর নোটে পাইনি।</strong></p>' +
+              '<p class="muted">কাছাকাছি বিষয়ের এই বইগুলো দেখতে পারেন:</p><div class="ask-rel">' + sugg + "</div></div>" };
         }
         var html = '<div class="ask-ans card" style="padding:18px">';
-        html += "<h3>" + esc(win.ch.c.h || win.b.t) + "</h3>";
+        html += '<span class="ask-badge">Librix নোট থেকে</span>';
+        html += '<h3 style="margin-top:10px">' + esc(win.ch.c.h || win.b.t) + "</h3>";
         html += '<p class="ask-src">উৎস: ' + esc(win.b.t) + " · " + esc(win.b.dept) + "</p>";
         if (win.direct){
           html += '<div class="ask-direct"><strong>সরাসরি উত্তর:</strong> ' + esc(win.direct.a) + "</div>";
@@ -4545,7 +4659,7 @@ function librixCountUp(el, to, fmt){
         });
         var paras = askParas(win.ch.c.b, tokens, 3);
         if (!paras.length && win.notes.sum) paras = [win.notes.sum];
-        paras.forEach(function(p){ html += "<p>" + esc(p.replace(/\*\*/g, "")) + "</p>"; });
+        paras.forEach(function(par){ html += "<p>" + esc(par.replace(/\*\*/g, "")) + "</p>"; });
         var kp = (win.notes.kp || []).filter(function(k){ return askScoreText(k, tokens) > 0; }).slice(0, 3);
         if (kp.length){
           html += '<p style="font-weight:700;margin-top:14px">মূল পয়েন্ট</p><ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">' +
@@ -4561,6 +4675,58 @@ function librixCountUp(el, to, fmt){
             }).join("") + "</div>";
         }
         html += '<p class="muted small" style="margin-top:14px">উত্তরটি Librix-এর নোট থেকে সাজানো — পরীক্ষার আগে পুরো অধ্যায়টি পড়ে নিন।</p></div>';
+        return { kind: "local", score: 55 + Math.min(35, win.total) + (win.direct ? 25 : 0), html: html };
+      });
+    }
+    function askSearch(raw){
+      var q = String(raw || "").trim();
+      if (!q) return;
+      var tokens = askTokens(q);
+      if (!tokens.length) tokens = askTopicWords(q);
+      var seq = ++askSeq;
+      if (!tokens.length){
+        askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
+        return;
+      }
+      askRender('<div class="ask-ans"><p class="muted">Librix নোট, Wikipedia ও DuckDuckGo-তে উত্তর খোঁজা হচ্ছে…</p></div>');
+      var isBangla = /[\u0980-\u09FF]/.test(q);
+      var jobs = [
+        { name: "Librix নোট", run: function(){ return askLocal(q, tokens); } },
+        { name: "Wikipedia", run: function(){
+            var first = isBangla ? "bn" : "en", second = isBangla ? "en" : "bn";
+            return askWiki(first, q, tokens, 12).then(function(hit){
+              return hit || askWiki(second, q, tokens, 0);
+            });
+          } },
+        { name: "DuckDuckGo", run: function(){ return askDuck(q, tokens); } }
+      ];
+      Promise.all(jobs.map(function(job){
+        return Promise.resolve().then(job.run)
+          .then(function(hit){ return { name: job.name, hit: hit, failed: false }; },
+                function(){ return { name: job.name, hit: null, failed: true }; });
+      })).then(function(results){
+        if (seq !== askSeq) return;
+        var cards = [], failed = [];
+        results.forEach(function(r){
+          if (r.failed) failed.push(r.name);
+          if (!r.hit) return;
+          cards.push({ score: r.hit.score || 0,
+                       html: r.hit.html || askExternalCard(r.hit) });
+        });
+        cards.sort(function(a, b){ return b.score - a.score; });
+        if (!cards.length){
+          askRender('<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর খুঁজে পাইনি।</strong></p>' +
+            '<p class="muted">বিষয়ের মূল নাম বা পরিভাষা দিয়ে আরেকটু নির্দিষ্ট করে প্রশ্ন করুন।</p>' +
+            (failed.length ? '<p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' + esc(failed.join(", ")) + ') — ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>' : "") +
+            "</div>");
+          return;
+        }
+        var html = cards.map(function(c){ return c.html; }).join("");
+        if (failed.length){
+          html += '<div class="ask-ans ask-note"><p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' +
+            esc(failed.join(", ")) + ') — উপরে পাওয়া উত্তরগুলো দেখানো হলো।</p></div>';
+        }
+        html += '<p class="muted small" style="margin-top:14px">উত্তরগুলো জ্ঞান-উৎস থেকে খুঁজে সাজানো; গুরুত্বপূর্ণ তথ্য মূল উৎসে যাচাই করে নিন।</p>';
         askRender(html);
         touchActivity();
       });
