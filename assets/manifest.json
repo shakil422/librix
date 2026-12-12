@@ -1,1 +1,85 @@
-{"background_color": "#0D1930", "categories": ["education", "books"], "description": "SSC, HSC, Honours, Masters ও Degree-র অধ্যায়ভিত্তিক নোট, বিশাল প্রশ্ন ব্যাংক আর BCS প্রস্তুতি — সব এক জায়গায়, সম্পূর্ণ ফ্রি।", "dir": "ltr", "display": "standalone", "icons": [{"purpose": "any", "sizes": "192x192", "src": "icon-192.png", "type": "image/png"}, {"purpose": "any", "sizes": "512x512", "src": "icon-512.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "512x512", "src": "icon-maskable-512.png", "type": "image/png"}], "lang": "bn", "name": "Librix — ফ্রি স্টাডি অ্যাপ", "orientation": "portrait", "scope": "../", "short_name": "Librix", "start_url": "../", "theme_color": "#1E3A8A"}
+{
+  "background_color": "#0D1930",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "description": "SSC, HSC, Honours, Masters ও Degree-র অধ্যায়ভিত্তিক নোট, বিশাল প্রশ্ন ব্যাংক আর BCS প্রস্তুতি — সব এক জায়গায়, সম্পূর্ণ ফ্রি।",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "bn",
+  "name": "Librix — ফ্রি স্টাডি অ্যাপ",
+  "orientation": "portrait",
+  "scope": "../",
+  "short_name": "Librix",
+  "start_url": "../",
+  "theme_color": "#1E3A8A",
+  "id": "../",
+  "shortcuts": [
+    {
+      "name": "কুইজ",
+      "short_name": "কুইজ",
+      "url": "../#quiz",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "লাইব্রেরি",
+      "short_name": "লাইব্রেরি",
+      "url": "../#library",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "BCS প্রস্তুতি",
+      "short_name": "BCS",
+      "url": "../#bcs",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "og-cover.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Librix — SSC থেকে BCS, ফ্রি নোট ও কুইজ"
+    }
+  ]
+}

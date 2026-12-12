@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shakil422.github.io/librix/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://shakil422.github.io/librix/founder.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shakil422.github.io/librix/assets/og-cover.png</image:loc>
+      <image:title>Librix — SSC থেকে BCS, ফ্রি অধ্যায়ভিত্তিক নোট ও কুইজ</image:title>
+    </image:image>
   </url>
 </urlset>
