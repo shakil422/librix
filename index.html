@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://librix.goatcounter.com https://bn.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://librix.goatcounter.com https://bn.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://text.pollinations.ai https://ucgvspbnlfekulssduby.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="manifest" href="assets/manifest.json" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1E3A8A" />
@@ -930,7 +930,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v5.1</p>
+          <p class="muted small">Version v5.2</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -974,6 +974,7 @@
             <li><strong>No accounts, no sign-up.</strong> We never ask for your name, password, phone number or payment details.</li>
             <li><strong>Anonymous visit counting only.</strong> We use GoatCounter, a privacy-friendly, cookie-free counter, to see aggregate visit numbers. It does not track you across other websites and does not collect personal data. There are no advertising trackers.</li>
             <li><strong>Ask searches &amp; explanations.</strong> When you use “প্রশ্ন করো”, the question you type is sent to Wikipedia (Bangla/English), DuckDuckGo and an answer-generation service (Pollinations) to compose an answer, alongside searching Librix notes on your device. If you tap “সহজ করে বুঝিয়ে দাও” in a chapter or “কেন ভুল হলো বুঝিয়ে দাও” in a quiz, the relevant chapter excerpt or quiz question and answers are sent to that same service to prepare the explanation. Do not enter personal or sensitive information in a question.</li>
+            <li><strong>BCS questions.</strong> When you start a BCS quiz, Librix may download the latest BCS questions from the Librix question server. No personal data is sent with that request, and if the server cannot be reached the quiz simply uses the questions built into the app.</li>
             <li><strong>No advertising at present.</strong> Librix currently shows no ads and loads no ad-network code. If advertising (such as Google AdSense) is introduced in the future, the Privacy Policy will be updated first to explain any cookies and your choices.</li>
             <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser (localStorage) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
             <li><strong>Protected rendering.</strong> Everything you type — including imported backup files — is validated and sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page carries a Content Security Policy (CSP) that limits where scripts and resources may load from.</li>
@@ -1023,6 +1024,7 @@
           <p>Librix currently displays <strong>no advertising</strong> and loads no advertising-network code or ad cookies. If advertising is introduced in the future — for example through Google AdSense — this policy will be updated before ads go live to explain which partners are used, that advertising partners may use cookies or similar technologies to serve and measure ads, and how you can manage ad personalisation through Google's Privacy &amp; Terms pages and your Google Ads Settings, or by disabling cookies in your browser. The core study features will continue to work either way.</p>
           <h3>4. Ask searches, explanations and analytics</h3>
           <p>When you use the “প্রশ্ন করো” (Ask) feature, Librix searches its own notes and also sends the question you typed to Wikipedia (Bangla and English editions), DuckDuckGo and an answer-generation service (Pollinations) so those services can return matching summaries, instant answers and a composed answer. The same answer-generation service receives a chapter excerpt when you tap “সহজ করে বুঝিয়ে দাও”, and the quiz question with your chosen and the correct answer when you tap “কেন ভুল হলো বুঝিয়ে দাও”. Those providers receive the question and ordinary technical request information (such as IP address and browser details) under their own privacy policies. Librix does not attach your account identity—there is no account—or your locally stored study data to the question. Please do not enter personal, sensitive, or confidential information in an Ask question.</p>
+          <p>When you start a BCS quiz, Librix may download the latest BCS questions from the Librix question server (hosted on Supabase). That request contains no personal data — it only asks for the question list — and the server cannot change anything on your device. If the server is unreachable, the quiz uses the questions built into the app instead.</p>
           <p>We use GoatCounter, a privacy-friendly visitor counter, to count how many people visit Librix, so we can see how the app is being used and improve it. Its small counting script is the only analytics code on the site. GoatCounter counting is anonymous and cookie-free: it does not use cookies, does not track you across other websites, and does not collect personal data — no names, accounts or anything that identifies you as an individual. Only aggregate visit counts are recorded. This matches the “Security &amp; Privacy” summary in the About section.</p>
           <h3>5. Children's privacy</h3>
           <p>Librix is an educational tool suitable for students. We do not knowingly collect personal information from children. Because the app has no accounts and keeps study data only in the user's own browser on their device, no personal data about children is transmitted to us.</p>
@@ -1088,7 +1090,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v5.1</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v5.2</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1937,6 +1939,63 @@
       }
       if (bankAcad) return Promise.resolve(bankAcad);
       return fetchData("lx-qb-acad").then(function(d){ bankAcad = d || []; return bankAcad; });
+    }
+
+    /* BCS questions may also come from the Librix question server,
+       so new questions can be added without an app update. The
+       publishable key is public by design; the server only allows
+       reading. Any failure quietly falls back to the built-in bank. */
+    var serverBcsPromise = null;
+    function fetchServerBcs(){
+      if (serverBcsPromise) return serverBcsPromise;
+      var key = "sb_publishable_d7vXFO7ZEKWZUz0JBxRlJw_K5c_owow";
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+      var diffMap = { easy:1, medium:2, hard:3, extreme:4 };
+      serverBcsPromise = fetch(
+        "https://ucgvspbnlfekulssduby.supabase.co/rest/v1/questions" +
+        "?select=subject,difficulty,question,options,answer_idx,explanation" +
+        "&bank=eq.bcs&limit=5000",
+        { headers: { apikey: key, Authorization: "Bearer " + key },
+          signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){
+          if (timer) clearTimeout(timer);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(rows){
+          if (!Array.isArray(rows)) return [];
+          return rows.filter(function(r){
+            return r && r.question && Array.isArray(r.options) &&
+              r.options.length >= 2 && r.answer_idx >= 0 &&
+              r.answer_idx < r.options.length;
+          }).map(function(r){
+            return { cat: r.subject || "BCS", sub: "", q: r.question,
+                     opts: r.options, a: r.answer_idx,
+                     ex: r.explanation || "",
+                     d: diffMap[String(r.difficulty || "").toLowerCase()] || 3 };
+          });
+        })
+        .catch(function(){
+          if (timer) clearTimeout(timer);
+          serverBcsPromise = null; /* retry on the next quiz start */
+          return [];
+        });
+      return serverBcsPromise;
+    }
+    function loadBcsQuestions(){
+      var local = loadBank("bcs").catch(function(){ return []; });
+      return Promise.all([local, fetchServerBcs()]).then(function(parts){
+        var merged = [], seen = {};
+        /* Built-in copies first: they carry sub-topics and the
+           English toggle text. Server-only questions join after. */
+        parts[0].concat(parts[1]).forEach(function(q){
+          if (q && q.q && !seen[q.q]){ seen[q.q] = 1; merged.push(q); }
+        });
+        if (!merged.length) throw new Error("no BCS questions");
+        bankBcs = merged;
+        return bankBcs;
+      });
     }
     /* Synchronous accessor for code that runs after loadBank(). */
     function ensureBank(kind){ return (kind === "bcs" ? bankBcs : bankAcad) || []; }
@@ -3130,7 +3189,7 @@
       if (!(bcsMode ? bankBcs : bankAcad) || (needGen && !GEN_DATA))
         toast("প্রশ্ন লোড হচ্ছে… এক মুহূর্ত");
       quizLoading = true;
-      Promise.all([loadBank(bcsMode ? "bcs" : "acad"), needGen ? loadGenData() : null])
+      Promise.all([bcsMode ? loadBcsQuestions() : loadBank("acad"), needGen ? loadGenData() : null])
         .then(function(){ quizLoading = false; dealQuiz(opts); })
         .catch(function(){
           quizLoading = false;
