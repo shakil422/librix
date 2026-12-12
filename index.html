@@ -454,12 +454,6 @@
 
       <!-- ======================= HOME / DASHBOARD ======================= -->
       <section class="view active" id="view-home">
-        <!-- Reserved ad space: top banner -->
-        <div class="ad-slot ad-top" role="complementary" aria-label="Advertisement">
-          <span class="ad-tag">Advertisement</span>
-          <span class="ad-text">Your ad here — 728 × 90 leaderboard</span>
-        </div>
-
         <div style="margin:18px 0 16px">
           <p class="greet" id="greetTitle">Welcome back, Scholar</p>
           <p class="greet-sub" id="greetSub">SSC, HSC, Honours, Masters ও Degree-র অধ্যায়ভিত্তিক নোট, বিশাল প্রশ্ন ব্যাংক আর BCS প্রস্তুতি — সব এক জায়গায়, সম্পূর্ণ ফ্রি।</p>
@@ -503,7 +497,7 @@
             <div class="qa">
               <button type="button" data-goto="library">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7"/></svg>
-                <span>Browse the University Library<small id="qaLibSub">244 books with full study notes — tap to browse</small></span>
+                <span>Browse the University Library<small id="qaLibSub">244 books with chapter-wise in-depth notes — অধ্যায়ভিত্তিক গভীর নোট</small></span>
                 <span class="arr">→</span>
               </button>
               <button type="button" data-goto="bcs">
@@ -562,12 +556,6 @@
           <div class="lvl-menu" id="homeLevelMenu"></div>
         </div>
 
-        <!-- Reserved ad space: in-feed -->
-        <div class="ad-slot ad-feed" role="complementary" aria-label="Advertisement">
-          <span class="ad-tag">Advertisement</span>
-          <span class="ad-text">Sponsored space — in-feed placement</span>
-        </div>
-
         <div class="card tip" style="margin-top:16px">
           <h3>Study tip of the day</h3>
           <p class="muted" id="tipText">Review your notes within 24 hours of writing them — spaced repetition can double how much you remember a week later.</p>
@@ -607,12 +595,12 @@
         <div class="bcs-model">
           <div class="card">
             <h2>মডেল টেস্ট — ৫০ প্রশ্ন · ৫০ মিনিট</h2>
-            <p class="muted small" style="margin:6px 0 14px">সব BCS বিষয় মিশিয়ে পরীক্ষার হলে বসার মতো অভিজ্ঞতা। সময় শেষ হলে উত্তরপত্র নিজে থেকেই জমা হয়ে যাবে।</p>
+            <p class="muted small" style="margin:6px 0 14px">সব BCS বিষয় মিশিয়ে পরীক্ষার হলে বসার মতো অভিজ্ঞতা। আসল BCS প্রিলির মতো <strong>ভুল উত্তরে ০.৫ নম্বর কাটা যাবে</strong> (উত্তর না দিলে কাটা যাবে না)। সময় শেষ হলে উত্তরপত্র নিজে থেকেই জমা হয়ে যাবে, আর প্রতিটি উত্তরের ব্যাখ্যা রিভিউতে দেখতে পাবেন।</p>
             <button type="button" class="btn primary" id="btnBcsModel50" style="width:100%">মডেল টেস্ট শুরু করুন</button>
           </div>
           <div class="card">
             <h2>Extreme মডেল টেস্ট — ২৫ প্রশ্ন · ২৫ মিনিট</h2>
-            <p class="muted small" style="margin:6px 0 14px">শুধু Extreme মাত্রার প্রশ্ন। সিরিয়াস প্রার্থীদের জন্য — এখানে প্রতিটি প্রশ্নই যুদ্ধ।</p>
+            <p class="muted small" style="margin:6px 0 14px">শুধু Extreme মাত্রার প্রশ্ন। সিরিয়াস প্রার্থীদের জন্য — এখানে প্রতিটি প্রশ্নই যুদ্ধ। এখানেও <strong>ভুল উত্তরে ০.৫ নম্বর কাটা যাবে</strong>, উত্তর না দিলে নয়।</p>
             <button type="button" class="btn primary" id="btnBcsModelExtreme" style="width:100%">Extreme টেস্ট শুরু করুন</button>
           </div>
         </div>
@@ -625,6 +613,7 @@
           <div class="card">
             <h2 style="font-size:1.3rem">Quiz Arena — Unlimited MCQ Quiz Practice in Bangla &amp; English</h2>
             <p class="muted" style="margin-top:4px">প্রতিবার নতুন করে এলোমেলো সাজানো প্রশ্ন — রিফ্রেশ করলেও আগেরবার দেখা প্রশ্নগুলো সবার শেষে আসবে, তাই একই প্রশ্ন ঘুরে আসবে না। প্রতিটি প্রশ্নে বাংলা / English টগল আছে। Hard + Unlimited ডিফল্ট।</p>
+            <p class="muted small" style="margin-top:10px;background:var(--accent-soft);border-radius:12px;padding:11px 14px"><strong>প্রশ্নের নির্ভুলতা:</strong> Curated প্রশ্ন যাচাই করে তৈরি। <strong>Generated</strong> প্রশ্ন আমাদের নোটের তারিখ-তালিকা ও পরিভাষা থেকে স্বয়ংক্রিয়ভাবে তৈরি হয় — প্রশ্নে “Generated” লেবেল থাকে এবং উত্তরের ব্যাখ্যায় উৎস নোটের নাম দেওয়া থাকে। কোনো উত্তর ভুল মনে হলে প্রশ্নের নিচের <strong>Report</strong> বাটনে জানান — আমরা যাচাই করে ঠিক করব। পরীক্ষার আগে মূল বইয়ের সঙ্গে মিলিয়ে নেওয়াই সবচেয়ে নিরাপদ।</p>
             <h3 style="margin:18px 0 4px;font-size:1rem">আপনার স্তর বেছে নিন — Choose your level</h3>
             <p class="muted small">স্তরের মেনুতে ঢুকলে শুধু ওই স্তরের বিষয়গুলোই একসাথে আসবে।</p>
             <div class="lvl-menu" id="quizLevelMenu"></div>
@@ -652,6 +641,7 @@
           <div class="card" style="margin-top:16px">
             <details class="addq">
               <summary>Add your own question</summary>
+              <p class="muted small" style="margin-top:6px">আপনার যোগ করা প্রশ্ন এই ডিভাইসের ব্রাউজারেই সেভ থাকে — পেজ রিলোড করলেও মুছবে না।</p>
               <form id="addQForm" class="form-grid">
                 <div class="field">
                   <label for="aqSubject">Subject</label>
@@ -707,6 +697,23 @@
           <p class="qtext" id="qText"></p>
           <div class="opts" id="qOpts"></div>
           <div class="explain" id="qExplain"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="badge" id="qGenBadge" hidden style="background:var(--accent-soft);color:var(--accent)">Generated প্রশ্ন · নোট থেকে স্বয়ংক্রিয়ভাবে তৈরি</span>
+            <button type="button" class="btn" id="btnReportQ" style="padding:7px 14px;min-height:2.4rem">⚑ এই প্রশ্নে ভুল আছে? Report</button>
+          </div>
+          <div id="reportPanel" hidden style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px">
+            <p style="font-weight:700">প্রশ্নটি রিপোর্ট করুন</p>
+            <p class="muted small" style="margin:4px 0 10px">প্রশ্ন, চিহ্নিত উত্তর ও বিষয়সহ রিপোর্ট তৈরি হবে। সরাসরি ইমেইলে পাঠাতে পারেন, অথবা এই ডিভাইসে সেভ করে পরে About থেকে Copy/Export করে পাঠাতে পারেন।</p>
+            <div class="field">
+              <label for="reportNote">কী ভুল মনে হচ্ছে? (ঐচ্ছিক)</label>
+              <textarea id="reportNote" maxlength="600" placeholder="যেমন: সঠিক উত্তর হবে … কারণ …" style="min-height:72px"></textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+              <button type="button" class="btn primary" id="btnReportEmail">Email report</button>
+              <button type="button" class="btn" id="btnReportSave">Save on this device</button>
+              <button type="button" class="btn" id="btnReportCancel">Cancel</button>
+            </div>
+          </div>
           <button type="button" class="btn primary" id="btnNextQ" style="margin-top:16px;width:100%" disabled>Next question</button>
         </div>
 
@@ -736,7 +743,7 @@
       <section class="view" id="view-notes">
         <div class="card">
           <h2 style="font-size:1.25rem">Study Notes</h2>
-          <p class="muted small" style="margin-top:3px">Write it down to remember it. Notes are kept on this screen while you study — add, edit and delete them freely.</p>
+          <p class="muted small" style="margin-top:3px">Write it down to remember it. নোট এই ডিভাইসের ব্রাউজারেই (localStorage) সেভ থাকে — পেজ রিলোড করলেও মুছবে না, আর কোথাও আপলোড হয় না। অন্য ফোনে নিতে About থেকে Export করে ব্যাকআপ রাখুন।</p>
           <form id="noteForm" class="form-grid" style="margin-top:14px">
             <div class="field">
               <label for="noteTitle">Title</label>
@@ -748,6 +755,7 @@
             </div>
             <button type="submit" class="btn primary" id="noteSubmit">Save note</button>
           </form>
+          <button type="button" class="btn" data-goto="about" style="margin-top:12px">Export / import my data →</button>
         </div>
         <div class="grid notes-grid" id="notesList" style="margin-top:16px"></div>
         <div class="empty" id="notesEmpty" style="margin-top:16px">
@@ -762,6 +770,7 @@
           <div class="card-head"><h2>This week's study</h2><span class="muted small">Minutes per day</span></div>
           <div id="weekChart"></div>
           <p class="muted small" id="weekSummary" style="margin-top:10px"></p>
+          <p class="muted small" style="margin-top:6px">কুইজ স্কোর ও অগ্রগতি এই ডিভাইসেই সেভ থাকে — রিলোড করলেও মুছবে না। ব্যাকআপের জন্য About → Export my data।</p>
         </div>
 
         <div class="card" style="margin-top:16px">
@@ -788,6 +797,7 @@
         <div class="card">
           <h2 style="font-size:1.3rem">Library — স্তর অনুযায়ী বই ও অধ্যায়ভিত্তিক নোট</h2>
           <p class="muted" style="margin-top:4px">আপনার স্তরের মেনুতে ঢুকুন — ওই স্তরের সব বই একসাথে, গ্রুপ অনুযায়ী গোছানো পাবেন। অথবা যেকোনো স্তরের বই নাম লিখে খুঁজুন।</p>
+          <p class="muted small" style="margin-top:8px"><strong>সূত্র ও কপিরাইট:</strong> এখানকার নোট Librix-এর নিজস্ব ভাষায় লেখা সারসংক্ষেপ ও অধ্যায়ভিত্তিক আলোচনা — কোনো পাঠ্যবইয়ের হুবহু অনুলিপি নয়। প্রতিটি বইয়ের কার্ডে মূল বইয়ের লেখক অথবা সিলেবাসের সূত্র (NCTB / জাতীয় বিশ্ববিদ্যালয়) দেওয়া আছে; পরীক্ষার প্রস্তুতিতে মূল বইয়ের সঙ্গে মিলিয়ে পড়ুন।</p>
           <div class="field lib-search" style="margin-top:16px">
             <label for="libSearch">বই খুঁজুন — Search any book</label>
             <input id="libSearch" type="search" placeholder="বইয়ের নাম, বিভাগ, SSC গণিত, Masters বাংলা, ৩য় বর্ষ…" autocomplete="off" />
@@ -825,7 +835,7 @@
           <div class="card-head">
             <h2>Study Materials</h2>
           </div>
-          <p class="muted small" style="margin-bottom:12px">Short, topic-wise summaries you can read right here. Pick a department to load its key topics.</p>
+          <p class="muted small" style="margin-bottom:12px">বইয়ের অধ্যায়ভিত্তিক গভীর নোটের পাশাপাশি বিভাগের মূল টপিকগুলোর সংক্ষিপ্ত সারসংক্ষেপও এখানে পড়ুন — দ্রুত রিভিশনের জন্য। বিভাগ বেছে নিন।</p>
           <div class="field" style="max-width:420px">
             <label for="matDept">Department</label>
             <select id="matDept"></select>
@@ -838,20 +848,20 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v3.9</p>
+          <p class="muted small">Version v4.0</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
             <li><strong>Dashboard</strong> — choose your level — SSC, HSC, Honours, Masters, Degree or BCS — and jump straight into books, notes and quizzes.</li>
-            <li><strong>BCS Preparation</strong> — extreme-difficulty subject practice and timed model tests for the Bangladesh Civil Service preliminary exam.</li>
-            <li><strong>Quiz Arena</strong> — practise with a growing question bank covering Islamic History, Bangladesh general knowledge, Mathematics, Science and English, and add your own questions.</li>
-            <li><strong>Study Notes</strong> — write, edit and organise short notes while you study.</li>
+            <li><strong>BCS Preparation</strong> — extreme-difficulty subject practice and timed model tests with real BCS preliminary negative marking (−0.5 per wrong answer) and explanations with every answer.</li>
+            <li><strong>Quiz Arena</strong> — practise across 36 subject categories for SSC, HSC, Honours, Masters and Degree (Islamic History, Bangla, History, Political Science, Economics, Sociology, Mathematics, Science, English and more), plus 6 dedicated BCS subjects — and add your own questions, saved on your device.</li>
+            <li><strong>Study Notes</strong> — write, edit and organise short notes while you study. Notes, your own questions and quiz scores are saved on your device, with export/import backup.</li>
             <li><strong>Progress</strong> — see your week at a glance, with accuracy and quiz activity broken down by subject.</li>
           </ul>
           <h3>Who it is for</h3>
           <p>Librix is designed for school, college and university students, admission and job-exam candidates, and anyone preparing for competitive tests who wants a disciplined daily routine. The question bank is curated for learners in Bangladesh and anyone studying Islamic history and general knowledge.</p>
           <h3>Contact</h3>
-          <p>Questions, corrections or suggestions are welcome. Reach the support team at <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a> and we will get back to you as soon as we can.</p>
+          <p>Questions, corrections or suggestions are welcome. Librix is built and maintained by one developer — write to Md. Shakil Ahmed at <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a> and he will reply as soon as he can.</p>
         </div>
 
         <div class="card" style="margin-top:16px">
@@ -866,18 +876,50 @@
         </div>
 
         <div class="card prose" style="margin-top:16px">
+          <h2 style="font-size:1.2rem">Content, sources &amp; copyright</h2>
+          <ul>
+            <li><strong>Original notes.</strong> Librix study notes are written in our own words as chapter-wise summaries and explanations based on the relevant syllabus (NCTB for SSC/HSC, National University for Honours, Masters and Degree). They are not copied textbook text.</li>
+            <li><strong>Reference books are credited.</strong> Where a library entry is based on a well-known reference book, the book card names that book's author as the source. Book titles and author names belong to their respective owners; naming them here is for identification and study reference only.</li>
+            <li><strong>Questions.</strong> Curated questions are prepared and checked for Librix. “Generated” questions are built automatically from the dates and glossaries in our own notes, are labelled as generated during the quiz, and show their source note in the explanation. If any answer looks wrong, use the Report button on that question.</li>
+            <li><strong>Corrections &amp; takedown.</strong> If you are a rights holder and believe any content should be corrected or removed, email <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a> with the book or question title and we will review it promptly.</li>
+          </ul>
+        </div>
+
+        <div class="card prose" style="margin-top:16px">
           <h2 style="font-size:1.2rem">Security &amp; Privacy</h2>
-          <p>Librix is built to be safe by design:</p>
+          <p>Librix is built to be safe by design — and this summary matches our full Privacy Policy below:</p>
           <ul>
             <li><strong>No accounts, no sign-up.</strong> We never ask for your name, password, phone number or payment details.</li>
-            <li><strong>No tracking.</strong> The app ships with no advertising trackers, no analytics scripts and no third-party code that follows you around the web.</li>
-            <li><strong>Your data stays yours.</strong> Notes, custom questions and progress are kept only inside your own browser while you use the app. Nothing is uploaded to a server, because the app has no server database.</li>
-            <li><strong>Protected rendering.</strong> Everything you type is sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page is served under a strict Content Security Policy.</li>
-            <li><strong>Delete everything, anytime.</strong> Use the button below to erase all of your study data from this browser instantly — no request, no waiting.</li>
+            <li><strong>Anonymous visit counting only.</strong> We use GoatCounter, a privacy-friendly, cookie-free counter, to see aggregate visit numbers. It does not track you across other websites and does not collect personal data. There are no advertising trackers.</li>
+            <li><strong>No advertising at present.</strong> Librix currently shows no ads and loads no ad-network code. If advertising (such as Google AdSense) is introduced in the future, the Privacy Policy will be updated first to explain any cookies and your choices.</li>
+            <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser (localStorage) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
+            <li><strong>Protected rendering.</strong> Everything you type — including imported backup files — is validated and sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page is served under a strict Content Security Policy.</li>
+            <li><strong>Export, import or delete — anytime.</strong> Use the controls below to download a backup of your data, restore it on another device, or erase everything from this browser instantly — no request, no waiting.</li>
           </ul>
           <div style="margin-top:16px">
-            <button type="button" class="btn ghost-danger" id="btnWipe">Delete all my data</button>
-            <p class="muted small" style="margin-top:8px">This permanently removes your notes, custom questions and quiz progress from this browser.</p>
+            <h3 style="margin-top:0">Your data — export, import, delete</h3>
+            <p class="muted small" style="margin:6px 0 12px">আপনার নোট, নিজের প্রশ্ন, কুইজ স্কোর ও রিপোর্ট এই ডিভাইসের ব্রাউজারেই সেভ থাকে — রিলোড করলেও মুছবে না, আর কোথাও আপলোড হয় না। অন্য ফোনে নিতে বা ব্যাকআপ রাখতে Export করুন।</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn primary" id="btnExport">Export my data</button>
+              <button type="button" class="btn" id="btnImport">Import my data</button>
+              <input type="file" id="importFile" accept="application/json,.json" hidden />
+              <button type="button" class="btn ghost-danger" id="btnWipe">Delete all my data</button>
+            </div>
+            <div id="importPreview" hidden style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px">
+              <p id="importPreviewText" style="font-weight:600"></p>
+              <p class="muted small" style="margin-top:4px">Import করলে এই ডিভাইসের বর্তমান নোট, প্রশ্ন ও স্কোর ব্যাকআপ ফাইলের ডেটা দিয়ে বদলে যাবে। আগে দরকার হলে বর্তমান ডেটা Export করে রাখুন।</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <button type="button" class="btn primary" id="btnImportConfirm">Replace my data</button>
+                <button type="button" class="btn" id="btnImportCancel">Cancel</button>
+              </div>
+            </div>
+            <p class="muted small" id="dataSummary" style="margin-top:10px"></p>
+            <div id="reportsBox" hidden style="margin-top:12px">
+              <p class="muted small" id="reportsText"></p>
+              <button type="button" class="btn" id="btnCopyReports" style="margin-top:8px">Copy saved reports</button>
+              <textarea id="reportsCopyArea" readonly hidden rows="6" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface)"></textarea>
+            </div>
+            <p class="muted small" style="margin-top:8px">“Delete all my data” permanently removes your notes, custom questions, quiz progress and saved reports from this browser. Export first if you want a backup.</p>
           </div>
         </div>
       </section>
@@ -886,20 +928,20 @@
       <section class="view" id="view-privacy">
         <div class="card prose">
           <h2 style="font-size:1.35rem">Privacy Policy</h2>
-          <p class="muted small">Last updated: 10 December 2026</p>
+          <p class="muted small">Last updated: 12 December 2026</p>
           <p>This Privacy Policy explains what information Librix ("we", "the app") handles when you use this website, and the choices you have. By using Librix you agree to this policy.</p>
           <h3>1. Information we collect</h3>
-          <p>Librix is designed to work without an account. We do not ask for your name, password, phone number or payment details, and we do not operate a sign-up system. The study data you create — notes, custom quiz questions and quiz scores — is held only in your browser's memory for the duration of your session. It is never uploaded to our servers, and it is cleared when you close or reload the page.</p>
-          <h3>2. Session data</h3>
-          <p>The app keeps your notes, questions and progress in temporary browser memory so the features work while you study. Because nothing is written to permanent storage, your study data cannot be recovered after the page is closed — if you want to keep a note permanently, copy it somewhere safe before leaving. You do not have to wait for the page to close: the <strong>"Delete all my data"</strong> button in the About section erases your notes, custom questions and progress from this browser immediately, at any time.</p>
+          <p>Librix is designed to work without an account. We do not ask for your name, password, phone number or payment details, and we do not operate a sign-up system. The study data you create — notes, custom quiz questions, quiz scores and progress, saved question reports, and the list of questions you have recently seen — is stored only in your own browser on your device (localStorage). It is never uploaded to our servers, because Librix has no server database for user data.</p>
+          <h3>2. Data stored on your device — and your control over it</h3>
+          <p>Because your study data is kept in your browser's local storage, it survives page reloads on the same device and browser. It stays there until you delete it: the <strong>“Delete all my data”</strong> button in the About section erases your notes, custom questions, scores and saved reports from this browser immediately, at any time. You can also <strong>Export</strong> a backup file (JSON) of your data and <strong>Import</strong> it later or on another device, from the same place. Clearing your browser's site data, switching browsers, or using private/incognito mode can remove or prevent this storage, so export a backup of anything important. On a shared device, remember that anyone using the same browser profile can see locally stored notes — delete them when you are done, and do not store sensitive personal information in study notes.</p>
           <h3>3. Advertising</h3>
-          <p>This website may display advertising served by third-party ad networks, including Google AdSense. Advertising partners may use cookies or similar technologies to serve ads based on your visits to this and other websites, and to measure ad performance. You can learn how Google uses data from sites that use its services, and manage your ad personalisation choices, through Google's Privacy &amp; Terms pages and your Google Ads Settings. You may also disable cookies in your browser settings; the core study features will continue to work.</p>
+          <p>Librix currently displays <strong>no advertising</strong> and loads no advertising-network code or ad cookies. If advertising is introduced in the future — for example through Google AdSense — this policy will be updated before ads go live to explain which partners are used, that advertising partners may use cookies or similar technologies to serve and measure ads, and how you can manage ad personalisation through Google's Privacy &amp; Terms pages and your Google Ads Settings, or by disabling cookies in your browser. The core study features will continue to work either way.</p>
           <h3>4. Analytics</h3>
-          <p>We use GoatCounter, a privacy-friendly visitor counter, to count how many people visit Librix and which pages they open, so we can see how the app is being used and improve it. GoatCounter counting is anonymous and cookie-free: it does not use cookies, does not track you across other websites, and does not collect personal data — no names, accounts or anything that identifies you as an individual. Only aggregate visit counts are recorded.</p>
+          <p>We use GoatCounter, a privacy-friendly visitor counter, to count how many people visit Librix, so we can see how the app is being used and improve it. Its small counting script is the only analytics code on the site. GoatCounter counting is anonymous and cookie-free: it does not use cookies, does not track you across other websites, and does not collect personal data — no names, accounts or anything that identifies you as an individual. Only aggregate visit counts are recorded. This matches the “Security &amp; Privacy” summary in the About section.</p>
           <h3>5. Children's privacy</h3>
-          <p>Librix is an educational tool suitable for students. We do not knowingly collect personal information from children. Because the app has no accounts and keeps study data only in the user's own browser session, no personal data about children is transmitted to us.</p>
+          <p>Librix is an educational tool suitable for students. We do not knowingly collect personal information from children. Because the app has no accounts and keeps study data only in the user's own browser on their device, no personal data about children is transmitted to us.</p>
           <h3>6. Data security</h3>
-          <p>Because your study data never leaves your browser session, its security depends on your device and browser. We recommend keeping your device locked and your browser up to date.</p>
+          <p>Because your study data never leaves your device unless you export or email it yourself, its security depends on your device and browser. Browser local storage is not encrypted, so keep your device locked, keep your browser up to date, and treat exported backup files as private — they contain your notes and scores.</p>
           <h3>7. Third-party links</h3>
           <p>The app may link to external websites. We are not responsible for the privacy practices or content of those sites.</p>
           <h3>8. Changes to this policy</h3>
@@ -916,8 +958,8 @@
           <button type="button" data-goto="privacy">Privacy Policy</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v3.9</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
-        <p>© 2026 Librix. All rights reserved.</p>
+        <p>Librix <strong>v4.0</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
 
@@ -954,15 +996,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <style>
-      .ad-slot{
-        border:1.5px dashed var(--line); border-radius:14px; background:var(--surface);
-        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-        color:var(--muted); text-align:center; padding:14px 12px;
-      }
-      .ad-top{ min-height:90px; }
-      .ad-feed{ min-height:110px; margin-top:16px; }
-      .ad-tag{ font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
-      .ad-text{ font-size:.9rem; font-weight:600; }
       .footer{ margin-top:28px; padding:18px 6px 10px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:.88rem; }
       .footer-links{ display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:center; margin-bottom:8px; }
       .footer-links button,.footer-links a{
@@ -1111,7 +1144,7 @@
     var $ = function(id){ return document.getElementById(id); };
     var CIRC_GOAL = 314.16, CIRC_SCORE = 402.12;
 
-    /* ---------------- State (session only) ---------------- */
+    /* ---------------- State (saved on this device) ---------------- */
     var state = {
       goal: 60,
       quizMinutes: 0,
@@ -1120,7 +1153,8 @@
       best: null,
       bestStreak: 0,
       subjectQuiz: {},      // subject -> {a: answered, c: correct}
-      week: [0,0,0,0,0,0,0],// Mon..Sun quiz minutes (this session)
+      week: [0,0,0,0,0,0,0],// Mon..Sun quiz minutes (current week)
+      weekStart: null,      // Monday of the week `week` belongs to
       notes: [],
       editingNote: null
     };
@@ -1151,6 +1185,7 @@
       }
       else if (view === "bcs"){ renderBcs(); schedulePoolBuild(); warmBank("bcs"); }
       else if (view === "notes") renderNotes();
+      else if (view === "about") renderDataSummary();
       else if (view === "library"){
         initLibrary();
         /* Generic entry opens the level menu — never a mixed all-levels list.
@@ -1174,7 +1209,18 @@
     function greet(){
       var h = new Date().getHours();
       var g = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
-      $("greetTitle").textContent = g + ", Scholar";
+      /* Returning students (saved data on this device) are welcomed
+         back with their real numbers — never a fresh "0" start. */
+      if (state.quizzes > 0 || state.notes.length > 0){
+        $("greetTitle").textContent = "Welcome back, Scholar";
+        var avg = state.scores.length ? Math.round(state.scores.reduce(function(a,b){return a+b;},0)/state.scores.length) : null;
+        $("greetSub").textContent = "আপনার সেভ করা অগ্রগতি ফিরে এসেছে: " + state.quizzes + "টি কুইজ রাউন্ড" +
+          (avg !== null ? " · গড় স্কোর " + avg + "%" : "") + " · " + state.notes.length +
+          "টি নোট — যেখানে ছেড়েছিলেন সেখান থেকেই শুরু করুন।";
+      } else {
+        $("greetTitle").textContent = g + ", Scholar";
+        $("greetSub").textContent = "SSC, HSC, Honours, Masters ও Degree-র অধ্যায়ভিত্তিক নোট, বিশাল প্রশ্ন ব্যাংক আর BCS প্রস্তুতি — সব এক জায়গায়, সম্পূর্ণ ফ্রি।";
+      }
       var tips = [
         "Review your notes within 24 hours of writing them — spaced repetition can double how much you remember a week later.",
         "Teach what you learned to someone else, even out loud to an empty room. Explaining exposes the gaps in your understanding.",
@@ -1197,7 +1243,7 @@
          their level (Library / Quiz), never scattered on Home. */
       $("qaQuizSub").textContent = bankTotal + " curated questions + হাজারো generated · SSC · HSC · Honours · Masters · Degree · BCS";
       var libSub = $("qaLibSub");
-      if (libSub) libSub.textContent = LX_META.totalBooks + " books with full study notes — স্তর বেছে ঢুকুন";
+      if (libSub) libSub.textContent = LX_META.totalBooks + " books with chapter-wise in-depth notes — অধ্যায়ভিত্তিক গভীর নোট, স্তর বেছে ঢুকুন";
     }
 
     
@@ -1228,6 +1274,146 @@
     });
     var userQuestions = [];
     var bankAcad = null, bankBcs = null, deckBankCache = {};
+
+    /* ---------------- On-device persistence (localStorage) ----------------
+       Notes, custom questions, quiz scores/progress and saved question
+       reports are stored ONLY in this browser (localStorage), so they
+       survive reloads on the same device. Nothing is uploaded. The
+       student can export/import a JSON backup or delete everything
+       from About -> Security & Privacy. All loaded/imported data is
+       validated and capped before use, and rendered through esc(). */
+    var USER_DATA_KEY = "librix_user_data_v1";
+    var savedReports = [];
+    function weekStartKey(d){
+      d = d ? new Date(d) : new Date();
+      var day = (d.getDay() + 6) % 7; /* Mon=0 */
+      d.setHours(0,0,0,0); d.setDate(d.getDate() - day);
+      return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    }
+    function ensureWeek(){
+      var k = weekStartKey();
+      if (state.weekStart !== k){ state.week = [0,0,0,0,0,0,0]; state.weekStart = k; }
+    }
+    function numCap(v, max){ v = Number(v); if (!isFinite(v) || v < 0) return 0; return Math.min(Math.round(v), max); }
+    function strCap(v, max){ return typeof v === "string" ? v.slice(0, max) : ""; }
+    function normalizeUserData(raw){
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      var src = (raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)) ? raw.data : raw;
+      var st = (src.state && typeof src.state === "object" && !Array.isArray(src.state)) ? src.state : src;
+      var has = ("state" in src) || ("userQuestions" in src) || ("reports" in src) ||
+                ("notes" in st) || ("scores" in st) || ("quizzes" in st);
+      if (!has) return null;
+      var out = { state:{ goal:60, quizMinutes:0, quizzes:0, scores:[], best:null, bestStreak:0,
+                    subjectQuiz:{}, week:[0,0,0,0,0,0,0], weekStart:weekStartKey(), notes:[] },
+                  userQuestions:[], reports:[], seen:null };
+      out.state.goal = numCap(st.goal, 600) || 60;
+      out.state.quizMinutes = numCap(st.quizMinutes, 1000000);
+      out.state.quizzes = numCap(st.quizzes, 100000);
+      if (Array.isArray(st.scores)) out.state.scores = st.scores.map(function(x){ return numCap(x, 100); }).slice(-1000);
+      out.state.best = (st.best === null || st.best === undefined) ? null : numCap(st.best, 100);
+      out.state.bestStreak = numCap(st.bestStreak, 100000);
+      if (st.subjectQuiz && typeof st.subjectQuiz === "object" && !Array.isArray(st.subjectQuiz)){
+        Object.keys(st.subjectQuiz).slice(0, 200).forEach(function(k){
+          var v = st.subjectQuiz[k] || {};
+          var a = numCap(v.a, 1000000), c = Math.min(numCap(v.c, 1000000), a);
+          if (a) out.state.subjectQuiz[String(k).slice(0, 80)] = { a:a, c:c };
+        });
+      }
+      /* Weekly minutes only carry over inside the same Mon-Sun week. */
+      if (Array.isArray(st.week) && st.weekStart === weekStartKey())
+        out.state.week = [0,1,2,3,4,5,6].map(function(i){ return numCap(st.week[i], 10080); });
+      if (Array.isArray(st.notes)){
+        st.notes.slice(0, 500).forEach(function(n){
+          if (!n || typeof n !== "object") return;
+          var title = strCap(n.title, 90).trim(), body = strCap(n.body, 2000).trim();
+          if (!title || !body) return;
+          out.state.notes.push({ id:(typeof n.id === "number" && isFinite(n.id)) ? n.id : Date.now() + out.state.notes.length,
+                                 title:title, body:body, when:strCap(n.when, 40) });
+        });
+      }
+      if (Array.isArray(src.userQuestions)){
+        src.userQuestions.slice(0, 1000).forEach(function(q){
+          if (!q || typeof q !== "object" || !Array.isArray(q.opts) || q.opts.length !== 4) return;
+          var opts = q.opts.map(function(o){ return strCap(o, 200).trim(); });
+          var text = strCap(q.q, 500).trim();
+          var a = parseInt(q.a, 10);
+          if (!text || opts.some(function(o){ return !o; }) || !(a >= 0 && a <= 3)) return;
+          out.userQuestions.push({ cat:strCap(q.cat, 80).trim() || "Islamic History", q:text, opts:opts, a:a, ex:strCap(q.ex, 500) });
+        });
+      }
+      if (Array.isArray(src.reports)){
+        src.reports.slice(0, 200).forEach(function(r){
+          if (!r || typeof r !== "object") return;
+          var q = strCap(r.q, 600).trim(); if (!q) return;
+          out.reports.push({ q:q, cat:strCap(r.cat, 120), correctAns:strCap(r.correctAns, 300),
+                             chosen:strCap(r.chosen, 300), note:strCap(r.note, 600), gen:!!r.gen, when:strCap(r.when, 40) });
+        });
+      }
+      if (Array.isArray(src.seen)) out.seen = src.seen.filter(function(x){ return typeof x === "string"; }).slice(-2000);
+      return out;
+    }
+    function applyUserData(norm){
+      if (!norm) return false;
+      state.goal = norm.state.goal;
+      state.quizMinutes = norm.state.quizMinutes;
+      state.quizzes = norm.state.quizzes;
+      state.scores = norm.state.scores;
+      state.best = norm.state.best;
+      state.bestStreak = norm.state.bestStreak;
+      state.subjectQuiz = norm.state.subjectQuiz;
+      state.week = norm.state.week;
+      state.weekStart = norm.state.weekStart;
+      state.notes = norm.state.notes;
+      state.editingNote = null;
+      userQuestions = norm.userQuestions;
+      savedReports = norm.reports;
+      /* Seen-question memory has its own key; restore it on import
+         (on first load it is read separately by loadSeen()). */
+      if (norm.seen && typeof seenIds !== "undefined" && Array.isArray(seenIds)){
+        seenIds = norm.seen; rebuildSeenRank(); saveSeen();
+      }
+      deckBankCache = {};
+      return true;
+    }
+    function userDataSnapshot(){
+      ensureWeek();
+      return { state:{ goal:state.goal, quizMinutes:state.quizMinutes, quizzes:state.quizzes,
+                       scores:state.scores.slice(-1000), best:state.best, bestStreak:state.bestStreak,
+                       subjectQuiz:state.subjectQuiz, week:state.week, weekStart:state.weekStart,
+                       notes:state.notes },
+               userQuestions:userQuestions, reports:savedReports,
+               seen:(typeof seenIds !== "undefined" && Array.isArray(seenIds)) ? seenIds.slice(-2000) : [] };
+    }
+    var saveTimer = null, saveWarned = false;
+    function saveUserData(){
+      try {
+        window.localStorage.setItem(USER_DATA_KEY, JSON.stringify(userDataSnapshot()));
+        renderDataSummary();
+        return true;
+      } catch(e){
+        if (!saveWarned){
+          saveWarned = true;
+          toast("এই ব্রাউজারে ডেটা সেভ করা যাচ্ছে না (প্রাইভেট মোড/জায়গা শেষ?) — About থেকে Export করে ব্যাকআপ রাখুন।");
+        }
+        return false;
+      }
+    }
+    function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveUserData, 400); }
+    function loadUserData(){
+      try {
+        var raw = window.localStorage.getItem(USER_DATA_KEY);
+        if (!raw){ state.weekStart = weekStartKey(); return; }
+        var norm = normalizeUserData(JSON.parse(raw));
+        if (norm) applyUserData(norm); else state.weekStart = weekStartKey();
+      } catch(e){
+        /* Corrupted or blocked storage: start clean, app still works. */
+        state.weekStart = weekStartKey();
+      }
+    }
+    loadUserData();
+    window.addEventListener("pagehide", function(){
+      if (saveTimer){ clearTimeout(saveTimer); saveTimer = null; saveUserData(); }
+    });
     /* One in-flight/cached promise per data file; a failed fetch is
        evicted so the next tap retries instead of failing forever.
        Files are plain JSON, so the browser's HTTP cache (ETag
@@ -1587,12 +1773,18 @@
       var deptPersonDefs = [], deptConceptDefs = [], deptPersonTerms = [], deptConceptTerms = [];
       var books = [];
       rawBooks.forEach(function(rb){
-        var dates = [], terms = [];
+        var dates = [], terms = [], seenEvent = {}, seenTerm = {}, seenDef = {};
         (rb[1] || []).forEach(function(raw){
           var p = String(raw).split(" — ");
           if (p.length < 2) return;
           var y = p[0].trim(), ev = p.slice(1).join(" — ").trim();
-          if (!yearKind(y) || ev.length < 4 || ev.length > 120) return;
+          /* Ambiguity guard (sample-checked): the same event/term can
+             appear twice in a book's lists with a differently written
+             year or a second definition. Keep only the first, so an
+             equally-correct alternative can never be dealt as a wrong
+             option in a generated question. */
+          if (!yearKind(y) || ev.length < 4 || ev.length > 120 || seenEvent[ev]) return;
+          seenEvent[ev] = 1;
           dates.push({ year:y, event:ev, raw:String(raw) });
           deptEvents.push(ev);
         });
@@ -1600,7 +1792,8 @@
           var p = String(raw).split(" — ");
           if (p.length < 2) return;
           var t = p[0].trim(), df = p.slice(1).join(" — ").trim();
-          if (t.length < 2 || t.length > 60 || df.length < 8 || df.length > 150) return;
+          if (t.length < 2 || t.length > 60 || df.length < 8 || df.length > 150 || seenTerm[t] || seenDef[df]) return;
+          seenTerm[t] = 1; seenDef[df] = 1;
           var isP = isPersonTerm(t);
           terms.push({ term:t, def:df, raw:String(raw), person:isP });
           deptDefs.push(df); deptTermNames.push(t);
@@ -1724,12 +1917,13 @@
             (genData[dept] || []).forEach(function(rb){
               var title = rb[0] || "";
               if (!spec.keys.some(function(k){ return title.indexOf(k) !== -1 || dept.indexOf(k) !== -1; })) return;
-              var dates = [], terms = [];
+              var dates = [], terms = [], seenEvent2 = {}, seenTerm2 = {}, seenDef2 = {};
               (rb[1] || []).forEach(function(raw){
                 var p = String(raw).split(" — ");
                 if (p.length < 2) return;
                 var y = p[0].trim(), ev = p.slice(1).join(" — ").trim();
-                if (!yearKind(y) || ev.length < 4 || ev.length > 120) return;
+                if (!yearKind(y) || ev.length < 4 || ev.length > 120 || seenEvent2[ev]) return;
+                seenEvent2[ev] = 1;
                 dates.push({ year:y, event:ev, raw:String(raw), title:title });
                 (deptEvents[dept] = deptEvents[dept] || []).push(ev);
               });
@@ -1737,7 +1931,8 @@
                 var p = String(raw).split(" — ");
                 if (p.length < 2) return;
                 var t = p[0].trim(), df = p.slice(1).join(" — ").trim();
-                if (t.length < 2 || t.length > 60 || df.length < 8 || df.length > 150) return;
+                if (t.length < 2 || t.length > 60 || df.length < 8 || df.length > 150 || seenTerm2[t] || seenDef2[df]) return;
+                seenTerm2[t] = 1; seenDef2[df] = 1;
                 var isP2 = isPersonTerm(t);
                 terms.push({ term:t, def:df, raw:String(raw), title:title, person:isP2 });
                 (deptDefs[dept] = deptDefs[dept] || []).push(df);
@@ -2186,7 +2381,7 @@
       if (opts.mode) quizMode = opts.mode;
       if (opts.difficulty) quizDifficulty = opts.difficulty;
       quizCount = opts.count || 10;
-      lastQuizOpts = { category: quizCategory, subFilter: quizSubFilter, label: quizSelLabel, mode: quizMode, difficulty: quizDifficulty, count: quizCount, timedSec: opts.timedSec || 0 };
+      lastQuizOpts = { category: quizCategory, subFilter: quizSubFilter, label: quizSelLabel, mode: quizMode, difficulty: quizDifficulty, count: quizCount, timedSec: opts.timedSec || 0, negative: !!opts.negative };
       /* Fetch only what this round needs: the matching half of the
          question bank, plus generated-question inputs for unlimited
          rounds. Classic/model rounds skip the generator inputs. */
@@ -2205,7 +2400,7 @@
     function dealQuiz(opts){
       var deck = buildQuizDeck();
       if (!deck.length){ toast("No questions in the bank yet — add one below."); return; }
-      quiz = { mode: quizMode, cycle: deck, cycleLen: deck.length, list: [], idx: 0, score: 0, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [], order: null, orderIdx: -1, dispA: 0,
+      quiz = { mode: quizMode, cycle: deck, cycleLen: deck.length, list: [], idx: 0, score: 0, wrong: 0, negative: !!opts.negative, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [], order: null, orderIdx: -1, dispA: 0,
                deadline: opts.timedSec ? Date.now() + opts.timedSec*1000 : 0, timerInt: null };
       quiz.list = quizMode === "classic" ? pickClassicRound(deck, quizCount) : deck.slice();
       quizPendingNav = true;
@@ -2274,9 +2469,12 @@
       var baseOpts = useAlt ? (item.opts2 || item.opts) : item.opts;
       quiz.dispOpts = quiz.order.map(function(i){ return baseOpts[i]; });
       $("qCatBadge").textContent = item.sub ? (item.cat === "Islamic History" ? item.sub : item.cat + " · " + item.sub) : item.cat;
+      $("qGenBadge").hidden = !item.gen;
+      $("reportPanel").hidden = true; $("reportNote").value = "";
+      quiz.lastChosen = null;
       $("qNow").textContent = quiz.idx + 1;
       $("qOf").textContent = quiz.mode === "unlimited" ? "∞" : quiz.list.length;
-      $("qScore").textContent = quiz.score;
+      $("qScore").textContent = quiz.negative ? (quiz.score - quiz.wrong * 0.5) : quiz.score;
       $("qStreak").textContent = quiz.streak;
       $("qBarFill").style.width = quizBarPct(false);
       $("qText").textContent = quiz.dispQ;
@@ -2308,10 +2506,12 @@
       var item = quiz.list[quiz.idx];
       var correct = i === quiz.dispA;
       if (correct){ quiz.score++; quiz.streak++; if (quiz.streak > quiz.bestStreak) quiz.bestStreak = quiz.streak; }
-      else quiz.streak = 0;
+      else { quiz.streak = 0; quiz.wrong++; }
       var sq = state.subjectQuiz[item.cat] || (state.subjectQuiz[item.cat] = {a:0, c:0});
       sq.a++; if (correct) sq.c++;
-      quiz.answers.push({ q: quiz.dispQ, bq: item.q, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[quiz.dispA], ok: correct });
+      quiz.lastChosen = quiz.dispOpts[i];
+      quiz.answers.push({ q: quiz.dispQ, bq: item.q, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[quiz.dispA], ok: correct, gen: !!item.gen, ex: item.ex || "" });
+      scheduleSave(); /* subject accuracy persists across reloads */
       var opts = $("qOpts").children;
       for (var k=0;k<opts.length;k++){
         opts[k].disabled = true;
@@ -2319,12 +2519,15 @@
         else if (k === i) opts[k].classList.add("wrong");
         else opts[k].classList.add("dim");
       }
-      $("qScore").textContent = quiz.score;
+      $("qScore").textContent = quiz.negative ? (quiz.score - quiz.wrong * 0.5) : quiz.score;
       $("qStreak").textContent = quiz.streak;
       $("qBarFill").style.width = quizBarPct(true);
       if (correct){ librixPulse($("qScore")); librixPulse($("qStreak")); if (quiz.streak === 3 || quiz.streak % 5 === 0) librixConfetti(45); }
       var ex = $("qExplain");
-      ex.innerHTML = "<b>" + (correct ? "Correct. " : "Not quite. ") + "</b>" + esc(item.ex || "");
+      ex.innerHTML = "<b>" + (correct ? "Correct. " : "Not quite. ") + "</b>" +
+        (item.ex ? "<b>ব্যাখ্যা:</b> " + esc(item.ex)
+                 : "এই প্রশ্নের ব্যাখ্যা এখনো যোগ হয়নি — নিচের Report বাটনে জানালে যোগ করে দেব।") +
+        (quiz.negative && !correct ? " <b>(নেগেটিভ মার্কিং: −০.৫)</b>" : "");
       ex.classList.add("show");
       $("btnNextQ").disabled = false;
     }
@@ -2335,23 +2538,35 @@
       lastRoundTexts = {};
       quiz.answers.forEach(function(an){ lastRoundTexts[an.bq || an.q] = 1; });
       if (quiz.bestStreak > (state.bestStreak || 0)) state.bestStreak = quiz.bestStreak;
-      var pct = Math.round(quiz.score/total*100);
+      /* BCS model tests: real preliminary negative marking.
+         Net = correct − 0.5 × wrong, out of the planned question
+         count; unanswered questions deduct nothing. */
+      var planned = quiz.negative ? Math.max(total, quiz.list.length) : total;
+      var net = quiz.negative ? (quiz.score - quiz.wrong * 0.5) : quiz.score;
+      var pct = Math.max(0, Math.round(net/planned*100));
       state.quizzes++;
       state.scores.push(pct);
       if (state.best === null || pct > state.best) state.best = pct;
       var mins = Math.max(1, Math.round((Date.now() - quiz.startedAt)/60000));
       state.quizMinutes += mins;
+      ensureWeek();
       state.week[todayIdx()] += mins;
+      saveUserData(); /* scores/progress survive reloads */
       showQuizPanel("result");
       $("scoreProg").style.strokeDashoffset = CIRC_SCORE * (1 - pct/100);
-      librixCountUp($("scoreBig"), quiz.score, function(v){ return v + "/" + total; });
+      if (quiz.negative) $("scoreBig").textContent = net + "/" + planned;
+      else librixCountUp($("scoreBig"), quiz.score, function(v){ return v + "/" + total; });
       librixCountUp($("scorePct"), pct, function(v){ return v + "%"; });
       if (pct >= 90) librixConfetti(180); else if (pct >= 70) librixConfetti(110);
       $("scoreMsg").textContent = pct >= 90 ? "Outstanding — that's exam-hall form." :
         pct >= 70 ? "Strong round. Review the misses and it's yours." :
         pct >= 50 ? "Good effort — the explanations below will close the gaps." :
         "Every master was once a beginner. Review each answer and try again.";
-      $("scoreSub").textContent = "You earned " + mins + " study minute" + (mins>1?"s":"") + " in this round.";
+      $("scoreSub").textContent = quiz.negative
+        ? "নেগেটিভ মার্কিংসহ ফলাফল: সঠিক " + bnDigits(quiz.score) + "টি · ভুল " + bnDigits(quiz.wrong) +
+          "টি (−" + bnDigits(quiz.wrong * 0.5) + ") · উত্তর দেননি " + bnDigits(Math.max(0, planned - total)) +
+          "টি (কাটা নেই) · নেট নম্বর " + bnDigits(net) + "/" + bnDigits(planned) + "।"
+        : "You earned " + mins + " study minute" + (mins>1?"s":"") + " in this round.";
       $("scoreStreak").textContent = "Best streak this round: " + quiz.bestStreak + " in a row · All-time best streak: " + (state.bestStreak || 0);
       var rl = $("reviewList"); rl.hidden = true; rl.innerHTML = "";
       quiz.answers.forEach(function(an, n){
@@ -2359,12 +2574,14 @@
         d.className = "review-item";
         d.innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><b>'+(n+1)+'. '+esc(an.q)+'</b><span class="badge '+(an.ok?"ok":"no")+'">'+(an.ok?"Correct":"Wrong")+'</span></div>' +
           '<p class="small" style="margin-top:6px">Your answer: '+esc(an.chosen)+(an.ok ? "" : '<br>Correct answer: <b>'+esc(an.correctAns)+'</b>')+'</p>' +
-          '<p class="muted small">'+esc(an.cat)+'</p>';
+          '<p class="muted small">'+esc(an.cat)+(an.gen ? " · Generated প্রশ্ন" : "")+'</p>' +
+          (an.ex ? '<p class="small" style="margin-top:6px"><b>ব্যাখ্যা:</b> '+esc(an.ex)+'</p>' : "") +
+          '<button type="button" class="btn" data-report-idx="'+n+'" style="padding:6px 12px;min-height:2.2rem;margin-top:8px">⚑ Report this question</button>';
         rl.appendChild(d);
       });
       $("btnReviewToggle").textContent = "Review answers";
       flushSeen();
-      renderCatChips(); renderDashboard();
+      renderCatChips(); renderDashboard(); greet();
     }
     $("btnStartQuiz").addEventListener("click", startQuiz);
     $("btnLangToggle").addEventListener("click", function(){
@@ -2386,11 +2603,72 @@
       else finishQuiz();
     });
     $("btnAgain").addEventListener("click", function(){ startQuiz(lastQuizOpts); });
-    $("btnBcsModel50").addEventListener("click", function(){ startQuiz({ category:"__BCS_ALL__", mode:"classic", difficulty:bcsDifficulty, count:50, timedSec:50*60 }); });
-    $("btnBcsModelExtreme").addEventListener("click", function(){ startQuiz({ category:"__BCS_ALL__", mode:"classic", difficulty:4, count:25, timedSec:25*60 }); });
+    $("btnBcsModel50").addEventListener("click", function(){ startQuiz({ category:"__BCS_ALL__", mode:"classic", difficulty:bcsDifficulty, count:50, timedSec:50*60, negative:true }); });
+    $("btnBcsModelExtreme").addEventListener("click", function(){ startQuiz({ category:"__BCS_ALL__", mode:"classic", difficulty:4, count:25, timedSec:25*60, negative:true }); });
     $("btnReviewToggle").addEventListener("click", function(){
       var rl = $("reviewList"); rl.hidden = !rl.hidden;
       this.textContent = rl.hidden ? "Review answers" : "Hide review";
+    });
+
+    /* ---------------- Report a wrong question ---------------- */
+    function reportWhen(){
+      return new Date().toLocaleString("en-GB", { day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+    }
+    function reportText(r){
+      return "Librix question report\n" +
+        "Type: " + (r.gen ? "Generated question" : "Curated question") + "\n" +
+        "Category: " + (r.cat || "") + "\n" +
+        "Question: " + r.q + "\n" +
+        "Marked correct answer: " + (r.correctAns || "") +
+        (r.chosen ? "\nMy answer: " + r.chosen : "") +
+        (r.note ? "\nWhat looks wrong: " + r.note : "") +
+        "\nReported: " + (r.when || "");
+    }
+    function currentReport(note){
+      var item = quiz.list[quiz.idx];
+      return { q:item.q, cat:item.cat + (item.sub ? " · " + item.sub : ""),
+               correctAns:item.opts[item.a], chosen:(quiz && quiz.lastChosen) || "",
+               note:note || "", gen:!!item.gen, when:reportWhen() };
+    }
+    function saveReport(r){
+      savedReports.unshift(r);
+      savedReports = savedReports.slice(0, 200);
+      saveUserData();
+    }
+    $("btnReportQ").addEventListener("click", function(){
+      if (!quiz) return;
+      var panel = $("reportPanel");
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) $("reportNote").focus();
+    });
+    $("btnReportCancel").addEventListener("click", function(){ $("reportPanel").hidden = true; });
+    $("btnReportSave").addEventListener("click", function(){
+      if (!quiz) return;
+      saveReport(currentReport($("reportNote").value.trim()));
+      $("reportPanel").hidden = true;
+      toast("রিপোর্ট সেভ হয়েছে — About থেকে Copy/Export করে পাঠাতে পারবেন। ধন্যবাদ!");
+    });
+    $("btnReportEmail").addEventListener("click", function(){
+      if (!quiz) return;
+      var r = currentReport($("reportNote").value.trim());
+      saveReport(r); /* keep a local copy too, in case mail is not sent */
+      $("reportPanel").hidden = true;
+      var mail = document.createElement("a");
+      mail.href = "mailto:shakil422@gmail.com?subject=" +
+        encodeURIComponent("Librix question report") + "&body=" +
+        encodeURIComponent(reportText(r).slice(0, 1800));
+      document.body.appendChild(mail); mail.click(); mail.remove();
+    });
+    $("reviewList").addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("[data-report-idx]") : null;
+      if (!btn || !quiz || btn.disabled) return;
+      var an = quiz.answers[+btn.getAttribute("data-report-idx")];
+      if (!an) return;
+      saveReport({ q:an.bq || an.q, cat:an.cat, correctAns:an.correctAns,
+                   chosen:an.chosen, note:"", gen:!!an.gen, when:reportWhen() });
+      btn.disabled = true;
+      btn.textContent = "Reported ✓ — ধন্যবাদ";
+      toast("রিপোর্ট সেভ হয়েছে — About থেকে Copy/Export করে পাঠাতে পারবেন।");
     });
     $("addQForm").addEventListener("submit", function(e){
       e.preventDefault();
@@ -2399,9 +2677,10 @@
       if (!q || opts.some(function(o){ return !o; })) { toast("Please fill in the question and all four options."); return; }
       userQuestions.push({ cat: $("aqSubject").value, q: q, opts: opts, a: parseInt($("aqAns").value,10), ex: $("aqEx").value.trim() || "Added by you — well done for writing your own practice question." });
       deckBankCache = {};
+      saveUserData(); /* custom questions survive reloads */
       this.reset();
       renderCatChips(); renderDashboard();
-      toast("Question added to the bank. It can now appear in your quizzes.");
+      toast("Question added and saved on this device. It can now appear in your quizzes.");
     });
 
     /* ---------------- Notes ---------------- */
@@ -2426,6 +2705,7 @@
         btns[1].addEventListener("click", function(){
           state.notes = state.notes.filter(function(x){ return x.id !== n.id; });
           if (state.editingNote === n.id){ state.editingNote = null; $("noteSubmit").textContent = "Save note"; $("noteForm").reset(); }
+          saveUserData();
           renderNotes(); toast("Note deleted.");
         });
         list.appendChild(card);
@@ -2444,6 +2724,7 @@
         state.notes.unshift({ id: Date.now(), title: title, body: body, when: when });
         toast("Note saved.");
       }
+      saveUserData(); /* notes survive reloads */
       this.reset(); renderNotes();
     });
 
@@ -2452,6 +2733,7 @@
       return '<div class="bar-row"><span>'+esc(label)+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(color||"var(--brand)")+'"></span></span><span class="val">'+esc(valText)+'</span></div>';
     }
     function renderProgress(){
+      ensureWeek();
       var days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
       var max = Math.max.apply(null, state.week.concat([30]));
       var W = 640, H = 190, base = 158, bw = 52, gap = (W - 7*bw)/8;
@@ -2799,7 +3081,10 @@ function librixCountUp(el, to, fmt){
       };
     }
 
-    function notesHTML(n, mins, title){
+    function notesHTML(n, mins, title, source){
+      var srcNote = '<p class="read-time" style="margin-top:12px">' +
+        esc(source || "সূত্র: সিলেবাসভিত্তিক · Librix-এর নিজস্ব নোট") +
+        '। এই নোট Librix-এর নিজস্ব ভাষায় লেখা সারসংক্ষেপ — পাঠ্যবইয়ের হুবহু অনুলিপি নয়। কোনো তথ্যে সন্দেহ হলে মূল বইয়ের সঙ্গে মিলিয়ে নিন, আর ভুল পেলে Contact-এ জানান।</p>';
       if (n.ch && n.ch.length){
         var uid = "nb" + (++notesSeq);
         var totalWords = n.ch.reduce(function(a, c){ return a + String(c.b || "").split(/\s+/).filter(Boolean).length; }, 0);
@@ -2856,6 +3141,7 @@ function librixCountUp(el, to, fmt){
           });
         }
         if (n.sum) h += "<h4>সারসংক্ষেপ</h4><p>" + esc(n.sum) + "</p>";
+        h += srcNote;
         return h;
       }
       var h = '<h4>Overview</h4><p>' + esc(n.ov) + "</p>";
@@ -2875,6 +3161,7 @@ function librixCountUp(el, to, fmt){
           h += '<div class="qa-item"><p><b>Q. ' + esc(x.q) + '</b></p><p>' + esc(x.a) + "</p></div>";
         });
       }
+      h += srcNote;
       return h;
     }
     var HSC_DEPT = "HSC \u00b7 Intermediate";
@@ -3080,6 +3367,14 @@ function librixCountUp(el, to, fmt){
        released from the DOM on close. */
     var LIB_PAGE = 24;
     var libFoundCache = [], libShownCount = 0, libRendered = false, libInitDone = false, libSearchTimer = null, libLastGroup = null;
+    /* Every card credits its source: the reference book's author, or
+       the syllabus the original Librix notes are based on. */
+    function bookSourceLine(b){
+      var a = String(b.a || "");
+      if (/Librix original notes/i.test(a)) return "সূত্র: " + a;
+      if (a === "জাতীয় বিশ্ববিদ্যালয়") return "সূত্র: জাতীয় বিশ্ববিদ্যালয় সিলেবাস · Librix-এর নিজস্ব নোট";
+      return "মূল বইয়ের লেখক: " + a + " · নোট: Librix-এর নিজস্ব সারসংক্ষেপ";
+    }
     function bookCardHTML(dept, b, uniName, riseIdx){
       var lv = deptLevel(dept);
       var unis = unisForDept(dept);
@@ -3088,7 +3383,7 @@ function librixCountUp(el, to, fmt){
         ' data-dept="' + esc(dept) + '" data-idx="' + b.idx + '">' +
         '<span class="badge ok bk-cat">' + esc(dept) + "</span>" +
         "<h3>" + esc(b.t) + "</h3>" +
-        '<p class="author">by ' + esc(b.a) + "</p>" +
+        '<p class="author">' + esc(bookSourceLine(b)) + "</p>" +
         '<p class="topic">' + esc(b.topic) + "</p>" +
         (b.ch ? '<p class="read-time-sm">পূর্ণাঙ্গ নোট · ' + bnNum(b.ch) + "টি অধ্যায় · আনুমানিক পাঠসময় প্রায় " + bnNum(b.mins) + " মিনিট</p>" : "") +
         "<p>" + esc(b.d) + "</p>" +
@@ -3194,7 +3489,7 @@ function librixCountUp(el, to, fmt){
       btn.textContent = "Hide study notes";
       loadBookNotes(b).then(function(n){
         if (panel._lxToken !== token || !panel.classList.contains("open")) return;
-        panel.innerHTML = notesHTML(n, b.mins, b.t);
+        panel.innerHTML = notesHTML(n, b.mins, b.t, bookSourceLine(b));
       }).catch(function(){
         if (panel._lxToken !== token || !panel.classList.contains("open")) return;
         panel.innerHTML = '<p class="read-time">বইটি লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>' +
@@ -3317,24 +3612,111 @@ function librixCountUp(el, to, fmt){
       });
     }
 
-    /* ---------------- Delete all data ---------------- */
-    $("btnWipe").addEventListener("click", function(){
-      state.quizMinutes = 0;
-      state.quizzes = 0; state.scores = []; state.best = null;
-      state.subjectQuiz = {};
-      state.week = [0,0,0,0,0,0,0]; state.notes = []; state.editingNote = null;
-      userQuestions = []; deckBankCache = {};
-      quizCategory = "All"; quizLevel = null; quizSubFilter = null; quizSelLabel = "All subjects (mixed)"; quiz = null;
+    /* ---------------- Your data: export / import / delete ---------------- */
+    function renderDataSummary(){
+      var el = $("dataSummary"); if (!el) return;
+      el.textContent = "এই ডিভাইসে সেভ আছে: " + state.notes.length + "টি নোট · " +
+        userQuestions.length + "টি নিজের প্রশ্ন · " + state.quizzes + "টি কুইজ রাউন্ড · " +
+        savedReports.length + "টি প্রশ্ন-রিপোর্ট।";
+      var box = $("reportsBox");
+      if (box){
+        box.hidden = !savedReports.length;
+        if (savedReports.length)
+          $("reportsText").textContent = savedReports.length +
+            "টি প্রশ্ন-রিপোর্ট সেভ আছে — কপি করে shakil422@gmail.com-এ পাঠান, অথবা Export ফাইলের সঙ্গে এমনিতেই যাবে।";
+      }
+    }
+    function refreshAfterDataChange(){
+      deckBankCache = {};
+      quiz = null;
       showQuizPanel("setup");
       $("noteForm").reset(); $("noteSubmit").textContent = "Save note";
+      renderDashboard(); renderCatChips(); renderBcs(); renderNotes(); renderProgress(); renderDataSummary(); greet();
+    }
+    $("btnExport").addEventListener("click", function(){
+      var payload = { app:"Librix", type:"librix-user-data", version:1,
+                      exportedAt:new Date().toISOString(), data:userDataSnapshot() };
+      try {
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+        var url = URL.createObjectURL(blob);
+        var d = new Date();
+        var pad = function(x){ return (x < 10 ? "0" : "") + x; };
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "librix-my-data-" + d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        toast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে — নিরাপদ জায়গায় রাখুন, এতে আপনার নোট ও স্কোর আছে।");
+      } catch(e){
+        toast("ডাউনলোড করা যায়নি — অন্য ব্রাউজারে চেষ্টা করুন।");
+      }
+    });
+    var pendingImport = null;
+    $("btnImport").addEventListener("click", function(){ $("importFile").click(); });
+    $("importFile").addEventListener("change", function(){
+      var file = this.files && this.files[0];
+      this.value = "";
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024){ toast("ফাইলটি অনেক বড় — এটি Librix ব্যাকআপ ফাইল নয়।"); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var norm = null;
+        try { norm = normalizeUserData(JSON.parse(String(reader.result || ""))); } catch(e){ norm = null; }
+        if (!norm){ toast("এই ফাইলটি পড়া যায়নি — Librix-এর Export করা JSON ফাইল বেছে নিন।"); return; }
+        pendingImport = norm;
+        $("importPreviewText").textContent = "ব্যাকআপে আছে: " + norm.state.notes.length + "টি নোট · " +
+          norm.userQuestions.length + "টি নিজের প্রশ্ন · " + norm.state.quizzes + "টি কুইজ রাউন্ড · " +
+          norm.reports.length + "টি প্রশ্ন-রিপোর্ট।";
+        $("importPreview").hidden = false;
+      };
+      reader.onerror = function(){ toast("ফাইলটি পড়া যায়নি — আবার চেষ্টা করুন।"); };
+      reader.readAsText(file);
+    });
+    $("btnImportCancel").addEventListener("click", function(){
+      pendingImport = null;
+      $("importPreview").hidden = true;
+    });
+    $("btnImportConfirm").addEventListener("click", function(){
+      if (!pendingImport) return;
+      applyUserData(pendingImport);
+      pendingImport = null;
+      $("importPreview").hidden = true;
+      quizCategory = "All"; quizLevel = null; quizSubFilter = null; quizSelLabel = "All subjects (mixed)";
+      saveUserData();
+      refreshAfterDataChange();
+      toast("ডেটা Import হয়েছে — নোট, প্রশ্ন ও স্কোর ফিরে এসেছে।");
+    });
+    $("btnCopyReports").addEventListener("click", function(){
+      var text = savedReports.map(reportText).join("\n\n---\n\n");
+      var showArea = function(){
+        var area = $("reportsCopyArea");
+        area.hidden = false; area.value = text; area.select();
+        toast("নিচের লেখাটা কপি করে ইমেইলে পাঠান।");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          toast("রিপোর্ট কপি হয়েছে — shakil422@gmail.com-এ পাঠিয়ে দিন। ধন্যবাদ!");
+        }).catch(showArea);
+      } else showArea();
+    });
+    $("btnWipe").addEventListener("click", function(){
+      state.quizMinutes = 0;
+      state.quizzes = 0; state.scores = []; state.best = null; state.bestStreak = 0;
+      state.subjectQuiz = {};
+      state.week = [0,0,0,0,0,0,0]; state.weekStart = weekStartKey();
+      state.notes = []; state.editingNote = null;
+      userQuestions = []; savedReports = []; deckBankCache = {};
+      quizCategory = "All"; quizLevel = null; quizSubFilter = null; quizSelLabel = "All subjects (mixed)"; quiz = null;
+      try { window.localStorage.removeItem(USER_DATA_KEY); } catch(e){}
       clearSeen(); lastRoundTexts = {};
-      renderDashboard(); renderCatChips(); renderBcs(); renderNotes(); renderProgress();
+      refreshAfterDataChange();
       toast("All your study data has been deleted from this browser.");
     });
 
     /* ---------------- Init (home only; other views build on entry) ---------------- */
     greet();
     renderDashboard();
+    renderDataSummary();
     /* Nothing is fetched on the home screen. The generated-question
        pool warms in tiny idle slices (6ms, idle-time only) when the
        quiz or BCS view is first opened, so the first quiz still
