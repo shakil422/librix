@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://librix.goatcounter.com https://bn.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://librix.goatcounter.com https://bn.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="manifest" href="assets/manifest.json" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1E3A8A" />
@@ -933,7 +933,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v4.7</p>
+          <p class="muted small">Version v4.8</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -976,7 +976,7 @@
           <ul>
             <li><strong>No accounts, no sign-up.</strong> We never ask for your name, password, phone number or payment details.</li>
             <li><strong>Anonymous visit counting only.</strong> We use GoatCounter, a privacy-friendly, cookie-free counter, to see aggregate visit numbers. It does not track you across other websites and does not collect personal data. There are no advertising trackers.</li>
-            <li><strong>Ask searches.</strong> When you use “প্রশ্ন করো”, the question you type is sent to Wikipedia (Bangla/English) and DuckDuckGo to find an answer, alongside searching Librix notes on your device. Do not enter personal or sensitive information in a question.</li>
+            <li><strong>Ask searches &amp; explanations.</strong> When you use “প্রশ্ন করো”, the question you type is sent to Wikipedia (Bangla/English), DuckDuckGo and an answer-generation service (Pollinations) to compose an answer, alongside searching Librix notes on your device. If you tap “সহজ করে বুঝিয়ে দাও” in a chapter or “কেন ভুল হলো বুঝিয়ে দাও” in a quiz, the relevant chapter excerpt or quiz question and answers are sent to that same service to prepare the explanation. Do not enter personal or sensitive information in a question.</li>
             <li><strong>No advertising at present.</strong> Librix currently shows no ads and loads no ad-network code. If advertising (such as Google AdSense) is introduced in the future, the Privacy Policy will be updated first to explain any cookies and your choices.</li>
             <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser (localStorage) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
             <li><strong>Protected rendering.</strong> Everything you type — including imported backup files — is validated and sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page carries a Content Security Policy (CSP) that limits where scripts and resources may load from.</li>
@@ -1024,8 +1024,8 @@
           <p>Because your study data is kept in your browser's local storage, it survives page reloads on the same device and browser. It stays there until you delete it: the <strong>“Delete all my data”</strong> button in the About section erases your notes, custom questions, scores and saved reports from this browser immediately, at any time. You can also <strong>Export</strong> a backup file (JSON) of your data and <strong>Import</strong> it later or on another device, from the same place. Clearing your browser's site data, switching browsers, or using private/incognito mode can remove or prevent this storage, so export a backup of anything important. On a shared device, remember that anyone using the same browser profile can see locally stored notes — delete them when you are done, and do not store sensitive personal information in study notes.</p>
           <h3>3. Advertising</h3>
           <p>Librix currently displays <strong>no advertising</strong> and loads no advertising-network code or ad cookies. If advertising is introduced in the future — for example through Google AdSense — this policy will be updated before ads go live to explain which partners are used, that advertising partners may use cookies or similar technologies to serve and measure ads, and how you can manage ad personalisation through Google's Privacy &amp; Terms pages and your Google Ads Settings, or by disabling cookies in your browser. The core study features will continue to work either way.</p>
-          <h3>4. Ask searches and analytics</h3>
-          <p>When you use the “প্রশ্ন করো” (Ask) feature, Librix searches its own notes and also sends the question you typed to Wikipedia (Bangla and English editions) and DuckDuckGo so those services can return matching summaries or instant answers. Those providers receive the question and ordinary technical request information (such as IP address and browser details) under their own privacy policies. Librix does not attach your account identity—there is no account—or your locally stored study data to the question. Please do not enter personal, sensitive, or confidential information in an Ask question.</p>
+          <h3>4. Ask searches, explanations and analytics</h3>
+          <p>When you use the “প্রশ্ন করো” (Ask) feature, Librix searches its own notes and also sends the question you typed to Wikipedia (Bangla and English editions), DuckDuckGo and an answer-generation service (Pollinations) so those services can return matching summaries, instant answers and a composed answer. The same answer-generation service receives a chapter excerpt when you tap “সহজ করে বুঝিয়ে দাও”, and the quiz question with your chosen and the correct answer when you tap “কেন ভুল হলো বুঝিয়ে দাও”. Those providers receive the question and ordinary technical request information (such as IP address and browser details) under their own privacy policies. Librix does not attach your account identity—there is no account—or your locally stored study data to the question. Please do not enter personal, sensitive, or confidential information in an Ask question.</p>
           <p>We use GoatCounter, a privacy-friendly visitor counter, to count how many people visit Librix, so we can see how the app is being used and improve it. Its small counting script is the only analytics code on the site. GoatCounter counting is anonymous and cookie-free: it does not use cookies, does not track you across other websites, and does not collect personal data — no names, accounts or anything that identifies you as an individual. Only aggregate visit counts are recorded. This matches the “Security &amp; Privacy” summary in the About section.</p>
           <h3>5. Children's privacy</h3>
           <p>Librix is an educational tool suitable for students. We do not knowingly collect personal information from children. Because the app has no accounts and keeps study data only in the user's own browser on their device, no personal data about children is transmitted to us.</p>
@@ -1067,7 +1067,7 @@
       <section class="view" id="view-ask">
         <div class="card" style="margin-top:18px">
           <h2 style="font-size:1.3rem">প্রশ্ন করো — উত্তর খোঁজো</h2>
-          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — প্রথমে Librix-এর নোট, তারপর বাংলা ও English Wikipedia এবং DuckDuckGo থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা বা English, দুই ভাষাতেই প্রশ্ন করা যাবে। বাইরের উৎসে খুঁজতে প্রশ্নটি ওই সেবাগুলোতে পাঠানো হয়; ব্যক্তিগত তথ্য লিখবেন না।</p>
+          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — প্রথমে Librix-এর নোট, তারপর বাংলা ও English Wikipedia এবং DuckDuckGo থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা বা English, দুই ভাষাতেই প্রশ্ন করা যাবে। উত্তর খুঁজতে ও সাজাতে প্রশ্নটি বাইরের সেবাগুলোতে পাঠানো হয়; ব্যক্তিগত তথ্য লিখবেন না।</p>
           <form id="askForm" style="margin-top:14px">
             <div class="field">
               <label for="askInput">আপনার প্রশ্ন</label>
@@ -1090,7 +1090,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.7</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.8</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1154,6 +1154,14 @@
         border-radius:14px; margin-top:14px; border:1px solid var(--line); }
       .ask-more{ display:inline-block; margin-top:14px; font-weight:700; color:var(--brand); }
       .ask-note{ margin-top:16px; }
+      .lx-answer{ border:1.5px solid var(--brand-soft); }
+      .lx-answer h3{ margin-top:2px; }
+      .lx-loading{ color:var(--muted); }
+      .lx-explain{ background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
+        padding:13px 16px; margin-top:14px; line-height:1.8; color:var(--ink); }
+      .lx-explain p{ margin-top:8px; }
+      .lx-explain ul{ margin:6px 0 0; padding-left:20px; }
+      .lx-why-btn{ margin-top:10px; }
       .footer{ margin-top:28px; padding:18px 6px 10px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:.88rem; }
       .footer-links{ display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:center; margin-bottom:8px; }
       .footer-links button,.footer-links a{
@@ -3003,7 +3011,9 @@
       ex.innerHTML = "<b>" + (correct ? "Correct. " : "Not quite. ") + "</b>" +
         (item.ex ? "<b>ব্যাখ্যা:</b> " + esc(item.ex)
                  : "এই প্রশ্নের ব্যাখ্যা এখনো যোগ হয়নি — নিচের Report বাটনে জানালে যোগ করে দেব।") +
-        (quiz.negative && !correct ? " <b>(নেগেটিভ মার্কিং: −০.৫)</b>" : "");
+        (quiz.negative && !correct ? " <b>(নেগেটিভ মার্কিং: −০.৫)</b>" : "") +
+        (!correct ? '<br><button type="button" class="btn lx-why-btn" data-why-wrong>কেন ভুল হলো বুঝিয়ে দাও</button>' +
+                     '<div class="lx-explain" data-why-out hidden></div>' : "");
       ex.classList.add("show");
       $("btnLangToggle").disabled = true; /* no silent dead tap after answering */
       var nextBtn = $("btnNextQ");
@@ -3437,6 +3447,57 @@ function librixCountUp(el, to, fmt){
     function inlineFmt(s){
       return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
     }
+    /* ---- Answer composition layer ----
+       Composes a short answer/explanation from a prompt through a
+       free, key-less text service. No name or label is shown in the
+       UI; the Privacy Policy discloses the data flow. Results are
+       cached in memory for the session to respect the free limit,
+       and any failure resolves to null so callers can stay silent. */
+    var lxCache = {};
+    function lxCompose(prompt){
+      var key = String(prompt).slice(0, 400);
+      if (lxCache[key]) return Promise.resolve(lxCache[key]);
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
+      var url = "https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai";
+      return fetch(url, { headers: { "Accept": "text/plain" },
+                          signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(function(text){
+          if (timer) clearTimeout(timer);
+          text = String(text || "").trim();
+          if (text.length < 20) return null;
+          if (Object.keys(lxCache).length > 40) lxCache = {};
+          lxCache[key] = text;
+          return text;
+        })
+        .catch(function(){ if (timer) clearTimeout(timer); return null; });
+    }
+    function lxRichHTML(text){
+      var norm = String(text || "")
+        .replace(/^\s*#{1,6}\s+/gm, "## ")
+        .replace(/^\s*[-–]\s+/gm, "• ")
+        .replace(/^\s*\d+[.)]\s+/gm, "• ");
+      var lines = norm.split("\n"), grouped = [];
+      lines.forEach(function(l, i){
+        var prev = lines[i - 1] || "";
+        if (i && ((l.indexOf("• ") === 0 && prev.indexOf("• ") !== 0 && prev.trim()) ||
+                  (l.indexOf("## ") === 0 && prev.trim()))) grouped.push("");
+        grouped.push(l);
+      });
+      return para(grouped.join("\n"));
+    }
+    function lxExplainInto(el, prompt){
+      if (!el) return;
+      el.hidden = false;
+      el.innerHTML = '<p class="lx-loading">ব্যাখ্যা সাজানো হচ্ছে…</p>';
+      lxCompose(prompt).then(function(text){
+        if (!document.body.contains(el)) return;
+        el.innerHTML = text ? lxRichHTML(text) +
+            '<p class="muted small" style="margin-top:10px">পরীক্ষার আগে নোটের সঙ্গে মিলিয়ে নিন।</p>'
+          : '<p class="muted">এখন ব্যাখ্যা আনা যাচ্ছে না — একটু পরে আবার চেষ্টা করুন।</p>';
+      });
+    }
     function para(s){
       /* Rich chapter format: "## " subheadings, "★ " key-fact callouts,
          "• " bullet lines (timeline under a ঘটনাক্রম heading, terms under
@@ -3651,11 +3712,15 @@ function librixCountUp(el, to, fmt){
             '<p class="ch-meta"><span>প্রায় ' + bnNum(String(words).replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + " শব্দ</span>" +
             "<span>পাঠসময় প্রায় " + bnNum(cmins) + " মিনিট</span>" +
             (c.full ? "<span>পূর্ণাঙ্গ অধ্যায়</span>" : "") + "</p>" +
-            (book ? '<div class="ch-tools"><button type="button" class="rt-btn' +
+            '<div class="ch-tools">' +
+            (book ? '<button type="button" class="rt-btn' +
               (isBookmarked(book.di + "-" + book.idx, i) ? " on" : "") +
               '" data-bookmark-ch="' + i + '" data-bookmark-title="' + esc(headTitle) + '">' +
               (isBookmarked(book.di + "-" + book.idx, i) ? "বুকমার্ক করা আছে" : "বুকমার্ক করুন") +
-              '</button></div>' : "") + "</div>" +
+              '</button>' : "") +
+            '<button type="button" class="rt-btn" data-simplify-ch="' + i + '">সহজ করে বুঝিয়ে দাও</button>' +
+            '</div></div>' +
+            '<div class="lx-explain" data-simplify-out hidden></div>' +
             para(body);
           if (c.s) h += '<p class="ch-sum"><b>অধ্যায় সারসংক্ষেপ:</b> ' + esc(c.s) + "</p>";
           h += "</div>";
@@ -4249,6 +4314,36 @@ function librixCountUp(el, to, fmt){
       if (nextBtn){
         var panel = nextBtn.closest(".notes-panel");
         readerJump(panel, nextBtn.closest(".reader-tools"), (panel._readerPos || 0) + 1);
+        return;
+      }
+      var simpBtn = t.closest ? t.closest("[data-simplify-ch]") : null;
+      if (simpBtn){
+        var chapterEl = simpBtn.closest(".chapter");
+        var outEl = chapterEl ? chapterEl.querySelector("[data-simplify-out]") : null;
+        if (!chapterEl || !outEl) return;
+        if (!outEl.hidden && outEl.getAttribute("data-done") === "1"){ outEl.hidden = true; return; }
+        var clone = chapterEl.cloneNode(true);
+        clone.querySelectorAll(".ch-head, .ch-tools, [data-simplify-out]").forEach(function(n){ n.remove(); });
+        var chapterText = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim().slice(0, 3800);
+        var headEl = chapterEl.querySelector(".ch-head h4");
+        var chapterTitle = headEl ? headEl.textContent.trim() : "";
+        var bnChapter = /[\u0980-\u09FF]/.test(chapterText);
+        simpBtn.disabled = true;
+        lxExplainInto(outEl,
+          "You are a patient teacher for Bangladeshi students. Explain the following study chapter in very simple " +
+          (bnChapter ? "Bangla" : "English") +
+          ", as if to a student meeting it for the first time. Structure: (1) the main idea in 2-3 sentences, " +
+          "(2) the key points as short bullets, (3) one everyday example or analogy, (4) what to remember for the exam. " +
+          "Stay faithful to the text; do not invent facts or dates. Keep it under 300 words. Do not mention yourself.\n\n" +
+          "Chapter: " + chapterTitle + "\n\n" + chapterText);
+        var waitDone = setInterval(function(){
+          if (!outEl.querySelector(".lx-loading")){
+            clearInterval(waitDone);
+            simpBtn.disabled = false;
+            if (outEl.textContent.indexOf("এখন ব্যাখ্যা আনা যাচ্ছে না") === -1)
+              outEl.setAttribute("data-done", "1");
+          }
+        }, 400);
         return;
       }
       var bmBtn = t.closest ? t.closest("[data-bookmark-ch]") : null;
@@ -4894,8 +4989,33 @@ function librixCountUp(el, to, fmt){
         askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
         return;
       }
-      askRender('<div class="ask-ans"><p class="muted">Librix নোট, Wikipedia ও DuckDuckGo-তে উত্তর খোঁজা হচ্ছে…</p></div>');
+      askRender('<div id="askSynth"><div class="ask-ans card lx-answer" style="padding:18px">' +
+        '<h3>উত্তর</h3><p class="lx-loading">উত্তর সাজানো হচ্ছে…</p></div></div>' +
+        '<div id="askSources"><div class="ask-ans"><p class="muted">Librix নোট, Wikipedia ও DuckDuckGo-তে উত্তর খোঁজা হচ্ছে…</p></div></div>');
       var isBangla = /[\u0980-\u09FF]/.test(q);
+      var synthState = "pending", sourcesState = "pending";
+      function maybeNoAnswer(){
+        if (seq !== askSeq || synthState !== "failed" || sourcesState !== "empty") return;
+        var host = $("askSources");
+        if (host) host.innerHTML = '<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর খুঁজে পাইনি।</strong></p>' +
+          '<p class="muted">বিষয়ের মূল নাম বা পরিভাষা দিয়ে আরেকটু নির্দিষ্ট করে প্রশ্ন করুন।</p></div>';
+      }
+      lxCompose(
+        "Answer the following question for a Bangladeshi student preparing for exams. Reply in " +
+        (isBangla ? "simple, clear Bangla" : "simple, clear English") +
+        ". Start with the direct answer in 1-2 sentences, then a short explanation, then key points as short bullets " +
+        "if useful. Be accurate and exam-ready; if you are unsure about a fact or date, say so instead of guessing. " +
+        "Under 220 words. Do not mention yourself or how the answer was made.\n\nQuestion: " + q
+      ).then(function(text){
+        if (seq !== askSeq) return;
+        var host = $("askSynth");
+        if (!host) return;
+        if (!text){ synthState = "failed"; host.innerHTML = ""; maybeNoAnswer(); return; }
+        synthState = "done";
+        host.innerHTML = '<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3>' +
+          lxRichHTML(text) +
+          '<p class="muted small" style="margin-top:12px">পরীক্ষার আগে নোটের সঙ্গে মিলিয়ে নিন।</p></div>';
+      });
       var jobs = [
         { name: "Librix নোট", run: function(){ return askLocal(q, tokens); } },
         { name: "Wikipedia", run: function(){
@@ -4920,20 +5040,25 @@ function librixCountUp(el, to, fmt){
                        html: r.hit.html || askExternalCard(r.hit) });
         });
         cards.sort(function(a, b){ return b.score - a.score; });
+        var sourcesHost = $("askSources");
+        if (!sourcesHost) return;
         if (!cards.length){
-          askRender('<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর খুঁজে পাইনি।</strong></p>' +
-            '<p class="muted">বিষয়ের মূল নাম বা পরিভাষা দিয়ে আরেকটু নির্দিষ্ট করে প্রশ্ন করুন।</p>' +
-            (failed.length ? '<p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' + esc(failed.join(", ")) + ') — ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>' : "") +
-            "</div>");
+          sourcesState = "empty";
+          sourcesHost.innerHTML = failed.length
+            ? '<div class="ask-ans ask-note"><p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' +
+              esc(failed.join(", ")) + ') — ইন্টারনেট দেখে আবার চেষ্টা করুন।</p></div>'
+            : "";
+          maybeNoAnswer();
           return;
         }
+        sourcesState = "done";
         var html = cards.map(function(c){ return c.html; }).join("");
         if (failed.length){
           html += '<div class="ask-ans ask-note"><p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' +
             esc(failed.join(", ")) + ') — উপরে পাওয়া উত্তরগুলো দেখানো হলো।</p></div>';
         }
         html += '<p class="muted small" style="margin-top:14px">উত্তরগুলো জ্ঞান-উৎস থেকে খুঁজে সাজানো; গুরুত্বপূর্ণ তথ্য মূল উৎসে যাচাই করে নিন।</p>';
-        askRender(html);
+        sourcesHost.innerHTML = html;
         touchActivity();
       });
     }
@@ -4950,6 +5075,32 @@ function librixCountUp(el, to, fmt){
       document.addEventListener("click", function(e){
         var ex = e.target.closest("[data-ask-example]");
         if (ex){ $("askInput").value = ex.getAttribute("data-ask-example"); askSearch(ex.getAttribute("data-ask-example")); return; }
+        var why = e.target.closest("[data-why-wrong]");
+        if (why){
+          var whyOut = why.parentElement.querySelector("[data-why-out]");
+          if (whyOut && quiz && quiz.locked){
+            if (!whyOut.hidden && whyOut.getAttribute("data-done") === "1"){ whyOut.hidden = true; return; }
+            var item = quiz.list[quiz.idx];
+            var bnQ = /[\u0980-\u09FF]/.test(quiz.dispQ);
+            why.disabled = true;
+            lxExplainInto(whyOut,
+              "A student answered a multiple-choice question wrongly. In simple " + (bnQ ? "Bangla" : "English") +
+              ", briefly explain: (1) why the chosen answer is wrong, (2) why the correct answer is right, " +
+              "(3) one short memory trick. Under 120 words. Be accurate; do not mention yourself.\n\n" +
+              "Question: " + quiz.dispQ + "\nChosen (wrong): " + quiz.lastChosen +
+              "\nCorrect: " + quiz.dispOpts[quiz.dispA] +
+              (item.ex ? "\nNote: " + item.ex : ""));
+            var waitWhy = setInterval(function(){
+              if (!whyOut.querySelector(".lx-loading")){
+                clearInterval(waitWhy);
+                why.disabled = false;
+                if (whyOut.textContent.indexOf("এখন ব্যাখ্যা আনা যাচ্ছে না") === -1)
+                  whyOut.setAttribute("data-done", "1");
+              }
+            }, 400);
+          }
+          return;
+        }
         var op = e.target.closest("[data-ask-open]");
         if (op) openBookInLibrary(op.getAttribute("data-ask-open"), parseInt(op.getAttribute("data-ask-ch"), 10) || 0);
       });
