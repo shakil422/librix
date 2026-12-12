@@ -331,7 +331,7 @@
         border-top:1px solid var(--line);
         padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
       }
-      .tabbar-in{ max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(8,1fr); }
+      .tabbar-in{ max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(7,1fr); }
       .tab{
         border:none; background:transparent; display:flex; flex-direction:column; align-items:center;
         gap:2px; padding:9px 2px 7px; font-size:.74rem; font-weight:600; color:var(--muted); min-height:56px;
@@ -576,11 +576,6 @@
               <button type="button" data-goto="ask">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
                 <span>প্রশ্ন করো — উত্তর খোঁজো<small>Librix নোট, Wikipedia ও DuckDuckGo থেকে উত্তর খুঁজুন</small></span>
-                <span class="arr">→</span>
-              </button>
-              <button type="button" data-goto="council">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>
-                <span>বিজ্ঞানী পরিষদ — ১,০০০ বিজ্ঞানীর গবেষণা-কক্ষ<small>প্রতিদিনের অধ্যয়ন-আইডিয়া ও পড়াশোনার সমস্যার সমাধান-পরিকল্পনা</small></span>
                 <span class="arr">→</span>
               </button>
               <button type="button" data-goto="notes">
@@ -1082,40 +1077,6 @@
         </div>
       </section>
 
-      <!-- ======================= COUNCIL / বিজ্ঞানী পরিষদ ======================= -->
-      <section class="view" id="view-council">
-        <div class="card cn-hero" style="margin-top:18px">
-          <p class="cn-kicker">গবেষণা-কক্ষ</p>
-          <h2 style="font-size:1.45rem">বিজ্ঞানী পরিষদ</h2>
-          <p class="cn-big"><span id="cnCount">০</span> <span class="cn-big-sub">বিজ্ঞানী আপনার পড়াশোনার জন্য কাজ করছেন</span></p>
-          <p class="muted">এই পরিষদ একটি অধ্যয়ন-পদ্ধতির রূপক: শেখার বিজ্ঞান, মনোবিজ্ঞান ও পরীক্ষা-গবেষণার প্রমাণিত কৌশলগুলোকে আটটি গবেষণা-বিভাগে সাজিয়ে প্রতিদিন একটি করে কার্যকর আইডিয়া ও সমস্যা অনুযায়ী সমাধান-পরিকল্পনা দেওয়া হয়।</p>
-        </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="card-head"><h2>আজকের পরিষদ-আইডিয়া</h2></div>
-          <div id="cnDaily" aria-live="polite"></div>
-        </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="card-head"><h2>পরিষদের বিভাগসমূহ</h2></div>
-          <p class="muted small" style="margin-bottom:14px">আটটি বিভাগে মোট ১,০০০ বিজ্ঞানী — প্রতিটি বিভাগ নিজের ক্ষেত্রের গবেষণা থেকে আজকের আইডিয়া তুলে ধরছে।</p>
-          <div class="cn-grid" id="cnDivisions"></div>
-        </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="card-head"><h2>পরিষদকে জিজ্ঞেস করো</h2></div>
-          <p class="muted small">পড়াশোনার কোন সমস্যাটি আপনাকে সবচেয়ে বেশি ভোগাচ্ছে? বেছে নিন — সংশ্লিষ্ট বিভাগের বিজ্ঞানীরা ধাপে ধাপে সমাধান-পরিকল্পনা দেবেন।</p>
-          <div class="ask-chips" id="cnProblems"></div>
-          <div id="cnPlan" aria-live="polite"></div>
-        </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="card-head"><h2>পরিষদের কাজের বোর্ড</h2></div>
-          <p class="muted small" style="margin-bottom:12px">Librix-এর উন্নয়নে পরিষদের চলমান কাজ — যা সত্যিই চলছে, তাই এখানে লেখা আছে।</p>
-          <div id="cnBoard"></div>
-        </div>
-      </section>
-
       <!-- ======================= FOOTER ======================= -->
       <footer class="footer">
         <nav class="footer-links" aria-label="Footer">
@@ -1124,7 +1085,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.6</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.5</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1151,10 +1112,6 @@
         <button type="button" class="tab" data-goto="ask">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
           প্রশ্ন করো
-        </button>
-        <button type="button" class="tab" data-goto="council">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>
-          পরিষদ
         </button>
         <button type="button" class="tab" data-goto="notes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
@@ -1185,39 +1142,6 @@
       .ask-rel button{ text-align:left; border:1px solid var(--line); background:var(--surface);
         border-radius:12px; padding:11px 14px; cursor:pointer; color:var(--ink); font-size:.95rem; }
       .ask-rel button:hover{ border-color:var(--brand); }
-
-      /* ---------- Council (বিজ্ঞানী পরিষদ) ---------- */
-      .cn-hero{ background:linear-gradient(135deg,var(--brand-soft),var(--surface) 65%); }
-      .cn-kicker{ color:var(--brand); font-weight:700; font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; }
-      .cn-big{ font-size:2.6rem; font-weight:800; line-height:1.15; margin:6px 0 8px; color:var(--ink); }
-      .cn-big-sub{ font-size:1rem; font-weight:600; color:var(--muted); }
-      .cn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
-      .cn-div{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--surface);
-        animation:cnIn .5s ease both; }
-      .cn-div h3{ font-size:1.02rem; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
-      .cn-div .cn-n{ color:var(--brand); font-weight:800; white-space:nowrap; }
-      .cn-div p{ margin-top:7px; line-height:1.65; font-size:.94rem; }
-      .cn-div .cn-idea{ background:var(--accent-soft); border-radius:10px; padding:9px 12px; margin-top:10px; }
-      .cn-tag{ display:inline-block; font-size:.78rem; font-weight:700; color:var(--brand);
-        background:var(--brand-soft); border-radius:99px; padding:3px 10px; margin-bottom:8px; }
-      .cn-daily h3{ font-size:1.15rem; }
-      .cn-daily p{ margin-top:8px; line-height:1.75; }
-      .cn-steps{ margin:12px 0 0 1.2em; line-height:1.8; }
-      .cn-plan{ margin-top:16px; border:1px solid var(--line); border-radius:14px; padding:16px 18px;
-        background:var(--surface); animation:cnIn .45s ease both; }
-      .cn-plan h3{ font-size:1.08rem; }
-      .cn-plan p{ margin-top:8px; line-height:1.75; }
-      .cn-board{ display:grid; gap:10px; }
-      .cn-task{ display:flex; justify-content:space-between; align-items:center; gap:12px;
-        border:1px solid var(--line); border-radius:12px; padding:12px 14px; animation:cnIn .5s ease both; }
-      .cn-task b{ display:block; }
-      .cn-task small{ color:var(--muted); }
-      .cn-status{ flex:none; font-size:.8rem; font-weight:700; border-radius:99px; padding:4px 12px; }
-      .cn-st-run{ background:var(--accent-soft); color:var(--ink); }
-      .cn-st-done{ background:var(--green-soft); color:var(--ink); }
-      .cn-st-plan{ background:var(--surface-2); color:var(--muted); }
-      @keyframes cnIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
-      @media (prefers-reduced-motion:reduce){ .cn-div,.cn-plan,.cn-task{ animation:none; } }
       .ask-rel small{ display:block; color:var(--muted); margin-top:2px; }
       .ask-badge{ display:inline-block; border:1px solid var(--line); background:var(--surface-2);
         color:var(--brand); border-radius:99px; padding:3px 10px; font-size:.8rem; font-weight:700; }
@@ -1452,7 +1376,6 @@
       }
       else if (view === "bcs"){ renderBcs(); schedulePoolBuild(); warmBank("bcs"); }
       else if (view === "notes") renderNotes();
-      else if (view === "council") renderCouncil();
       else if (view === "about") renderDataSummary();
       else if (view === "library"){
         initLibrary();
@@ -4449,184 +4372,6 @@ function librixCountUp(el, to, fmt){
       go("library");
       var grid = $("libGrid");
       setTimeout(function(){ grid.scrollIntoView({ block: "start" }); }, 60);
-    });
-
-
-    /* ---------------- Council (বিজ্ঞানী পরিষদ) ----------------
-       A study-method metaphor: evidence-based learning techniques
-       organised as eight research divisions totalling 1,000
-       scientists. Daily idea rotates by date; problem plans are
-       pre-written; the work board lists only work truly ongoing. */
-    var CN_DIVISIONS = [
-      { name:"স্মৃতি ও শেখা", n:160, duty:"কীভাবে পড়া দীর্ঘদিন মনে থাকে — spaced repetition ও active recall-এর গবেষণা এই বিভাগের দায়িত্বে।",
-        ideas:["আজ পড়া অধ্যায়টি বই বন্ধ করে নিজের ভাষায় লিখুন — মনে করার চেষ্টাই স্মৃতিকে শক্ত করে।",
-               "গতকালের পড়া আজ ১০ মিনিট, তারপর ৩ দিন পর আবার — ব্যবধান বাড়িয়ে রিভিশন দিন।",
-               "প্রতিটি অধ্যায়ের শেষে নিজেকে ৫টি প্রশ্ন করুন, উত্তর না দেখে বলার চেষ্টা করুন।"] },
-      { name:"মনোযোগ ও অভ্যাস", n:150, duty:"মনোযোগ ধরে রাখা ও নিয়মিত পড়ার অভ্যাস গড়ার কৌশল নিয়ে কাজ করে এই বিভাগ।",
-        ideas:["২৫ মিনিট পড়া, ৫ মিনিট বিরতি — টাইমার ধরে পড়লে মনোযোগ ভাঙে কম।",
-               "পড়ার আগে ফোন অন্য ঘরে রাখুন; চোখের সামনে না থাকলেই টান কমে যায়।",
-               "প্রতিদিন একই সময়ে একই জায়গায় বসুন — পরিবেশই অভ্যাসের সংকেত হয়ে ওঠে।"] },
-      { name:"পরীক্ষা-কৌশল", n:140, duty:"প্রশ্ন বাছাই, সময় ব্যবস্থাপনা ও উত্তর লেখার কৌশল — পরীক্ষার হলের গবেষণা এখানে।",
-        ideas:["মডেল টেস্টে প্রতিটি প্রশ্নে সময় বেঁধে দিন; আটকে গেলে চিহ্ন দিয়ে এগিয়ে যান।",
-               "ভুল উত্তরের খাতা রাখুন — একই ভুল দ্বিতীয়বার না করাই সবচেয়ে বড় নম্বর।",
-               "উত্তর লেখার আগে ৩০ সেকেন্ড পয়েন্টগুলো সাজিয়ে নিন, লেখা হবে গোছানো।"] },
-      { name:"গণিত ও যুক্তি", n:130, duty:"গণিতের ভয় কাটানো ও যুক্তিভিত্তিক চিন্তা শক্ত করার পদ্ধতি খোঁজে এই বিভাগ।",
-        ideas:["এক ধরনের অঙ্ক টানা না করে মিশিয়ে অনুশীলন করুন — কোন সূত্র কখন, সেটাই শেখা হয়।",
-               "উত্তর মেলানোর আগে নিজে যাচাই করুন: একক, চিহ্ন ও মাত্রা ঠিক আছে তো?",
-               "কঠিন অঙ্কে আটকালে ছোট সংখ্যা বসিয়ে আগে ধারণাটা পরিষ্কার করুন।"] },
-      { name:"ভাষা", n:110, duty:"বাংলা ও English — শব্দভাণ্ডার, ব্যাকরণ ও লেখার দক্ষতা বাড়ানোর গবেষণা এই বিভাগে।",
-        ideas:["নতুন শব্দ শিখলে নিজের জীবনের একটি বাক্যে ব্যবহার করুন — শব্দটা আপনার হয়ে যাবে।",
-               "প্রতিদিন ১০ মিনিট জোরে পড়ুন; উচ্চারণ ও বোঝা দুটোই বাড়ে।",
-               "রচনার আগে কাঠামো লিখুন: ভূমিকা, তিনটি মূল পয়েন্ট, উপসংহার।"] },
-      { name:"বিজ্ঞান", n:120, duty:"পদার্থ, রসায়ন, জীববিজ্ঞান — ধারণা পরিষ্কার করে শেখার পদ্ধতি এই বিভাগের কাজ।",
-        ideas:["সূত্র মুখস্থের আগে জানুন সূত্রটা কোথা থেকে এলো — উৎস জানলে ভুলে যাওয়া কঠিন।",
-               "প্রতিটি প্রক্রিয়া ছবি এঁকে বোঝান; চিত্র মনে থাকে লেখার চেয়ে বেশি।",
-               "দৈনন্দিন জীবনের উদাহরণ খুঁজুন — রান্নাঘরেও রসায়ন, মাঠেও পদার্থবিজ্ঞান।"] },
-      { name:"ইতিহাস ও সমাজ", n:90, duty:"তারিখ ও ঘটনাকে গল্পের সূত্রে গাঁথা — ইতিহাস মনে রাখার কৌশল এখানে গবেষণা হয়।",
-        ideas:["ঘটনাগুলোকে কারণ-ফলাফলের শিকলে সাজান; বিচ্ছিন্ন তারিখ মনে থাকে না, শিকল থাকে।",
-               "একটি সময়রেখা (timeline) এঁকে দেয়ালে রাখুন, প্রতিদিন চোখ বুলান।",
-               "প্রতিটি যুগের জন্য একটি করে মূল প্রশ্ন ঠিক করুন: এই যুগে সবচেয়ে বড় বদল কী?"] },
-      { name:"প্রযুক্তি", n:100, duty:"ডিজিটাল সরঞ্জাম দিয়ে পড়া সহজ করা — অ্যাপ, কুইজ ও অনলাইন সম্পদের সঠিক ব্যবহার এই বিভাগ দেখে।",
-        ideas:["কুইজে ভুল করা প্রশ্নগুলো নোটে তুলে রাখুন, সপ্তাহে একবার ঝালিয়ে নিন।",
-               "পড়ার সময় নোটিফিকেশন বন্ধ রাখুন — একটি বিঘ্ন মানে আবার মনোযোগ গড়ার খরচ।",
-               "নিজের অগ্রগতি সংখ্যায় দেখুন: স্ট্রিক ও স্কোরই পরের দিনের প্রেরণা।"] }
-    ];
-    var CN_DAILY = [
-      { t:"Active Recall — বই বন্ধ করে মনে করা", d:"গবেষণায় বারবার প্রমাণিত: শুধু আবার পড়ার চেয়ে বই বন্ধ করে মনে করার চেষ্টা স্মৃতিকে অনেক বেশি শক্ত করে। মনে করতে কষ্ট হলেই শেখা গভীর হয়।",
-        steps:["একটি অধ্যায় পড়ুন।","বই বন্ধ করে মূল পয়েন্টগুলো খাতায় লিখুন।","বই খুলে মেলান — যা বাদ পড়ল, সেটাই আজকের আসল পড়া।"] },
-      { t:"Spaced Repetition — ব্যবধান দিয়ে রিভিশন", d:"একদিনে দশবার পড়ার চেয়ে কয়েক দিনে ভাগ করে পড়লে মনে থাকে বহুদিন। ভুলে যাওয়ার ঠিক আগের মুহূর্তে রিভিশন দিলে স্মৃতি নতুন করে শক্ত হয়।",
-        steps:["আজ পড়ুন, কাল ১০ মিনিট রিভিশন দিন।","তারপর ৩ দিন পর, তারপর ৭ দিন পর আবার।","কঠিন বিষয়ে ব্যবধান ছোট, সহজ বিষয়ে বড় রাখুন।"] },
-      { t:"Feynman Technique — শিশুকে বোঝানোর মতো করে", d:"পদার্থবিজ্ঞানী রিচার্ড ফাইনম্যানের পদ্ধতি: কোনো বিষয় সহজ ভাষায় বোঝাতে পারলেই বোঝা যায় আপনি সত্যিই বুঝেছেন। আটকে যাওয়া জায়গাটাই আপনার ফাঁক।",
-        steps:["বিষয়টি বেছে নিন, খাতার উপরে লিখুন।","১২ বছরের শিশুকে বোঝানোর মতো সহজ ভাষায় লিখুন।","যেখানে আটকালেন, বইয়ে ফিরে সেই অংশটুকু আবার পড়ুন।"] },
-      { t:"Pomodoro — ২৫ মিনিটের মনোযোগ-ব্লক", d:"দীর্ঘ সময় টানা পড়লে মনোযোগ ধীরে ধীরে কমে। ছোট, নির্দিষ্ট সময়ের ব্লকে ভাগ করলে মস্তিষ্ক জানে বিরতি আসছে — তাই পুরো মনোযোগ দিতে পারে।",
-        steps:["টাইমারে ২৫ মিনিট দিন, একটি মাত্র কাজ ঠিক করুন।","সময় শেষ না হওয়া পর্যন্ত অন্য কিছু নয়।","৫ মিনিট বিরতি; চার ব্লক পর বড় বিরতি ২০ মিনিট।"] },
-      { t:"Interleaving — বিষয় মিশিয়ে অনুশীলন", d:"এক ধরনের অঙ্ক বা এক বিষয় টানা অনুশীলন করলে সহজ লাগে, কিন্তু পরীক্ষায় কোন পদ্ধতি কখন লাগবে তা শেখা হয় না। মিশিয়ে অনুশীলন করলে সেই বিচারবুদ্ধি তৈরি হয়।",
-        steps:["তিনটি কাছাকাছি বিষয়ের প্রশ্ন একসঙ্গে নিন।","এলোমেলো ক্রমে সমাধান করুন।","প্রতিবার আগে বলুন: এখানে কোন পদ্ধতি, কেন?"] },
-      { t:"Elaborative Interrogation — ‘কেন?’ প্রশ্ন করা", d:"প্রতিটি তথ্যের পেছনে ‘কেন এমন হলো?’ জিজ্ঞেস করলে নতুন তথ্য পুরনো জ্ঞানের সঙ্গে যুক্ত হয়, আর যুক্ত তথ্য মনে থাকে অনেক বেশি।",
-        steps:["পড়ার সময় প্রতিটি মূল তথ্যে থামুন।","নিজেকে জিজ্ঞেস করুন: কেন? কীভাবে? উদাহরণ কী?","উত্তর খাতায় এক লাইনে লিখে রাখুন।"] },
-      { t:"Dual Coding — লেখা + ছবি একসঙ্গে", d:"শব্দের পাশাপাশি ছবি, চিত্র বা মানচিত্র ব্যবহার করলে মস্তিষ্ক দুটি পথে তথ্য রাখে — একটি ভুললেও অন্যটি মনে করিয়ে দেয়।",
-        steps:["অধ্যায়ের মূল কাঠামোটা ছবি বা ফ্লোচার্টে আঁকুন।","প্রতিটি অংশে একটি করে শব্দ-লেবেল দিন।","রিভিশনের সময় আগে ছবিটা মনে করুন, তারপর বিবরণ।"] },
-      { t:"Testing Effect — পরীক্ষা দিয়েই শেখা", d:"নিজেকে পরীক্ষা করা শুধু যাচাই নয়, শেখার সবচেয়ে শক্তিশালী উপায়গুলোর একটি। ভুল উত্তরও শেখায়, যদি সঙ্গে সঙ্গে সঠিকটা দেখে নেওয়া হয়।",
-        steps:["পড়া শেষে Librix-এ ওই বিষয়ের কুইজ দিন।","ভুল প্রশ্নের ব্যাখ্যা মন দিয়ে পড়ুন।","এক সপ্তাহ পর একই কুইজ আবার দিন, স্কোর মেলান।"] },
-      { t:"Chunking — ছোট ছোট খণ্ডে ভাগ করা", d:"মস্তিষ্ক একসঙ্গে অল্প তথ্যই ধরে রাখতে পারে। বড় অধ্যায়কে অর্থপূর্ণ ছোট খণ্ডে ভাগ করলে প্রতিটি খণ্ড আলাদাভাবে মনে রাখা সহজ হয়।",
-        steps:["অধ্যায়কে ৪–৬টি খণ্ডে ভাগ করুন।","প্রতিটি খণ্ডের একটি করে শিরোনাম-শব্দ ঠিক করুন।","শিরোনামগুলো মনে রেখে পুরো অধ্যায় সাজান।"] },
-      { t:"Sleep & Memory — ঘুমে স্মৃতি পাকা হয়", d:"ঘুমের সময় মস্তিষ্ক দিনের শেখা তথ্য সাজিয়ে দীর্ঘমেয়াদি স্মৃতিতে পাঠায়। কম ঘুম মানে পড়া কম মনে থাকা — এটি অলসতা নয়, জীববিজ্ঞান।",
-        steps:["পরীক্ষার আগের রাতে নতুন পড়া নয়, হালকা রিভিশন।","প্রতিদিন নির্দিষ্ট সময়ে ঘুমাতে যান।","কঠিন বিষয় ঘুমের আগে একবার দেখে নিন।"] },
-      { t:"Goal Gradient — ছোট লক্ষ্য, বড় গতি", d:"লক্ষ্য যত কাছে মনে হয়, চেষ্টা তত বাড়ে। বিশাল সিলেবাসকে আজকের ছোট লক্ষ্যে ভাঙলে শুরু করাটাই সহজ হয়ে যায়।",
-        steps:["আজকের জন্য মাত্র একটি অধ্যায় বা ২০টি প্রশ্ন ঠিক করুন।","শেষ হলে টিক দিন — দৃশ্যমান অগ্রগতিই প্রেরণা।","কাল লক্ষ্য একটু বাড়ান, একবারে নয়।"] },
-      { t:"Worked Examples — সমাধান দেখে শেখা", d:"নতুন ধরনের অঙ্কে প্রথমে ধাপে ধাপে করা সমাধান মন দিয়ে অনুসরণ করলে পদ্ধতিটা পরিষ্কার হয়; তারপর নিজে করলে ভুল কমে।",
-        steps:["একটি সমাধান করা উদাহরণ ধাপে ধাপে পড়ুন।","প্রতিটি ধাপে নিজেকে জিজ্ঞেস করুন: কেন এই ধাপ?","বই বন্ধ করে একই ধরনের অঙ্ক নিজে করুন।"] },
-      { t:"Retrieval Cues — মনে করার সংকেত বানানো", d:"তথ্যের সঙ্গে একটি অদ্ভুত ছবি, গল্প বা সংক্ষিপ্ত শব্দ জুড়ে দিলে পরীক্ষার হলে সেই সংকেতই পুরো তথ্যটা টেনে আনে।",
-        steps:["কঠিন তালিকার জন্য একটি মজার বাক্য বানান।","প্রতিটি শব্দের প্রথম অক্ষর দিয়ে সংকেত গড়ুন।","সংকেতটা জোরে বলে একবার অনুশীলন করুন।"] },
-      { t:"Reflection — দিনের শেষে ৫ মিনিট", d:"দিনের শেষে ‘আজ কী শিখলাম, কোথায় আটকালাম’ ভাবলে শেখা গুছিয়ে যায় এবং পরের দিনের পরিকল্পনা পরিষ্কার হয়।",
-        steps:["খাতায় আজকের তিনটি শেখা পয়েন্ট লিখুন।","একটি আটকে যাওয়া জায়গা চিহ্নিত করুন।","কালকের প্রথম কাজ হিসেবে সেটি ঠিক করে রাখুন।"] }
-    ];
-    var CN_PROBLEMS = [
-      { q:"মনোযোগ থাকে না", div:"মনোযোগ ও অভ্যাস বিভাগ",
-        plan:["পড়ার আগে ফোন অন্য ঘরে রাখুন এবং টেবিলে শুধু দরকারি বই রাখুন।",
-              "২৫ মিনিটের টাইমার দিন; এই সময়ে একটি মাত্র বিষয়। মন ছুটলে খাতায় একটি দাগ দিয়ে আবার ফিরে আসুন — নিজেকে বকা নয়।",
-              "৫ মিনিট বিরতিতে উঠে হাঁটুন, পানি খান; ফোন নয়।",
-              "এক সপ্তাহ এভাবে চললে ব্লক বাড়িয়ে ৪০ মিনিট করুন। মনোযোগ পেশির মতো — অনুশীলনে বাড়ে।"] },
-      { q:"পড়া ভুলে যাই", div:"স্মৃতি ও শেখা বিভাগ",
-        plan:["পড়া শেষে বই বন্ধ করে মূল পয়েন্ট নিজের ভাষায় লিখুন (active recall)।",
-              "রিভিশনের তারিখ ঠিক করুন: কাল, ৩ দিন পর, ৭ দিন পর, ১৫ দিন পর।",
-              "প্রতিটি অধ্যায়ের জন্য নিজের ৫টি প্রশ্ন বানিয়ে উত্তর লুকিয়ে রাখুন।",
-              "ঘুম কম হলে পড়া মনে থাকে না — প্রতিদিন পর্যাপ্ত ঘুম নিশ্চিত করুন।"] },
-      { q:"পরীক্ষায় সময় কম পড়ে", div:"পরীক্ষা-কৌশল বিভাগ",
-        plan:["বাসায় ঘড়ি ধরে মডেল টেস্ট দিন; প্রতিটি প্রশ্নের জন্য সময় বরাদ্দ আগে থেকে ঠিক করুন।",
-              "প্রথমে সহজ প্রশ্নগুলো শেষ করুন, কঠিনে চিহ্ন দিয়ে এগিয়ে যান।",
-              "উত্তর লেখার আগে ৩০ সেকেন্ড পয়েন্ট সাজান — এতে লেখার সময় বাঁচে, নম্বরও বাড়ে।",
-              "শেষ ১০ মিনিট শুধু যাচাইয়ের জন্য রাখুন, নতুন উত্তর শুরুর জন্য নয়।"] },
-      { q:"গণিতে দুর্বল", div:"গণিত ও যুক্তি বিভাগ",
-        plan:["যে অধ্যায়ে আটকাচ্ছেন, তার আগের ধাপের ধারণা আগে পরিষ্কার করুন — গণিত সিঁড়ির মতো।",
-              "প্রথমে সমাধান করা উদাহরণ ধাপে ধাপে বুঝুন, তারপর বই বন্ধ করে নিজে করুন।",
-              "প্রতিদিন অল্প করে, কিন্তু মিশিয়ে অনুশীলন করুন; ভুলের খাতা রাখুন।",
-              "উত্তর মেলানোর আগে মাত্রা ও চিহ্ন যাচাইয়ের অভ্যাস করুন।"] },
-      { q:"English-এ দুর্বল", div:"ভাষা বিভাগ",
-        plan:["প্রতিদিন ১০টি নতুন শব্দ নিজের বাক্যে ব্যবহার করে লিখুন।",
-              "প্রতিদিন ১০ মিনিট জোরে English পড়ুন — উচ্চারণ ও বোঝা দুটোই বাড়বে।",
-              "ব্যাকরণের নিয়ম মুখস্থের বদলে উদাহরণ বাক্য দিয়ে শিখুন।",
-              "সপ্তাহে একটি ছোট paragraph লিখে নিজে ভুল খুঁজুন।"] },
-      { q:"পড়তে ইচ্ছা করে না", div:"মনোযোগ ও অভ্যাস বিভাগ",
-        plan:["লক্ষ্য ছোট করুন: আজ মাত্র ১০ মিনিট বা একটি পৃষ্ঠা। শুরু করাটাই সবচেয়ে কঠিন ধাপ।",
-              "পড়ার জায়গা ও সময় নির্দিষ্ট করুন; পরিবেশই সংকেত হয়ে উঠবে।",
-              "শেষ হলে নিজেকে ছোট পুরস্কার দিন এবং স্ট্রিক ধরে রাখুন।",
-              "কেন পড়ছেন, সেই কারণটি খাতার প্রথম পাতায় লিখে রাখুন।"] },
-      { q:"তারিখ ও তথ্য মনে থাকে না", div:"ইতিহাস ও সমাজ বিভাগ",
-        plan:["তথ্যগুলোকে কারণ-ফলাফলের শিকলে সাজান; বিচ্ছিন্ন তথ্য মনে থাকে না।",
-              "একটি সময়রেখা এঁকে প্রতিদিন চোখ বুলান।",
-              "প্রতিটি তালিকার জন্য সংকেত-বাক্য বানান।",
-              "কুইজ দিয়ে নিজেকে যাচাই করুন; ভুলগুলো আলাদা খাতায় তুলুন।"] },
-      { q:"সিলেবাস অনেক বড়, কোথা থেকে শুরু করব?", div:"পরীক্ষা-কৌশল বিভাগ",
-        plan:["সিলেবাসের অধ্যায়গুলোকে তিন ভাগে ভাগ করুন: জানা, আংশিক জানা, অজানা।",
-              "আগে আংশিক জানা অধ্যায়গুলো শেষ করুন — অল্প চেষ্টায় বেশি নম্বর ওঠে।",
-              "প্রতিদিনের লক্ষ্য সংখ্যায় ঠিক করুন এবং টিক দিয়ে অগ্রগতি দেখুন।",
-              "সপ্তাহে একদিন শুধু রিভিশন ও মডেল টেস্টের জন্য রাখুন।"] }
-    ];
-    var CN_BOARD = [
-      { t:"Honours ২য় বর্ষের সিলেবাস মিলকরণ", d:"২৯টি বিভাগের অফিসিয়াল সিলেবাস অনুযায়ী বই সাজানো ও কোর্স কোড যোগ করা", st:"done", label:"সম্পন্ন" },
-      { t:"বইয়ের অধ্যায় গভীর করা", d:"প্রতিটি অধ্যায়কে পূর্ণাঙ্গ নোটের মানে নেওয়ার কাজ চলছে", st:"run", label:"চলমান" },
-      { t:"‘প্রশ্ন করো’ উত্তর-ব্যবস্থা", d:"Librix নোট, Wikipedia ও DuckDuckGo থেকে উত্তর খোঁজার ব্যবস্থা চালু হয়েছে", st:"done", label:"সম্পন্ন" },
-      { t:"নতুন বিভাগের কুইজ প্রশ্ন", d:"নতুন যোগ হওয়া বিভাগগুলোর জন্য generated কুইজ পুলে প্রশ্ন যোগ করা", st:"run", label:"চলমান" },
-      { t:"কিছু অধ্যায়ের পুনরাবৃত্তি দূর করা", d:"Economics ও Philosophy-র কিছু অধ্যায়ে বিষয়ভিত্তিক উপ-অধ্যায় দিয়ে পুনর্লিখন", st:"plan", label:"পরিকল্পনায়" },
-      { t:"BCS প্রশ্ন আরও কঠিন করা", d:"Extreme প্রশ্নের সংখ্যা ও মান বাড়ানোর গবেষণা", st:"run", label:"চলমান" }
-    ];
-    var cnRendered = false;
-    function cnDayIndex(){ return Math.floor(Date.now() / 86400000); }
-    function renderCouncil(){
-      var day = cnDayIndex();
-      /* count-up to 1,000 */
-      var el = $("cnCount");
-      if (el){
-        var t0 = null;
-        var step = function(ts){
-          if (!t0) t0 = ts;
-          var k = Math.min(1, (ts - t0) / 1100);
-          el.textContent = bnDigits(Math.round(1000 * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US"));
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }
-      if (cnRendered) return;
-      cnRendered = true;
-      /* daily idea */
-      var idea = CN_DAILY[day % CN_DAILY.length];
-      $("cnDaily").innerHTML =
-        '<div class="cn-daily"><span class="cn-tag">আজকের গবেষণা-আইডিয়া</span>' +
-        "<h3>" + esc(idea.t) + "</h3><p>" + esc(idea.d) + "</p>" +
-        '<p><strong>আজই প্রয়োগ করো:</strong></p><ol class="cn-steps">' +
-        idea.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") +
-        "</ol></div>";
-      /* divisions */
-      $("cnDivisions").innerHTML = CN_DIVISIONS.map(function(dv, i){
-        return '<div class="cn-div" style="animation-delay:' + (i * 60) + 'ms">' +
-          "<h3>" + esc(dv.name) + ' <span class="cn-n">' + bnDigits(dv.n) + " বিজ্ঞানী</span></h3>" +
-          "<p>" + esc(dv.duty) + "</p>" +
-          '<p class="cn-idea"><strong>আজকের আইডিয়া:</strong> ' + esc(dv.ideas[day % dv.ideas.length]) + "</p></div>";
-      }).join("");
-      /* problems */
-      $("cnProblems").innerHTML = CN_PROBLEMS.map(function(pr, i){
-        return '<button type="button" data-cn-problem="' + i + '">' + esc(pr.q) + "</button>";
-      }).join("");
-      /* board */
-      $("cnBoard").innerHTML = '<div class="cn-board">' + CN_BOARD.map(function(t, i){
-        return '<div class="cn-task" style="animation-delay:' + (i * 60) + 'ms"><div><b>' + esc(t.t) +
-          "</b><small>" + esc(t.d) + '</small></div><span class="cn-status cn-st-' + t.st + '">' +
-          esc(t.label) + "</span></div>";
-      }).join("") + "</div>";
-    }
-    document.addEventListener("click", function(e){
-      var b = e.target.closest("[data-cn-problem]");
-      if (!b) return;
-      var pr = CN_PROBLEMS[+b.getAttribute("data-cn-problem")];
-      if (!pr) return;
-      $("cnPlan").innerHTML =
-        '<div class="cn-plan"><span class="cn-tag">' + esc(pr.div) + " বলছে</span>" +
-        "<h3>" + esc(pr.q) + " — সমাধান-পরিকল্পনা</h3>" +
-        '<ol class="cn-steps">' +
-        pr.plan.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") +
-        "</ol><p class=\"muted small\">এক সপ্তাহ এই পরিকল্পনা মেনে চলুন, তারপর নিজের অগ্রগতি মেলান। প্রয়োজনে অন্য সমস্যাও বেছে নিতে পারেন।</p></div>";
-      $("cnPlan").scrollIntoView({ block:"nearest" });
     });
 
     /* ---------------- Ask (প্রশ্ন করো) ----------------
