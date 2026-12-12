@@ -331,7 +331,7 @@
         border-top:1px solid var(--line);
         padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
       }
-      .tabbar-in{ max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(6,1fr); }
+      .tabbar-in{ max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(7,1fr); }
       .tab{
         border:none; background:transparent; display:flex; flex-direction:column; align-items:center;
         gap:2px; padding:9px 2px 7px; font-size:.74rem; font-weight:600; color:var(--muted); min-height:56px;
@@ -571,6 +571,11 @@
               <button type="button" data-goto="quiz">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
                 <span>Enter the Quiz Arena<small id="qaQuizSub">3390টি প্রস্তুত প্রশ্ন + হাজারো generated · 36 subjects</small></span>
+                <span class="arr">→</span>
+              </button>
+              <button type="button" data-goto="ask">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
+                <span>প্রশ্ন করো — উত্তর খোঁজো<small>প্রশ্ন লিখুন, Librix-এর নোট থেকে উত্তর পান</small></span>
                 <span class="arr">→</span>
               </button>
               <button type="button" data-goto="notes">
@@ -1051,6 +1056,25 @@
         </div>
       </section>
 
+      <!-- ======================= ASK / প্রশ্ন করো ======================= -->
+      <section class="view" id="view-ask">
+        <div class="card" style="margin-top:18px">
+          <h2 style="font-size:1.3rem">প্রশ্ন করো — উত্তর খোঁজো</h2>
+          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — Librix-এর বই ও অধ্যায়ভিত্তিক নোট থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা বা English, দুই ভাষাতেই প্রশ্ন করা যাবে।</p>
+          <form id="askForm" style="margin-top:14px">
+            <div class="field">
+              <label for="askInput">আপনার প্রশ্ন</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <input id="askInput" type="text" placeholder="যেমন: বাংলাদেশের দীর্ঘতম নদী কোনটি?" style="flex:1 1 220px" autocomplete="off" />
+                <button type="submit" class="btn primary" id="askBtn" style="flex:none">উত্তর খোঁজো</button>
+              </div>
+            </div>
+          </form>
+          <div class="ask-chips" id="askChips"></div>
+          <div id="askResult" aria-live="polite"></div>
+        </div>
+      </section>
+
       <!-- ======================= FOOTER ======================= -->
       <footer class="footer">
         <nav class="footer-links" aria-label="Footer">
@@ -1059,7 +1083,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.2</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.4</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1083,6 +1107,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7"/></svg>
           লাইব্রেরি
         </button>
+        <button type="button" class="tab" data-goto="ask">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
+          প্রশ্ন করো
+        </button>
         <button type="button" class="tab" data-goto="notes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
           নোট
@@ -1097,6 +1125,22 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <style>
+
+      /* ---------- Ask (প্রশ্ন করো) ---------- */
+      .ask-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+      .ask-chips button{ border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+        border-radius:99px; padding:8px 14px; font-size:.9rem; font-weight:600; cursor:pointer; min-height:2.5rem; }
+      .ask-chips button:hover{ border-color:var(--brand); color:var(--brand); }
+      .ask-ans{ margin-top:16px; }
+      .ask-ans .ask-src{ color:var(--muted); font-size:.88rem; margin-top:2px; }
+      .ask-ans p{ margin-top:10px; line-height:1.75; }
+      .ask-star{ background:var(--accent-soft); border-radius:12px; padding:11px 14px; margin-top:12px; line-height:1.7; }
+      .ask-direct{ background:var(--green-soft); border-radius:12px; padding:12px 14px; margin-top:12px; line-height:1.75; }
+      .ask-rel{ display:grid; gap:8px; margin-top:12px; }
+      .ask-rel button{ text-align:left; border:1px solid var(--line); background:var(--surface);
+        border-radius:12px; padding:11px 14px; cursor:pointer; color:var(--ink); font-size:.95rem; }
+      .ask-rel button:hover{ border-color:var(--brand); }
+      .ask-rel small{ display:block; color:var(--muted); margin-top:2px; }
       .footer{ margin-top:28px; padding:18px 6px 10px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:.88rem; }
       .footer-links{ display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:center; margin-bottom:8px; }
       .footer-links button,.footer-links a{
@@ -4321,6 +4365,223 @@ function librixCountUp(el, to, fmt){
       var grid = $("libGrid");
       setTimeout(function(){ grid.scrollIntoView({ block: "start" }); }, 60);
     });
+
+    /* ---------------- Ask (প্রশ্ন করো) ----------------
+       Client-side answer finder: ranks books from the in-memory
+       LX_META index by question keywords, loads only the top
+       2-3 books' note JSON, then picks the most relevant
+       chapter / short-answer / key points as the answer.
+       No API, no key, nothing leaves the device. */
+    var ASK_STOP = {};
+    ("কী কি কেন কবে কোথায় কে কারা কোন কোনটি কেমন কত কতটি কীভাবে হলো হয় হন আছে ছিল ছিলেন এবং ও বা এর এতে এটা এটি সেই এই তা তার তাদের আমার আপনার আমাদের জন্য থেকে দিয়ে করে করা করো করুন বলো বলুন জানতে চাই সম্পর্কে মধ্যে উপর নিয়ে প্রতি দ্বারা হলে তবে কিন্তু যদি যেন আরো আরও সব প্রতিটি একজন একটি একটা the a an is are was were what when where who whom why how which of in on at to for and or with by from as it its this that these those be been do does did can could should would about into between explain describe define give list name tell me please")
+      .split(/\s+/).forEach(function(w){ ASK_STOP[w] = 1; });
+    var ASK_EXAMPLES = [
+      "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
+      "মুক্তিযুদ্ধ কবে শুরু হয়?",
+      "GDP কী?",
+      "What is photosynthesis?",
+      "পানিপথের যুদ্ধ কেন গুরুত্বপূর্ণ?",
+      "সালোকসংশ্লেষণ কীভাবে হয়?"
+    ];
+    var ASK_SYN = { photosynthesis:"সালোকসংশ্লেষণ", gravity:"অভিকর্ষ", cell:"কোষ",
+      atom:"পরমাণু", economy:"অর্থনীতি", war:"যুদ্ধ", river:"নদী", constitution:"সংবিধান",
+      democracy:"গণতন্ত্র", inflation:"মুদ্রাস্ফীতি", energy:"শক্তি", climate:"জলবায়ু",
+      population:"জনসংখ্যা", election:"নির্বাচন", parliament:"সংসদ", freedom:"স্বাধীনতা",
+      bangladesh:"বাংলাদেশ", history:"ইতিহাস", geography:"ভূগোল", grammar:"ব্যাকরণ",
+      computer:"কম্পিউটার", internet:"ইন্টারনেট", market:"বাজার", bank:"ব্যাংক",
+      tax:"কর", trade:"বাণিজ্য", agriculture:"কৃষি", industry:"শিল্প", health:"স্বাস্থ্য",
+      education:"শিক্ষা", law:"আইন", society:"সমাজ", culture:"সংস্কৃতি", religion:"ধর্ম",
+      language:"ভাষা", literature:"সাহিত্য", poetry:"কবিতা", novel:"উপন্যাস" };
+    var ASK_W = {};
+    function askWeights(tokens){
+      /* Rare keywords must outweigh common ones: weight each token
+         by how few book titles/topics contain it. */
+      var total = 0, df = {};
+      tokens.forEach(function(t){ df[t] = 0; });
+      ALL_DEPTS.forEach(function(dept){
+        (BOOKS_BY_DEPT[dept] || []).forEach(function(b){
+          total++;
+          var hay = normQ(b.t + " " + b.topic);
+          tokens.forEach(function(t){ if (hay.indexOf(t) !== -1) df[t]++; });
+        });
+      });
+      ASK_W = {};
+      tokens.forEach(function(t){ ASK_W[t] = 1 + Math.log((total + 1) / (1 + df[t])); });
+    }
+    function askTokens(q){
+      var norm = normQ(q).replace(/[^\u0980-\u09FFa-z0-9\s]/g, " ");
+      var seen = {}, out = [];
+      norm.split(/\s+/).forEach(function(w){
+        if (!w || w.length < 2 || ASK_STOP[w] || seen[w]) return;
+        seen[w] = 1;
+        var stem0 = w.replace(/(দের|গুলো|গুলা|টি|টা|য়ের|ের|এর|কে|তে|য়|র)$/, "");
+        if (stem0 === w || stem0.length < 2) out.push(w); /* suffixed form: stem below replaces it */
+        /* light Bangla suffix trim so "নদীর/নদীতে" still match "নদী" */
+        var stem = w.replace(/(দের|গুলো|গুলা|টি|টা|য়ের|ের|এর|কে|তে|য়|র)$/, "");
+        if (stem.length >= 2 && stem !== w && !seen[stem] && !ASK_STOP[stem]){ seen[stem] = 1; out.push(stem); }
+        var syn = ASK_SYN[w];
+        if (syn && !seen[syn]){ seen[syn] = 1; out.push(syn); }
+      });
+      return out;
+    }
+    function askScoreText(text, tokens){
+      if (!text) return 0;
+      var t = normQ(text), score = 0;
+      tokens.forEach(function(tok){
+        var i = t.indexOf(tok), hits = 0;
+        while (i !== -1 && hits < 4){ hits++; i = t.indexOf(tok, i + tok.length); }
+        score += hits * (ASK_W[tok] || 1);
+      });
+      return score;
+    }
+    function askRankBooks(tokens){
+      var scored = [];
+      ALL_DEPTS.forEach(function(dept){
+        (BOOKS_BY_DEPT[dept] || []).forEach(function(b){
+          var s = askScoreText(b.t, tokens) * 5 + askScoreText(b.topic, tokens) * 3 +
+                  askScoreText(b.dept + " " + (b.grp || ""), tokens) * 2 +
+                  askScoreText(b.a, tokens) * 2 + askScoreText(b.d, tokens);
+          if (s > 0) scored.push({ b: b, s: s });
+        });
+      });
+      scored.sort(function(x, y){ return y.s - x.s; });
+      return scored;
+    }
+    function askBestChapter(notes, tokens){
+      var best = null;
+      (notes.ch || []).forEach(function(c, ci){
+        var body = c.b || "";
+        var s = askScoreText(c.h, tokens) * 6 + Math.min(askScoreText(body, tokens), 25);
+        if (!best || s > best.s) best = { ci: ci, c: c, s: s };
+      });
+      return best;
+    }
+    function askParas(body, tokens, max){
+      var paras = String(body || "").split(/\n{2,}/).map(function(p){ return p.trim(); })
+        .filter(function(p){ return p.length > 40 && p.indexOf("★") !== 0 && p.indexOf("#") !== 0; });
+      paras.forEach(function(p, i){ paras[i] = { p: p, s: askScoreText(p, tokens), i: i }; });
+      paras.sort(function(x, y){ return (y.s - x.s) || (x.i - y.i); });
+      return paras.slice(0, max).filter(function(x){ return x.s > 0; })
+        .sort(function(x, y){ return x.i - y.i; })
+        .map(function(x){ return x.p.length > 700 ? x.p.slice(0, 700).replace(/\s+\S*$/, "") + "…" : x.p; });
+    }
+    function askStarLines(body, tokens){
+      return String(body || "").split(/\n/).map(function(l){ return l.trim(); })
+        .filter(function(l){ return l.indexOf("★") === 0; })
+        .map(function(l){ return { l: l.replace(/^★\s*/, ""), s: askScoreText(l, tokens) }; })
+        .sort(function(x, y){ return y.s - x.s; }).slice(0, 2)
+        .map(function(x){ return x.l; });
+    }
+    function askDirect(notes, tokens){
+      var best = null;
+      ["sq", "bq"].forEach(function(kind){
+        (notes[kind] || []).forEach(function(item){
+          if (!item || !item.q || !item.a) return;
+          var qn = normQ(item.q), s = 0;
+          tokens.forEach(function(t){ if (qn.indexOf(t) !== -1) s++; });
+          var need = Math.max(1, Math.ceil(tokens.length * 0.6));
+          if (s >= need && (!best || s > best.s)) best = { q: item.q, a: item.a, s: s };
+        });
+      });
+      return best;
+    }
+    var askSeq = 0;
+    function askRender(html){ $("askResult").innerHTML = html; }
+    function askOpenBtn(book, ci, label){
+      return '<button type="button" class="btn primary" data-ask-open="' + esc(book.t) +
+        '" data-ask-ch="' + ci + '" style="margin-top:14px">' + label + "</button>";
+    }
+    function askSearch(raw){
+      var q = String(raw || "").trim();
+      if (!q) return;
+      var tokens = askTokens(q);
+      var seq = ++askSeq;
+      if (!tokens.length){
+        askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
+        return;
+      }
+      askWeights(tokens);
+      var ranked = askRankBooks(tokens);
+      if (!ranked.length){
+        askRender('<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের উত্তর Librix-এর নোটে খুঁজে পাইনি।</strong></p>' +
+          '<p class="muted">বানান বদলে বা বিষয়ের মূল শব্দ দিয়ে আবার চেষ্টা করুন — অথবা নিচের উদাহরণ প্রশ্নগুলোর একটা বেছে নিন।</p></div>');
+        return;
+      }
+      askRender('<div class="ask-ans"><p class="muted">উত্তর খোঁজা হচ্ছে…</p></div>');
+      var top = ranked.slice(0, 3);
+      Promise.all(top.map(function(r){
+        return loadBookNotes(r.b).then(function(n){ return { b: r.b, s: r.s, notes: n }; })
+          .catch(function(){ return { b: r.b, s: r.s, notes: null }; });
+      })).then(function(loaded){
+        if (seq !== askSeq) return;
+        loaded = loaded.filter(function(x){ return x.notes; });
+        if (!loaded.length){
+          askRender('<div class="ask-ans"><p><strong>নোট লোড করা যায়নি।</strong></p><p class="muted">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p></div>');
+          return;
+        }
+        var cands = loaded.map(function(x){
+          var ch = askBestChapter(x.notes, tokens);
+          return { b: x.b, notes: x.notes, ch: ch, total: x.s + (ch ? ch.s : 0),
+                   direct: askDirect(x.notes, tokens) };
+        }).sort(function(x, y){ return y.total - x.total; });
+        var win = cands[0];
+        if (!win.ch || win.total < 3){
+          var sugg = ranked.slice(0, 4).map(function(r){
+            return '<button type="button" data-ask-open="' + esc(r.b.t) + '" data-ask-ch="0"><b>' +
+              esc(r.b.t) + "</b><small>" + esc(r.b.dept) + "</small></button>";
+          }).join("");
+          askRender('<div class="ask-ans"><p><strong>ঠিক এই প্রশ্নের উত্তর নোটে পাইনি।</strong></p>' +
+            '<p class="muted">কাছাকাছি বিষয়ের এই বইগুলো দেখতে পারেন:</p><div class="ask-rel">' + sugg + "</div></div>");
+          return;
+        }
+        var html = '<div class="ask-ans card" style="padding:18px">';
+        html += "<h3>" + esc(win.ch.c.h || win.b.t) + "</h3>";
+        html += '<p class="ask-src">উৎস: ' + esc(win.b.t) + " · " + esc(win.b.dept) + "</p>";
+        if (win.direct){
+          html += '<div class="ask-direct"><strong>সরাসরি উত্তর:</strong> ' + esc(win.direct.a) + "</div>";
+        }
+        askStarLines(win.ch.c.b, tokens).forEach(function(l){
+          html += '<div class="ask-star">★ ' + esc(l) + "</div>";
+        });
+        var paras = askParas(win.ch.c.b, tokens, 3);
+        if (!paras.length && win.notes.sum) paras = [win.notes.sum];
+        paras.forEach(function(p){ html += "<p>" + esc(p.replace(/\*\*/g, "")) + "</p>"; });
+        var kp = (win.notes.kp || []).filter(function(k){ return askScoreText(k, tokens) > 0; }).slice(0, 3);
+        if (kp.length){
+          html += '<p style="font-weight:700;margin-top:14px">মূল পয়েন্ট</p><ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">' +
+            kp.map(function(k){ return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>";
+        }
+        html += askOpenBtn(win.b, win.ch.ci, "পুরো অধ্যায় পড়ো →");
+        var rel = cands.slice(1).filter(function(x){ return x.ch && x.total >= 3; });
+        if (rel.length){
+          html += '<p style="font-weight:700;margin-top:18px">আরও দেখুন</p><div class="ask-rel">' +
+            rel.map(function(x){
+              return '<button type="button" data-ask-open="' + esc(x.b.t) + '" data-ask-ch="' + x.ch.ci +
+                '"><b>' + esc(x.ch.c.h || x.b.t) + "</b><small>" + esc(x.b.t) + " · " + esc(x.b.dept) + "</small></button>";
+            }).join("") + "</div>";
+        }
+        html += '<p class="muted small" style="margin-top:14px">উত্তরটি Librix-এর নোট থেকে সাজানো — পরীক্ষার আগে পুরো অধ্যায়টি পড়ে নিন।</p></div>';
+        askRender(html);
+        touchActivity();
+      });
+    }
+    (function initAsk(){
+      var chips = $("askChips");
+      if (chips) chips.innerHTML = ASK_EXAMPLES.map(function(q){
+        return '<button type="button" data-ask-example="' + esc(q) + '">' + esc(q) + "</button>";
+      }).join("");
+      var form = $("askForm");
+      if (form) form.addEventListener("submit", function(e){
+        e.preventDefault();
+        askSearch($("askInput").value);
+      });
+      document.addEventListener("click", function(e){
+        var ex = e.target.closest("[data-ask-example]");
+        if (ex){ $("askInput").value = ex.getAttribute("data-ask-example"); askSearch(ex.getAttribute("data-ask-example")); return; }
+        var op = e.target.closest("[data-ask-open]");
+        if (op) openBookInLibrary(op.getAttribute("data-ask-open"), parseInt(op.getAttribute("data-ask-ch"), 10) || 0);
+      });
+    })();
 
     </script>
     <script>
