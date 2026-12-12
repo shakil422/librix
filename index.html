@@ -599,7 +599,7 @@
           </div>
           <div class="card stat">
             <div class="stat-ic ic-amber"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1.5 4.6-2.8 6C8.4 9.2 8 10.3 8 11.5A4.5 4.5 0 0 0 12.5 16 4.7 4.7 0 0 0 17 11.4c0-1-.3-1.9-.8-2.8-.4 1-1 1.7-1.9 2.2.3-2.7-.6-6.3-2.3-8.8Z"/></svg></div>
-            <div><b class="num" id="statBcs">600</b><span>BCS questions</span></div>
+            <div><b class="num" id="statBcs">900</b><span>BCS questions</span></div>
           </div>
           <div class="card stat">
             <div class="stat-ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg></div>
@@ -649,7 +649,7 @@
           <h2>BCS প্রস্তুতি — চাকরির পরীক্ষার জন্য Extreme অনুশীলন</h2>
           <p>বাংলাদেশ সিভিল সার্ভিস (BCS) প্রিলিমিনারির ধাঁচে সাজানো কঠিন প্রশ্ন: কাছাকাছি বিভ্রান্তিকর অপশন, গভীর সাধারণ জ্ঞান আর বহু ধাপের গণিত। Hard হলো ডিফল্ট — সাহস থাকলে Extreme মোডে যান।</p>
           <div class="bcs-stats">
-            <span class="bcs-stat"><span class="num" id="bcsTotalCount">600</span> BCS প্রশ্ন</span>
+            <span class="bcs-stat"><span class="num" id="bcsTotalCount">900</span> BCS প্রশ্ন</span>
             <span class="bcs-stat">৬টি বিষয়</span>
             <span class="bcs-stat">মিনি মডেল টেস্ট</span>
           </div>
@@ -930,7 +930,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v5.2</p>
+          <p class="muted small">Version v5.3</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1090,7 +1090,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v5.2</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v5.3</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -5558,7 +5558,7 @@ function librixCountUp(el, to, fmt){
                 '"><b>' + esc(x.ch.c.h || x.b.t) + "</b><small>" + esc(x.b.t) + " · " + esc(x.b.dept) + "</small></button>";
             }).join("") + "</div>";
         }
-        html += '<p class="muted small" style="margin-top:14px">উত্তরটি Librix-এর নোট থেকে সাজানো — পরীক্ষার আগে পুরো অধ্যায়টি পড়ে নিন।</p></div>';
+        html += '<p class="muted small" style="margin-top:14px"></p></div>';
         return { kind: "local", score: 55 + Math.min(35, win.total) + (win.direct ? 25 : 0), html: html };
       });
     }
@@ -5693,7 +5693,7 @@ function librixCountUp(el, to, fmt){
         if (failed.length){
           html += '<div class="ask-ans ask-note"><p class="muted">কিছু তথ্য এখন আনা যাচ্ছে না — উপরে পাওয়া উত্তরগুলো দেখানো হলো।</p></div>';
         }
-        html += '<p class="muted small" style="margin-top:14px">গুরুত্বপূর্ণ তথ্য মূল বইয়ের সঙ্গে মিলিয়ে নিন।</p>';
+        html += '<p class="muted small" style="margin-top:14px"></p>';
         sourcesHost.innerHTML = html;
         touchActivity();
       });
