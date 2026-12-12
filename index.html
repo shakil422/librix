@@ -933,7 +933,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v4.8</p>
+          <p class="muted small">Version v4.9</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1067,7 +1067,7 @@
       <section class="view" id="view-ask">
         <div class="card" style="margin-top:18px">
           <h2 style="font-size:1.3rem">প্রশ্ন করো — উত্তর খোঁজো</h2>
-          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — প্রথমে Librix-এর নোট, তারপর বাংলা ও English Wikipedia এবং DuckDuckGo থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা বা English, দুই ভাষাতেই প্রশ্ন করা যাবে। উত্তর খুঁজতে ও সাজাতে প্রশ্নটি বাইরের সেবাগুলোতে পাঠানো হয়; ব্যক্তিগত তথ্য লিখবেন না।</p>
+          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — প্রথমে Librix-এর নোট, তারপর বাংলা ও English Wikipedia এবং DuckDuckGo থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা, English বা Banglish (যেমন: adikala kake bole) — সবভাবেই প্রশ্ন করা যাবে, উত্তর বাংলায় আসবে। উত্তর খুঁজতে ও সাজাতে প্রশ্নটি বাইরের সেবাগুলোতে পাঠানো হয়; ব্যক্তিগত তথ্য লিখবেন না।</p>
           <form id="askForm" style="margin-top:14px">
             <div class="field">
               <label for="askInput">আপনার প্রশ্ন</label>
@@ -1090,7 +1090,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.8</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v4.9</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -4670,7 +4670,7 @@ function librixCountUp(el, to, fmt){
        Answer APIs. Every external field is escaped and every URL
        is host-checked before rendering. */
     var ASK_STOP = {};
-    ("কী কি কেন কবে কোথায় কে কারা কোন কোনটি কেমন কত কতটি কীভাবে হলো হয় হন আছে ছিল ছিলেন এবং ও বা এর এতে এটা এটি সেই এই তা তার তাদের আমার আপনার আমাদের জন্য থেকে দিয়ে করে করা করো করুন বলো বলুন জানতে চাই সম্পর্কে মধ্যে উপর নিয়ে প্রতি দ্বারা হলে তবে কিন্তু যদি যেন আরো আরও সব প্রতিটি একজন একটি একটা the a an is are was were what when where who whom why how which of in on at to for and or with by from as it its this that these those be been do does did can could should would about into between explain describe define give list name tell me please")
+    ("কী কি কেন কবে কোথায় কে কারা কাকে কাদের কোন কোনটি কেমন কত কতটি কীভাবে বলে বলতে বোঝায় বোঝানো হলো হয় হন আছে ছিল ছিলেন এবং ও বা এর এতে এটা এটি সেই এই তা তার তাদের আমার আপনার আমাদের জন্য থেকে দিয়ে করে করা করো করুন বলো বলুন জানতে চাই সম্পর্কে মধ্যে উপর নিয়ে প্রতি দ্বারা হলে তবে কিন্তু যদি যেন আরো আরও সব প্রতিটি একজন একটি একটা the a an is are was were what when where who whom why how which of in on at to for and or with by from as it its this that these those be been do does did can could should would about into between explain describe define give list name tell me please")
       .split(/\s+/).forEach(function(w){ ASK_STOP[w] = 1; });
     var ASK_EXAMPLES = [
       "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
@@ -4691,6 +4691,175 @@ function librixCountUp(el, to, fmt){
       tax:"কর", trade:"বাণিজ্য", agriculture:"কৃষি", industry:"শিল্প", health:"স্বাস্থ্য",
       education:"শিক্ষা", law:"আইন", society:"সমাজ", culture:"সংস্কৃতি", religion:"ধর্ম",
       language:"ভাষা", literature:"সাহিত্য", poetry:"কবিতা", novel:"উপন্যাস" };
+
+    /* ---- Banglish (Roman Bangla) বোঝার স্তর ----
+       "adikala kake bole" জাতীয় প্রশ্নকে বাংলায় রূপান্তর করে
+       নোট/Wikipedia খোঁজা হয়; উত্তর বাংলায়ই আসে। */
+    var ASK_BANGLISH = {
+      adikal:"আদিকাল", adikala:"আদিকাল", adikale:"আদিকাল", prachin:"প্রাচীন",
+      kake:"কাকে", kader:"কাদের", bole:"বলে", bolte:"বলতে", bojhay:"বোঝায়",
+      bojhano:"বোঝানো", ki:"কী", keno:"কেন", kobe:"কবে", kothay:"কোথায়",
+      kotha:"কথা", kivabe:"কীভাবে", kibhabe:"কীভাবে", ke:"কে", kara:"কারা",
+      kon:"কোন", konta:"কোনটি", konti:"কোনটি", kemon:"কেমন", koto:"কত",
+      kototi:"কতটি", kotodin:"কতদিন", kotobochor:"কতবছর", hoy:"হয়", hoi:"হয়",
+      hobe:"হবে", holo:"হলো", ache:"আছে", chilo:"ছিল", chhilo:"ছিল",
+      chilen:"ছিলেন", kore:"করে", kora:"করা", koro:"করো", korun:"করুন",
+      bolo:"বলো", bolun:"বলুন", dao:"দাও", din:"দিন", jante:"জানতে",
+      chai:"চাই", chaai:"চাই", mane:"মানে", ortho:"অর্থ", somporke:"সম্পর্কে",
+      moddhe:"মধ্যে", upore:"উপরে", niye:"নিয়ে", theke:"থেকে", diye:"দিয়ে",
+      jonno:"জন্য", sathe:"সাথে", shathe:"সাথে", ebong:"এবং", o:"ও",
+      ba:"বা", kintu:"কিন্তু", jodi:"যদি", tobe:"তবে", aro:"আরো",
+      sob:"সব", shob:"সব", protiti:"প্রতিটি", ekta:"একটা", ekti:"একটি",
+      ekjon:"একজন", eta:"এটা", eti:"এটি", seta:"সেটা", sei:"সেই",
+      ei:"এই", tar:"তার", tader:"তাদের", amar:"আমার", apnar:"আপনার",
+      amader:"আমাদের", bangla:"বাংলা", bangladesh:"বাংলাদেশ",
+      bangladesher:"বাংলাদেশের", itihas:"ইতিহাস", itihash:"ইতিহাস",
+      bhugol:"ভূগোল", biggan:"বিজ্ঞান", gonit:"গণিত", orthoniti:"অর্থনীতি",
+      rajdhani:"রাজধানী", nodi:"নদী", nodir:"নদীর", dirghotomo:"দীর্ঘতম",
+      dirghotoma:"দীর্ঘতম", boro:"বড়", choto:"ছোট", chhoto:"ছোট",
+      prothom:"প্রথম", shesh:"শেষ", sesh:"শেষ", juddho:"যুদ্ধ",
+      muktijuddho:"মুক্তিযুদ্ধ", muktijuddha:"মুক্তিযুদ্ধ", shadhinota:"স্বাধীনতা",
+      swadhinota:"স্বাধীনতা", shuru:"শুরু", suru:"শুরু", guruttopurno:"গুরুত্বপূর্ণ",
+      guruttopurna:"গুরুত্বপূর্ণ", sahitto:"সাহিত্য", kobita:"কবিতা",
+      uponnash:"উপন্যাস", byakoron:"ব্যাকরণ", bhasha:"ভাষা", vasha:"ভাষা",
+      dhormo:"ধর্ম", somaj:"সমাজ", sangskriti:"সংস্কৃতি", shongskriti:"সংস্কৃতি",
+      shikkha:"শিক্ষা", sikha:"শিক্ষা", shastho:"স্বাস্থ্য", krishi:"কৃষি",
+      shilpo:"শিল্প", banijjo:"বাণিজ্য", bank:"ব্যাংক", bazar:"বাজার",
+      songbidhan:"সংবিধান", shongbidhan:"সংবিধান", gonotontro:"গণতন্ত্র",
+      nirbachon:"নির্বাচন", shongsod:"সংসদ", songsod:"সংসদ", aain:"আইন",
+      jonoshongkha:"জনসংখ্যা", janasongkha:"জনসংখ্যা", jalabayu:"জলবায়ু",
+      shakti:"শক্তি", shokti:"শক্তি", poromanu:"পরমাণু", kosh:"কোষ",
+      kos:"কোষ", obhikarsho:"অভিকর্ষ", salokshongshleshon:"সালোকসংশ্লেষণ",
+      manush:"মানুষ", desh:"দেশ", rajyo:"রাজ্য", shohor:"শহর",
+      gram:"গ্রাম", bochor:"বছর", bachor:"বছর", mash:"মাস", mas:"মাস",
+      shoptaho:"সপ্তাহ", sokal:"সকাল", bikal:"বিকাল", raat:"রাত",
+      rat:"রাত", pani:"পানি", khabar:"খাবার", boi:"বই", pora:"পড়া",
+      porikkha:"পরীক্ষা", porikha:"পরীক্ষা", proshno:"প্রশ্ন", prosno:"প্রশ্ন",
+      uttor:"উত্তর", uttar:"উত্তর", odhyay:"অধ্যায়", addhay:"অধ্যায়",
+      songga:"সংজ্ঞা", sangya:"সংজ্ঞা", byakhya:"ব্যাখ্যা", bornona:"বর্ণনা",
+      alochona:"আলোচনা", parthokko:"পার্থক্য", partthokko:"পার্থক্য",
+      tulona:"তুলনা", karon:"কারণ", folafol:"ফলাফল", probhab:"প্রভাব",
+      bhumika:"ভূমিকা", obodan:"অবদান", andolon:"আন্দোলন", biplob:"বিপ্লব",
+      samrajjo:"সাম্রাজ্য", samrajya:"সাম্রাজ্য", raja:"রাজা", rani:"রানী",
+      shashon:"শাসন", sason:"শাসন", shorkar:"সরকার", sorkar:"সরকার",
+      rashtro:"রাষ্ট্র", rastro:"রাষ্ট্র", jatiyo:"জাতীয়", antorjatik:"আন্তর্জাতিক",
+      bishwo:"বিশ্ব", biswa:"বিশ্ব", prithibi:"পৃথিবী", mohadesh:"মহাদেশ",
+      sagor:"সাগর", shomudro:"সমুদ্র", somudro:"সমুদ্র", pahar:"পাহাড়",
+      gach:"গাছ", gachh:"গাছ", ful:"ফুল", fol:"ফল",
+      prani:"প্রাণী", pakhi:"পাখি", mach:"মাছ", machh:"মাছ",
+      shorir:"শরীর", sorir:"শরীর", rokto:"রক্ত", hridoy:"হৃদয়",
+      mostishko:"মস্তিষ্ক", mostisko:"মস্তিষ্ক", alo:"আলো", tap:"তাপ",
+      bidyut:"বিদ্যুৎ", chumbok:"চুম্বক", mohakash:"মহাকাশ", groho:"গ্রহ",
+      nokkhotro:"নক্ষত্র", surjo:"সূর্য", surya:"সূর্য", chand:"চাঁদ",
+      chad:"চাঁদ", tara:"তারা", akash:"আকাশ", batash:"বাতাস",
+      brishti:"বৃষ্টি", bristi:"বৃষ্টি", megh:"মেঘ", ritu:"ঋতু",
+      shondha:"সন্ধ্যা", sondha:"সন্ধ্যা", dupur:"দুপুর", jibon:"জীবন",
+      mrittu:"মৃত্যু", mrityu:"মৃত্যু", jonmo:"জন্ম", biye:"বিয়ে",
+      poribar:"পরিবার", baba:"বাবা", ma:"মা", bhai:"ভাই", bon:"বোন",
+      bondhu:"বন্ধু", shikkhok:"শিক্ষক", chhatro:"ছাত্র", chatro:"ছাত্র",
+      chhatri:"ছাত্রী", bishwobidyaloy:"বিশ্ববিদ্যালয়", kollage:"কলেজ",
+      college:"কলেজ", school:"স্কুল", iskul:"স্কুল", madrasa:"মাদ্রাসা",
+      mosjid:"মসজিদ", mondir:"মন্দির", girja:"গির্জা", tasawuf:"তাসাউফ",
+      tasauf:"তাসাউফ", sufi:"সুফি", islam:"ইসলাম", muslim:"মুসলিম",
+      hindu:"হিন্দু", boudho:"বৌদ্ধ", khristan:"খ্রিস্টান", nastik:"নাস্তিক",
+      shilpi:"শিল্পী", lekhok:"লেখক", kobi:"কবি", gayok:"গায়ক",
+      abhineta:"অভিনেতা", neta:"নেতা", montri:"মন্ত্রী", prodhanmontri:"প্রধানমন্ত্রী",
+      rashtropoti:"রাষ্ট্রপতি", bicharpoti:"বিচারপতি", police:"পুলিশ",
+      shena:"সেনা", sainik:"সৈনিক", krishok:"কৃষক", shromik:"শ্রমিক",
+      byabsayi:"ব্যবসায়ী", dokandar:"দোকানদার", taka:"টাকা", poisha:"পয়সা",
+      dam:"দাম", rasta:"রাস্তা", gari:"গাড়ি",
+      train:"ট্রেন", nouka:"নৌকা", jahaj:"জাহাজ", biman:"বিমান",
+      computer:"কম্পিউটার", mobile:"মোবাইল", internet:"ইন্টারনেট",
+      bhalo:"ভালো", valo:"ভালো", kharap:"খারাপ", sundor:"সুন্দর",
+      shundor:"সুন্দর", notun:"নতুন", purano:"পুরানো", purono:"পুরনো",
+      shokto:"শক্ত", norom:"নরম", gorom:"গরম", thanda:"ঠান্ডা",
+      lomba:"লম্বা", khato:"খাটো", mota:"মোটা", chikon:"চিকন",
+      bhari:"ভারী", halka:"হালকা", druto:"দ্রুত", aste:"আস্তে",
+      beshi:"বেশি", besi:"বেশি", kom:"কম", onek:"অনেক",
+      olpo:"অল্প", shobcheye:"সবচেয়ে", sobcheye:"সবচেয়ে",
+      bishesh:"বিশেষ", sadharon:"সাধারণ", shadharon:"সাধারণ",
+      proyojon:"প্রয়োজন", dorkar:"দরকার", shomoy:"সময়", somoy:"সময়",
+      shomoshya:"সমস্যা", somossa:"সমস্যা", shubidha:"সুবিধা",
+      oshubidha:"অসুবিধা", shofol:"সফল", bertho:"ব্যর্থ",
+      joy:"জয়", porajoy:"পরাজয়", shanti:"শান্তি", sanghat:"সংঘাত"
+    };
+    var ASK_BANGLISH_MARK = {};
+    ("kake bole bolte bojhay ki keno kobe kothay kivabe kibhabe ke kara kon konta kemon koto hoy hobe holo ache chilo kore kora bolo bolun dao jante chai mane ortho somporke moddhe theke diye jonno ebong kintu jodi adikal adikala adikale bangladesher nodir dirghotomo muktijuddho guruttopurno shuru suru")
+      .split(/\s+/).forEach(function(w){ ASK_BANGLISH_MARK[w] = 1; });
+    var ASK_EN_KEEP = {};
+    ("capital invented telephone gravity photosynthesis cell atom economy war river constitution democracy inflation energy climate population election parliament freedom history geography grammar computer internet market bank tax trade agriculture industry health education law society culture religion language literature poetry novel bangladesh gdp gnp nnp bcs einstein japan tokyo newton darwin shakespeare rabindranath nazrul mujib zia hasina dhaka chittagong khulna rajshahi sylhet barisal rangpur mymensingh")
+      .split(/\s+/).forEach(function(w){ ASK_EN_KEEP[w] = 1; });
+    function askPhonetic(w){
+      /* ধ্বনিগত রূপান্তর: অজানা Banglish শব্দের বাংলা রূপ */
+      var cons2 = { kh:"খ", gh:"ঘ", ch:"ছ", jh:"ঝ", th:"থ", dh:"ধ",
+                    ph:"ফ", bh:"ভ", sh:"শ", zh:"ঝ", ck:"ক" };
+      var cons1 = { k:"ক", g:"গ", c:"ক", j:"জ", t:"ত", d:"দ", n:"ন",
+                    p:"প", b:"ব", m:"ম", y:"য়", r:"র", l:"ল", s:"স",
+                    h:"হ", f:"ফ", v:"ভ", z:"জ", w:"ও", q:"ক", x:"ক্স" };
+      var vow2 = { aa:["আ","া"], ee:["ঈ","ী"], ii:["ঈ","ী"], oo:["উ","ু"],
+                   uu:["ঊ","ূ"], ai:["ঐ","ৈ"], au:["ঔ","ৌ"], oi:["ঐ","ৈ"] };
+      var vow1 = { a:["আ","া"], e:["এ","ে"], i:["ই","ি"], o:["ও","ো"],
+                   u:["উ","ু"] };
+      var out = "", i = 0, prevCons = false;
+      while (i < w.length){
+        var two = w.slice(i, i + 2), one = w.charAt(i);
+        if (two === "ng"){
+          if (i + 2 < w.length && "aeiou".indexOf(w.charAt(i + 2)) !== -1){
+            out += (prevCons ? "্" : "") + "ঙ্গ"; prevCons = true; i += 2; continue;
+          }
+          out += "ং"; prevCons = false; i += 2; continue;
+        }
+        if (vow2[two]){
+          out += prevCons ? vow2[two][1] : vow2[two][0];
+          prevCons = false; i += 2; continue;
+        }
+        if (vow1[one]){
+          /* শেষের a সাধারণত অন্তর্নিহিত (adikala→আদিকাল ধাঁচে) */
+          if (one === "a" && prevCons && i === w.length - 1 && out.length > 2){
+            prevCons = false; i++; continue;
+          }
+          out += prevCons ? vow1[one][1] : vow1[one][0];
+          prevCons = false; i++; continue;
+        }
+        if (cons2[two]){
+          out += (prevCons ? "্" : "") + cons2[two];
+          prevCons = true; i += 2; continue;
+        }
+        if (cons1[one]){
+          out += (prevCons ? "্" : "") + cons1[one];
+          prevCons = true; i++; continue;
+        }
+        i++;
+      }
+      return out;
+    }
+    function askBanglishWord(w){
+      if (ASK_BANGLISH[w]) return ASK_BANGLISH[w];
+      if (ASK_EN_KEEP[w] || ASK_SYN[w] || ASK_STOP[w]) return w;
+      return askPhonetic(w) || w;
+    }
+    function askNormalizeQuestion(q){
+      var words = normQ(q).replace(/[^a-z\u0980-\u09FF0-9\s-]/g, " ").split(/\s+/).filter(Boolean);
+      var latin = words.filter(function(w){ return /^[a-z][a-z-]*$/.test(w); });
+      var banglish = latin.some(function(w){ return ASK_BANGLISH_MARK[w]; }) ||
+        (latin.length > 0 && latin.every(function(w){ return ASK_BANGLISH[w]; }));
+      if (!banglish) return { text: q, banglish: false };
+      var converted = words.map(function(w){
+        return /^[a-z][a-z-]*$/.test(w) ? askBanglishWord(w.replace(/-/g, "")) : w;
+      }).join(" ");
+      return { text: converted, banglish: true };
+    }
+    function askBanglishVariants(tokens){
+      /* অস্পষ্ট ধ্বনির বিকল্প রূপ (চ/ছ, ত/ট, দ/ড, শ/ষ/স, জ/য, ন/ণ) */
+      var swaps = [["ছ","চ"],["ত","ট"],["দ","ড"],["শ","ষ"],["শ","স"],["জ","য"],["ন","ণ"],["র","ড়"]];
+      var out = [];
+      tokens.forEach(function(t){
+        swaps.forEach(function(p){
+          if (t.indexOf(p[0]) !== -1) out.push(t.split(p[0]).join(p[1]));
+        });
+      });
+      return out;
+    }
     var ASK_W = {};
     function askWeights(tokens){
       /* Rare keywords must outweigh common ones: weight each token
@@ -4781,6 +4950,7 @@ function librixCountUp(el, to, fmt){
       return String(body || "").split(/\n/).map(function(l){ return l.trim(); })
         .filter(function(l){ return l.indexOf("★") === 0; })
         .map(function(l){ return { l: l.replace(/^★\s*/, ""), s: askScoreText(l, tokens) }; })
+        .filter(function(x){ return x.s > 0; })
         .sort(function(x, y){ return y.s - x.s; }).slice(0, 2)
         .map(function(x){ return x.l; });
     }
@@ -4845,6 +5015,18 @@ function librixCountUp(el, to, fmt){
       tokens.forEach(function(tok){ if (t.indexOf(tok) !== -1) hits++; });
       return tokens.length ? hits / tokens.length : 0;
     }
+
+    function askTitleStrong(title, tokens){
+      var t = normQ(title), hits = 0, strongHit = false;
+      tokens.forEach(function(tok){
+        if (t.indexOf(tok) !== -1){
+          hits++;
+          if ((ASK_W[tok] || 1) >= 2.5 || tok.length >= 4) strongHit = true;
+        }
+      });
+      if (!hits || !strongHit) return false;
+      return tokens.length <= 1 ? hits >= 1 : (hits / tokens.length) >= 0.5;
+    }
     function askWikiSummary(lang, title, tokens, langBonus){
       var url = "https://" + lang + ".wikipedia.org/api/rest_v1/page/summary/" +
         encodeURIComponent(String(title).replace(/\s+/g, "_"));
@@ -4853,7 +5035,7 @@ function librixCountUp(el, to, fmt){
         if (!extract || d.type === "disambiguation") return null;
         /* Avoid a merely neighbouring article (e.g. "বাংলাদেশ" for a
            river question): the title itself must match the topic. */
-        if (askOverlap(d.title, tokens) < (tokens.length > 1 ? 0.5 : 1)) return null;
+        if (!askTitleStrong(d.title, tokens)) return null;
         var page = askSafeUrl(d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page,
                               [lang + ".wikipedia.org"]) ||
                    ("https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(String(title).replace(/\s+/g, "_")));
@@ -4874,7 +5056,7 @@ function librixCountUp(el, to, fmt){
           encodeURIComponent(candidates[i]) + "&limit=5&namespace=0&format=json&origin=*";
         return askFetchJson(url).then(function(d){
           var titles = ((d && d[1]) || []).filter(function(t){
-            return askOverlap(t, tokens) >= (tokens.length > 1 ? 0.5 : 1);
+            return askTitleStrong(t, tokens);
           });
           if (!titles.length) return tryCandidate(i + 1);
           titles = titles.slice().sort(function(a, b){
@@ -4897,6 +5079,7 @@ function librixCountUp(el, to, fmt){
         var answer = String((d && d.Answer) || "").trim();
         var text = answer || String((d && (d.AbstractText || d.Definition)) || "").trim();
         if (!text) return null;
+        if (askOverlap((d.Heading || "") + " " + text, tokens) < 0.5) return null;
         var sourceUrl = askSafeUrl(d.AbstractURL || d.DefinitionURL,
           ["en.wikipedia.org", "bn.wikipedia.org", "duckduckgo.com", "www.duckduckgo.com"]);
         var related = ((d && d.RelatedTopics) || []).filter(function(x){ return x && x.Text; })[0];
@@ -4919,7 +5102,46 @@ function librixCountUp(el, to, fmt){
         '" target="_blank" rel="noopener noreferrer">আরও পড়ুন →</a>';
       return html + "</div>";
     }
-    function askLocal(q, tokens){
+
+    function askStrongLocal(cand, tokens, coreCount){
+      /* দুর্বল/আকস্মিক মিলে কার্ড দেখানো হবে না — ভুল উত্তর
+         দেখানোর চেয়ে না দেখানো ভালো। শক্ত মিল মানে: সরাসরি
+         প্রশ্ন-উত্তর, অধ্যায়/বইয়ের শিরোনামে মূল শব্দ, একাধিক
+         মূল শব্দের উপস্থিতি, বা সংজ্ঞামূলক প্রসঙ্গ। */
+      if (!cand || !cand.ch) return false;
+      if (cand.direct) return true;
+      var head = normQ(cand.ch.c.h || "");
+      var title = normQ(cand.b.t + " " + (cand.b.topic || ""));
+      var body = normQ(cand.ch.c.b || "");
+      var headHits = 0, titleHits = 0, bodyHits = 0, defCtx = false, headExact = false;
+      coreCount = coreCount || tokens.length;
+      tokens.forEach(function(t){
+        if (head.indexOf(t) !== -1){
+          headHits++;
+          /* অধ্যায়ের শিরোনামই মূল বিষয় হলে (যেমন "সালোকসংশ্লেষণ") শক্ত মিল;
+             শিরোনামে শব্দটি অন্য শব্দের অংশ মাত্র হলে নয় */
+          var headWords = head.replace(/^অধ্যায়\s*[০-৯0-9]+\s*[:：]?\s*/, "")
+            .split(/[^\u0980-\u09FFa-z0-9]+/).filter(Boolean);
+          if (headWords.length <= 2 && headWords.indexOf(t) !== -1) headExact = true;
+        }
+        if (title.indexOf(t) !== -1) titleHits++;
+        if (body.indexOf(t) !== -1){
+          bodyHits++;
+          var esc = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          var re = new RegExp(esc + "[^।\\n]{0,30}(বলতে|কাকে বলে|বলা হয়|বোঝায়|হলো|হচ্ছে|অর্থ)|" +
+                              "(বলতে|কাকে বলে)[^।\\n]{0,30}" + esc);
+          if (re.test(body)) defCtx = true;
+        }
+      });
+      if (headHits >= 1 && (coreCount <= 1 || headHits >= 2 ||
+          bodyHits >= 2 || titleHits >= 2)) return true;
+      if (headExact && bodyHits >= 1) return true;
+      if (titleHits >= 2 && bodyHits >= 1) return true;
+      if (bodyHits >= 2 && bodyHits >= Math.ceil(coreCount * 0.6) && cand.total >= 18) return true;
+      if (defCtx && (coreCount <= 2 || bodyHits >= 2)) return true;
+      return false;
+    }
+    function askLocal(q, tokens, coreCount){
       askWeights(tokens);
       var ranked = askRankBooks(tokens, q);
       if (!ranked.length) return Promise.resolve(null);
@@ -4937,19 +5159,11 @@ function librixCountUp(el, to, fmt){
           return { b: x.b, notes: x.notes, ch: ch, total: x.s + (ch ? ch.s : 0),
                    direct: askDirect(x.notes, tokens) };
         }).sort(function(x, y){ return y.total - x.total; });
+        cands = cands.filter(function(x){ return askStrongLocal(x, tokens, coreCount); });
+        if (!cands.length) return null; /* দুর্বল মিল: ভুল কার্ড নয় */
         var win = cands[0];
-        if (!win.ch || win.total < 3){
-          var sugg = ranked.slice(0, 4).map(function(r){
-            return '<button type="button" data-ask-open="' + esc(r.b.t) + '" data-ask-ch="0"><b>' +
-              esc(r.b.t) + "</b><small>" + esc(r.b.dept) + "</small></button>";
-          }).join("");
-          return { kind: "local-suggest", score: 5,
-            html: '<div class="ask-ans card" style="padding:18px"><span class="ask-badge">Librix নোট</span>' +
-              '<p><strong>ঠিক এই প্রশ্নের উত্তর নোটে পাইনি।</strong></p>' +
-              '<p class="muted">কাছাকাছি বিষয়ের এই বইগুলো দেখতে পারেন:</p><div class="ask-rel">' + sugg + "</div></div>" };
-        }
         var html = '<div class="ask-ans card" style="padding:18px">';
-        html += '<span class="ask-badge">Librix নোট থেকে</span>';
+        html += '<span class="ask-badge">আরও পড়ুন — Librix নোট</span>';
         html += '<h3 style="margin-top:10px">' + esc(win.ch.c.h || win.b.t) + "</h3>";
         html += '<p class="ask-src">উৎস: ' + esc(win.b.t) + " · " + esc(win.b.dept) + "</p>";
         if (win.direct){
@@ -4967,7 +5181,7 @@ function librixCountUp(el, to, fmt){
             kp.map(function(k){ return "<li>" + inlineFmt(k) + "</li>"; }).join("") + "</ul>";
         }
         html += askOpenBtn(win.b, win.ch.ci, "পুরো অধ্যায় পড়ো →");
-        var rel = cands.slice(1).filter(function(x){ return x.ch && x.total >= 3; });
+        var rel = cands.slice(1);
         if (rel.length){
           html += '<p style="font-weight:700;margin-top:18px">আরও দেখুন</p><div class="ask-rel">' +
             rel.map(function(x){
@@ -4982,8 +5196,17 @@ function librixCountUp(el, to, fmt){
     function askSearch(raw){
       var q = String(raw || "").trim();
       if (!q) return;
-      var tokens = askTokens(q);
-      if (!tokens.length) tokens = askTopicWords(q);
+      var normQn = askNormalizeQuestion(q);
+      var qBn = normQn.text;
+      var tokens = askTokens(qBn);
+      var coreCount = tokens.length;
+      if (normQn.banglish){
+        askBanglishVariants(tokens).forEach(function(v){
+          if (tokens.indexOf(v) === -1 && !ASK_STOP[v]) tokens.push(v);
+        });
+      }
+      if (!tokens.length) tokens = askTopicWords(qBn);
+      askWeights(tokens);
       var seq = ++askSeq;
       if (!tokens.length){
         askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
@@ -4992,7 +5215,7 @@ function librixCountUp(el, to, fmt){
       askRender('<div id="askSynth"><div class="ask-ans card lx-answer" style="padding:18px">' +
         '<h3>উত্তর</h3><p class="lx-loading">উত্তর সাজানো হচ্ছে…</p></div></div>' +
         '<div id="askSources"><div class="ask-ans"><p class="muted">Librix নোট, Wikipedia ও DuckDuckGo-তে উত্তর খোঁজা হচ্ছে…</p></div></div>');
-      var isBangla = /[\u0980-\u09FF]/.test(q);
+      var isBangla = /[\u0980-\u09FF]/.test(q) || normQn.banglish;
       var synthState = "pending", sourcesState = "pending";
       function maybeNoAnswer(){
         if (seq !== askSeq || synthState !== "failed" || sourcesState !== "empty") return;
@@ -5005,7 +5228,12 @@ function librixCountUp(el, to, fmt){
         (isBangla ? "simple, clear Bangla" : "simple, clear English") +
         ". Start with the direct answer in 1-2 sentences, then a short explanation, then key points as short bullets " +
         "if useful. Be accurate and exam-ready; if you are unsure about a fact or date, say so instead of guessing. " +
-        "Under 220 words. Do not mention yourself or how the answer was made.\n\nQuestion: " + q
+        "Under 220 words. Do not mention yourself or how the answer was made." +
+        (normQn.banglish
+          ? "\nThe question was written in Banglish (Bangla in Roman letters); its Bangla form is: " + qBn +
+            ". Answer in Bangla."
+          : "") +
+        "\n\nQuestion: " + q
       ).then(function(text){
         if (seq !== askSeq) return;
         var host = $("askSynth");
@@ -5017,14 +5245,14 @@ function librixCountUp(el, to, fmt){
           '<p class="muted small" style="margin-top:12px">পরীক্ষার আগে নোটের সঙ্গে মিলিয়ে নিন।</p></div>';
       });
       var jobs = [
-        { name: "Librix নোট", run: function(){ return askLocal(q, tokens); } },
+        { name: "Librix নোট", run: function(){ return askLocal(qBn, tokens, coreCount); } },
         { name: "Wikipedia", run: function(){
             var first = isBangla ? "bn" : "en", second = isBangla ? "en" : "bn";
-            return askWiki(first, q, tokens, 12).then(function(hit){
-              return hit || askWiki(second, q, tokens, 0);
+            return askWiki(first, qBn, tokens, 12).then(function(hit){
+              return hit || (normQn.banglish ? null : askWiki(second, q, tokens, 0));
             });
           } },
-        { name: "DuckDuckGo", run: function(){ return askDuck(q, tokens); } }
+        { name: "DuckDuckGo", run: function(){ return askDuck(qBn, tokens); } }
       ];
       Promise.all(jobs.map(function(job){
         return Promise.resolve().then(job.run)
@@ -5036,10 +5264,15 @@ function librixCountUp(el, to, fmt){
         results.forEach(function(r){
           if (r.failed) failed.push(r.name);
           if (!r.hit) return;
-          cards.push({ score: r.hit.score || 0,
+          cards.push({ score: r.hit.score || 0, local: r.hit.kind === "local",
                        html: r.hit.html || askExternalCard(r.hit) });
         });
-        cards.sort(function(a, b){ return b.score - a.score; });
+        /* মূল উত্তর (Wikipedia/DuckDuckGo) আগে; অধ্যায়-কার্ড
+           সত্যিকারের প্রাসঙ্গিক হলেও নিচে "আরও পড়ুন" হিসেবে */
+        cards.sort(function(a, b){
+          if (a.local !== b.local) return a.local ? 1 : -1;
+          return b.score - a.score;
+        });
         var sourcesHost = $("askSources");
         if (!sourcesHost) return;
         if (!cards.length){
