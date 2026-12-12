@@ -93,7 +93,7 @@
       .num{ font-family:"Manrope","Noto Sans Bengali","Hind Siliguri",sans-serif; font-variant-numeric:tabular-nums; }
       button,[role="button"],select,input,textarea{ font-family:inherit; font-size:1rem; color:inherit; }
       button{ cursor:pointer; }
-      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.75rem; }
       :focus-visible{ outline:3px solid var(--brand); outline-offset:2px; border-radius:6px; }
       h1,h2,h3{ margin:0; line-height:1.25; }
       p{ margin:0; }
@@ -123,7 +123,7 @@
         color:var(--accent); font-weight:700; padding:6px 12px; border-radius:999px; font-size:.9rem;
       }
       .chip-stat svg{ width:16px; height:16px; }
-      .chip-stat.blue{ background:var(--brand-soft); color:var(--brand); }
+      .chip-stat.blue{ background:var(--brand-soft); color:var(--brand-strong); }
 
       /* ---------- Layout ---------- */
       .shell{ max-width:1120px; margin:0 auto; padding:20px 16px 8px; }
@@ -170,7 +170,7 @@
         border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff;
         border-radius:999px; padding:6px 14px; font-weight:600; min-height:2.25rem;
       }
-      .goal-chips button.on{ background:#fff; color:var(--brand-strong); border-color:#fff; }
+      .goal-chips button.on{ background:#fff; color:#1E3A8A; border-color:#fff; }
 
       /* ---------- Stats ---------- */
       .stats{ grid-template-columns:repeat(2,1fr); }
@@ -181,7 +181,7 @@
       .stat-ic svg{ width:22px; height:22px; }
       .stat b{ font-family:"Manrope",sans-serif; font-size:1.3rem; font-weight:800; display:block; line-height:1.15; }
       .stat span{ color:var(--muted); font-size:.86rem; }
-      .ic-indigo{ background:var(--brand-soft); color:var(--brand); }
+      .ic-indigo{ background:var(--brand-soft); color:var(--brand-strong); }
       .ic-amber{ background:var(--accent-soft); color:var(--accent); }
       .ic-green{ background:var(--green-soft); color:var(--green); }
       .ic-pink{ background:#FBE3EE; color:var(--pink); }
@@ -213,7 +213,7 @@
       .timer-wrap{ max-width:560px; margin:0 auto; text-align:center; }
       .seg{ display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px; }
       .seg button{ border:none; background:transparent; border-radius:999px; padding:7px 20px; font-weight:600; min-height:2.25rem; }
-      .seg button.on{ background:var(--brand); color:#fff; }
+      .seg button.on{ background:var(--brand-solid); color:#fff; }
       .ring-box{ position:relative; width:min(280px,74vw); margin:22px auto 6px; }
       .ring-box svg{ width:100%; height:auto; transform:rotate(-90deg); display:block; }
       .ring-track{ stroke:var(--surface-2); }
@@ -227,7 +227,7 @@
         border:1px solid var(--line); background:var(--surface); border-radius:999px;
         padding:7px 16px; font-weight:600; min-height:2.25rem;
       }
-      .dur-chips button.on{ background:var(--brand); border-color:var(--brand); color:#fff; }
+      .dur-chips button.on{ background:var(--brand-solid); border-color:var(--brand); color:#fff; }
       .timer-btns{ display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
       .btn{
         border-radius:12px; border:1px solid var(--line); background:var(--surface);
@@ -235,8 +235,8 @@
         align-items:center; gap:8px; justify-content:center;
       }
       .btn svg{ width:19px; height:19px; }
-      .btn.primary{ background:var(--brand); border-color:var(--brand); color:#fff; }
-      .btn.primary:hover{ background:var(--brand-strong); }
+      .btn.primary{ background:var(--brand-solid); border-color:var(--brand); color:#fff; }
+      .btn.primary:hover{ background:var(--brand-solid-hover); }
       .btn.ghost-danger{ color:var(--red); }
       .btn:disabled{ opacity:.45; cursor:not-allowed; }
       .field{ display:flex; flex-direction:column; gap:6px; text-align:left; }
@@ -256,7 +256,7 @@
         border:1px solid var(--line); background:var(--surface); border-radius:999px;
         padding:8px 16px; font-weight:600; min-height:2.4rem;
       }
-      .cat-chips button.on{ background:var(--brand); border-color:var(--brand); color:#fff; }
+      .cat-chips button.on{ background:var(--brand-solid); border-color:var(--brand); color:#fff; }
       .qbar{ height:10px; background:var(--surface-2); border-radius:99px; overflow:hidden; }
       .qbar i{ display:block; height:100%; background:var(--brand); border-radius:99px; transition:width .35s ease; }
       .qmeta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px 10px; }
@@ -274,16 +274,16 @@
       }
       .opt:not(:disabled):hover{ border-color:var(--brand); }
       .opt.correct{ border-color:var(--green); background:var(--green-soft); }
-      .opt.correct .key{ background:var(--green); color:#fff; }
+      .opt.correct .key{ background:#067647; color:#fff; }
       .opt.wrong{ border-color:var(--red); background:var(--red-soft); }
-      .opt.wrong .key{ background:var(--red); color:#fff; }
+      .opt.wrong .key{ background:#B42318; color:#fff; }
       .opt.dim{ opacity:.55; }
       .explain{
         margin-top:14px; background:var(--brand-soft); border-radius:12px; padding:13px 15px;
         font-size:.95rem; display:none;
       }
       .explain.show{ display:block; }
-      .explain b{ color:var(--brand); }
+      .explain b{ color:var(--brand-strong); }
       .score-ring{ position:relative; width:150px; height:150px; margin:6px auto 12px; }
       .score-ring svg{ transform:rotate(-90deg); }
       .review-item{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
@@ -337,7 +337,7 @@
         gap:2px; padding:9px 2px 7px; font-size:.74rem; font-weight:600; color:var(--muted); min-height:56px;
       }
       .tab svg{ width:23px; height:23px; }
-      .tab.on{ color:var(--brand); }
+      .tab.on{ color:var(--brand-strong); }
       @media (min-width:900px){
         body{ padding-bottom:24px; }
         .tabbar{ top:57px; bottom:auto; left:0; right:auto; width:210px; height:calc(100% - 57px); border-top:none; border-right:1px solid var(--line); padding-bottom:0; }
@@ -349,8 +349,8 @@
       }
 
       /* ---------- Professional redesign (2026-12) ---------- */
-      :root{ --bg:#F4F6FA; --surface:#FFFFFF; --surface-2:#EDF1F7; --ink:#0E1B33; --muted:#5B6B84; --line:#DCE3EE; --brand:#1D4ED8; --brand-strong:#1E3A8A; --brand-soft:#E3EBFD; --accent:#B45309; --accent-soft:#FDF0DC; --radius:16px; --shadow:0 1px 2px rgba(14,27,51,.05),0 10px 28px -14px rgba(14,27,51,.16); }
-      @media (prefers-color-scheme: dark){ :root{ --bg:#081120; --surface:#101D33; --surface-2:#16263F; --ink:#EDF2FB; --muted:#9FB0C9; --line:#223453; --brand:#5B8DEF; --brand-strong:#93B8F5; --brand-soft:#1A2C4E; --accent:#F5A623; --accent-soft:#33270F; --green:#2FBF8F; --green-soft:#0E2E24; --red:#F26D5B; --red-soft:#3A1712; --teal:#38BDF8; --violet:#A78BFA; --pink:#F472B6; } }
+      :root{ --bg:#F4F6FA; --surface:#FFFFFF; --surface-2:#EDF1F7; --ink:#0E1B33; --muted:#5B6B84; --line:#DCE3EE; --brand:#1D4ED8; --brand-strong:#1E3A8A; --brand-soft:#E3EBFD; --accent:#92400E; --accent-soft:#FDF0DC; --radius:16px; --brand-solid:#1D4ED8; --brand-solid-hover:#1E40AF; --on-brand:#FFFFFF; --green:#067647; --green-soft:#DFF5EA; --red:#B42318; --red-soft:#FDECEA; --shadow:0 1px 2px rgba(14,27,51,.05),0 10px 28px -14px rgba(14,27,51,.16); }
+      @media (prefers-color-scheme: dark){ :root{ --bg:#081120; --surface:#101D33; --surface-2:#16263F; --ink:#EDF2FB; --muted:#9FB0C9; --line:#223453; --brand:#5B8DEF; --brand-strong:#93B8F5; --brand-soft:#1A2C4E; --accent:#F5A623; --accent-soft:#33270F; --green:#2FBF8F; --green-soft:#0E2E24; --red:#F26D5B; --red-soft:#3A1712; --teal:#38BDF8; --violet:#A78BFA; --pink:#F472B6; --brand-solid:#1D4ED8; --brand-solid-hover:#2563EB; --on-brand:#FFFFFF; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.55); } }
       body{ letter-spacing:.1px; }
       .appbar{ background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(10px); }
       .brand-mark{ background:linear-gradient(135deg,#1E3A8A,#0E7490); border-radius:11px; box-shadow:0 6px 16px -6px rgba(30,58,138,.55); }
@@ -368,7 +368,7 @@
       .stat{ align-items:center; }
       .tabbar{ box-shadow:0 -8px 24px -18px rgba(14,27,51,.35); }
       .tab{ border-radius:12px; }
-      .tab.on{ color:var(--brand); }
+      .tab.on{ color:var(--brand-strong); }
       @media (max-width:899px){ .tab.on{ background:var(--brand-soft); margin:6px 2px; min-height:48px; } }
       @media (min-width:900px){ .tabbar{ background:var(--surface); } .tab:hover{ background:var(--surface-2); } .tab.on{ background:linear-gradient(90deg,var(--brand-soft),transparent); box-shadow:inset 3px 0 0 var(--brand); } }
       .cat-chips button{ transition:border-color .15s ease, background .15s ease; }
@@ -580,7 +580,7 @@
               </button>
               <button type="button" data-goto="ask">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
-                <span>প্রশ্ন করো — উত্তর খোঁজো<small>Librix নোট, Wikipedia ও DuckDuckGo থেকে উত্তর খুঁজুন</small></span>
+                <span>প্রশ্ন করো — উত্তর খোঁজো<small>যেকোনো প্রশ্নের উত্তর খুঁজুন</small></span>
                 <span class="arr">→</span>
               </button>
               <button type="button" data-goto="notes">
@@ -616,8 +616,7 @@
             <h2>Library — স্তর অনুযায়ী সব বই</h2>
             <button type="button" class="btn" data-goto="library" style="padding:8px 16px;min-height:2.5rem;flex:none">Library খুলুন</button>
           </div>
-          <p class="muted small" style="margin-bottom:14px">প্রতিটি স্তরের সব বই সেই স্তরের মেনুর ভেতরেই গোছানো আছে — SSC, HSC, Honours, Masters বা Degree মেনুতে ঢুকলেই ওই স্তরের সব বই একসাথে পাবেন।</p>
-          <form id="homeSearchForm" style="margin-bottom:16px">
+                    <form id="homeSearchForm" style="margin-bottom:16px">
             <div class="field">
               <label for="homeSearch">Search books</label>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -684,11 +683,10 @@
         <div id="quizSetup">
           <div class="card">
             <h2 style="font-size:1.3rem">Quiz Arena — Unlimited MCQ Quiz Practice in Bangla &amp; English</h2>
-            <p class="muted" style="margin-top:4px">প্রতিবার নতুন করে এলোমেলো সাজানো প্রশ্ন — রিফ্রেশ করলেও আগেরবার দেখা প্রশ্নগুলো সবার শেষে আসবে, তাই একই প্রশ্ন ঘুরে আসবে না। বেশিরভাগ প্রশ্নে বাংলা / English টগল আছে (Generated প্রশ্নে নয়)। Hard + Unlimited ডিফল্ট।</p>
-            <p class="muted small" style="margin-top:10px;background:var(--accent-soft);border-radius:12px;padding:11px 14px"><strong>প্রশ্নের নির্ভুলতা:</strong> প্রস্তুত প্রশ্নগুলো Librix-এর জন্য তৈরি ও নমুনা যাচাই করা — তবু কোনো ভুল থাকতেই পারে। <strong>Generated</strong> প্রশ্ন আমাদের নোটের তারিখ-তালিকা ও পরিভাষা থেকে স্বয়ংক্রিয়ভাবে তৈরি হয় — প্রশ্নে “Generated” লেবেল থাকে এবং উত্তরের ব্যাখ্যায় উৎস নোটের নাম দেওয়া থাকে। কোনো উত্তর ভুল মনে হলে প্রশ্নের নিচের <strong>Report</strong> বাটনে জানান — আমরা যাচাই করে ঠিক করব। পরীক্ষার আগে মূল বইয়ের সঙ্গে মিলিয়ে নেওয়াই সবচেয়ে নিরাপদ।</p>
+            <p class="muted" style="margin-top:4px">প্রতিবার নতুন প্রশ্ন — বাংলা ও English-এ।</p>
+            <p class="muted small" style="margin-top:10px">ভুল মনে হলে প্রশ্নের নিচে <strong>Report</strong> করুন।</p>
             <h3 style="margin:18px 0 4px;font-size:1rem">আপনার স্তর বেছে নিন — Choose your level</h3>
-            <p class="muted small">স্তরের মেনুতে ঢুকলে শুধু ওই স্তরের বিষয়গুলোই একসাথে আসবে।</p>
-            <div class="lvl-menu" id="quizLevelMenu"></div>
+                        <div class="lvl-menu" id="quizLevelMenu"></div>
             <div id="quizSubjectWrap" hidden>
               <div class="back-row">
                 <button type="button" class="btn" id="quizBackBtn" style="padding:8px 16px;min-height:2.5rem;flex:none">← সব স্তরের মেনু</button>
@@ -876,9 +874,8 @@
       <section class="view" id="view-library">
         <div class="card">
           <h2 style="font-size:1.3rem">Library — স্তর অনুযায়ী বই ও অধ্যায়ভিত্তিক নোট</h2>
-          <p class="muted" style="margin-top:4px">আপনার স্তরের মেনুতে ঢুকুন — ওই স্তরের সব বই একসাথে, গ্রুপ অনুযায়ী গোছানো পাবেন। অথবা যেকোনো স্তরের বই নাম লিখে খুঁজুন।</p>
-          <p class="muted small" style="margin-top:8px"><strong>সূত্র ও কপিরাইট:</strong> এখানকার নোট Librix-এর নিজস্ব ভাষায় লেখা সারসংক্ষেপ ও অধ্যায়ভিত্তিক আলোচনা — কোনো পাঠ্যবইয়ের হুবহু অনুলিপি নয়। প্রতিটি বইয়ের কার্ডে মূল বইয়ের লেখক অথবা সিলেবাসের সূত্র (NCTB / জাতীয় বিশ্ববিদ্যালয়) দেওয়া আছে; পরীক্ষার প্রস্তুতিতে মূল বইয়ের সঙ্গে মিলিয়ে পড়ুন।</p>
-          <div class="field lib-search" style="margin-top:16px">
+          <p class="muted" style="margin-top:4px">স্তর বেছে নিন, অথবা বই খুঁজুন।</p>
+                    <div class="field lib-search" style="margin-top:16px">
             <label for="libSearch">বই খুঁজুন — Search any book</label>
             <input id="libSearch" type="search" placeholder="বইয়ের নাম, বিভাগ, SSC গণিত, Masters বাংলা, ৩য় বর্ষ…" autocomplete="off" />
           </div>
@@ -933,7 +930,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v4.9</p>
+          <p class="muted small">Version v5.0</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1067,7 +1064,8 @@
       <section class="view" id="view-ask">
         <div class="card" style="margin-top:18px">
           <h2 style="font-size:1.3rem">প্রশ্ন করো — উত্তর খোঁজো</h2>
-          <p class="muted" style="margin-top:4px">আপনার প্রশ্নটি লিখুন — প্রথমে Librix-এর নোট, তারপর বাংলা ও English Wikipedia এবং DuckDuckGo থেকে সবচেয়ে প্রাসঙ্গিক উত্তর খুঁজে দেওয়া হবে। বাংলা, English বা Banglish (যেমন: adikala kake bole) — সবভাবেই প্রশ্ন করা যাবে, উত্তর বাংলায় আসবে। উত্তর খুঁজতে ও সাজাতে প্রশ্নটি বাইরের সেবাগুলোতে পাঠানো হয়; ব্যক্তিগত তথ্য লিখবেন না।</p>
+          <p class="muted" style="margin-top:4px">যেকোনো প্রশ্ন লিখুন — বাংলা, English বা Banglish-এ।</p>
+          <p class="muted small" style="margin-top:2px">ব্যক্তিগত তথ্য লিখবেন না।</p>
           <form id="askForm" style="margin-top:14px">
             <div class="field">
               <label for="askInput">আপনার প্রশ্ন</label>
@@ -1090,7 +1088,7 @@
           <button type="button" data-goto="terms">Terms of Use</button>
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
-        <p>Librix <strong>v4.9</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v5.0</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1116,7 +1114,7 @@
         </button>
         <button type="button" class="tab" data-goto="ask">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
-          প্রশ্ন করো
+          প্রশ্ন
         </button>
         <button type="button" class="tab" data-goto="notes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
@@ -1222,7 +1220,7 @@
       .ch-head{ background:linear-gradient(135deg,var(--brand-soft),var(--surface-2)); border:1px solid var(--line);
         border-radius:14px; padding:14px 16px 12px; margin-bottom:6px; }
       .ch-badge{ display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.08em;
-        color:#fff; background:var(--brand); border-radius:999px; padding:3px 11px; }
+        color:#fff; background:var(--brand-solid); border-radius:999px; padding:3px 11px; }
       .chapter .ch-head h4{ font-size:1.14rem; line-height:1.45; color:var(--ink); margin:8px 0 6px; }
       .ch-meta{ display:flex; flex-wrap:wrap; gap:6px; margin:0; }
       .ch-meta span{ font-size:.76rem; font-weight:700; color:var(--brand); background:var(--surface);
@@ -1253,7 +1251,7 @@
       .ch-index ol{ counter-reset:chidx; list-style:none; padding-left:0; }
       .ch-index li{ counter-increment:chidx; display:flex; gap:10px; align-items:baseline; margin-top:8px; }
       .ch-index li::before{ content:counter(chidx); flex:none; width:24px; height:24px; border-radius:50%;
-        background:var(--brand); color:#fff; font-size:.78rem; font-weight:800;
+        background:var(--brand-solid); color:#fff; font-size:.78rem; font-weight:800;
         display:inline-grid; place-items:center; transform:translateY(5px); }
       .read-time-sm{ font-size:.85rem; font-weight:600; color:var(--brand); }
       .bk-badge{ display:inline-block; align-self:flex-start; font-size:.76rem; font-weight:800;
@@ -1310,7 +1308,7 @@
       .lvl-row.on{ border-color:var(--brand); background:var(--brand-soft); }
       .lvl-ic{ width:44px; height:44px; border-radius:12px; flex:none; display:grid; place-items:center;
         background:var(--brand-soft); color:var(--brand); }
-      .lvl-row.on .lvl-ic{ background:var(--brand); color:#fff; }
+      .lvl-row.on .lvl-ic{ background:var(--brand-solid); color:#fff; }
       .lvl-ic svg{ width:23px; height:23px; }
       .lvl-txt{ min-width:0; }
       .lvl-txt b{ display:block; font-size:1.06rem; line-height:1.25; }
@@ -1329,6 +1327,42 @@
         .card,.subject,.bcs-cat{ box-shadow:0 1px 3px rgba(0,0,0,.07); }
         .tabbar,.brand-mark,.bcs-head-btn,.level-card,.goal-card,.bcs-hero{ box-shadow:none; }
       }
+
+      /* ---- v5.0 audit fixes ---- */
+      .tab{ white-space:nowrap; font-size:.78rem; }
+      @media (max-width:380px){ .tab{ font-size:.75rem; } .brand-sub{ display:none; } .bcs-head-btn{ flex:none; } }
+      .notes-panel table{ display:block; overflow-x:auto; max-width:100%; border-collapse:collapse; }
+      .notes-panel td,.notes-panel th{ padding:6px 10px; border:1px solid var(--line); }
+      img{ max-width:100%; }
+      h1,h2,h3,.qtext,.opt,.ask-ans,.book{ overflow-wrap:anywhere; }
+      .stat,.level-opt,.bcs-cat{ min-width:0; }
+      .icon-btn{ min-width:2.75rem; min-height:2.75rem; }
+      @media (min-width:900px){ .tabbar{ top:61px; } }
+      @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation:none !important; transition:none !important; } }
+
+      /* ---- answer presentation ---- */
+      .ask-ans.card{ border-radius:18px; padding:22px 20px !important; box-shadow:var(--shadow); }
+      .lx-answer{ border:1.5px solid var(--brand-soft);
+        background:linear-gradient(180deg, var(--brand-soft) 0, var(--surface) 96px); }
+      .lx-answer h3{ font-size:.82rem; letter-spacing:.14em; text-transform:uppercase;
+        color:var(--brand-strong); margin:0 0 10px; }
+      .ask-ans h3{ line-height:1.45; }
+      .ask-ans p{ margin-top:12px; line-height:1.85; font-size:1.02rem; }
+      .ask-ans p:first-of-type{ margin-top:0; font-size:1.08rem; line-height:1.8; }
+      .ask-ans ul{ margin:12px 0 0; padding:0; list-style:none; display:grid; gap:9px; }
+      .ask-ans li{ position:relative; padding-left:22px; line-height:1.75; }
+      .ask-ans li::before{ content:""; position:absolute; left:2px; top:.62em;
+        width:8px; height:8px; border-radius:50%; background:var(--brand-solid); }
+      .ask-badge{ border:none; background:var(--brand-soft); color:var(--brand-strong);
+        padding:4px 12px; font-size:.78rem; letter-spacing:.04em; }
+      .ask-star,.ask-direct{ border-radius:14px; padding:14px 16px; }
+      .ask-more{ color:var(--brand-strong); text-decoration:none; }
+      .ask-more:hover{ text-decoration:underline; }
+      .lx-explain{ border-radius:16px; padding:16px 18px; line-height:1.85; }
+      .lx-explain ul{ list-style:none; padding:0; display:grid; gap:8px; }
+      .lx-explain li{ position:relative; padding-left:22px; }
+      .lx-explain li::before{ content:""; position:absolute; left:2px; top:.62em;
+        width:8px; height:8px; border-radius:50%; background:var(--brand-solid); }
 </style>
 
     
@@ -1401,12 +1435,34 @@
       }
       if (!fromHistory && view !== currentView){
         try { history.pushState({ view: view }, "", "#" + view); } catch(e){}
+      } else if (!fromHistory && location.hash !== "#" + view){
+        try { history.replaceState({ view: view }, "", "#" + view); } catch(e){}
       }
       currentView = view;
     }
+    function isChapterAnchor(h){ return /^nb\d+-c\d+$/.test(h || ""); }
     window.addEventListener("popstate", function(e){
-      var v = (e.state && e.state.view) || (location.hash || "").replace("#", "") || "home";
+      var h = (location.hash || "").replace("#", "");
+      if (isChapterAnchor(h)){
+        var target = document.getElementById(h);
+        if (target){ target.scrollIntoView({ block: "start" }); return; }
+        go("library", true); return;
+      }
+      var v = (e.state && e.state.view) || h || "home";
+      if (!document.getElementById("view-" + v)){
+        v = "home";
+        try { history.replaceState({ view: v }, "", "#" + v); } catch(err){}
+      }
       go(v, true);
+    });
+    window.addEventListener("hashchange", function(){
+      var h = (location.hash || "").replace("#", "");
+      if (isChapterAnchor(h)){
+        var target = document.getElementById(h);
+        if (target) target.scrollIntoView({ block: "start" });
+        return;
+      }
+      if (h && h !== currentView && document.getElementById("view-" + h)) go(h, true);
     });
     document.addEventListener("click", function(e){
       var el = e.target.closest("[data-goto]");
@@ -1668,8 +1724,9 @@
       if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
       var src = (raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)) ? raw.data : raw;
       var st = (src.state && typeof src.state === "object" && !Array.isArray(src.state)) ? src.state : src;
-      var has = ("state" in src) || ("userQuestions" in src) || ("reports" in src) ||
-                ("notes" in st) || ("scores" in st) || ("quizzes" in st);
+      var has = Array.isArray(src.userQuestions) || Array.isArray(src.reports) ||
+                ("notes" in st) || ("scores" in st) || ("quizzes" in st) ||
+                ("bookmarks" in st) || ("subjectQuiz" in st);
       if (!has) return null;
       var out = { state:{ goal:60, quizMinutes:0, quizzes:0, scores:[], best:null, bestStreak:0,
                     subjectQuiz:{}, week:[0,0,0,0,0,0,0], weekStart:weekStartKey(), notes:[],
@@ -1747,6 +1804,7 @@
           var text = strCap(q.q, 500).trim();
           var a = parseInt(q.a, 10);
           if (!text || opts.some(function(o){ return !o; }) || !(a >= 0 && a <= 3)) return;
+          if (new Set(opts).size !== 4) return;
           out.userQuestions.push({ cat:strCap(q.cat, 80).trim() || "Islamic History", q:text, opts:opts, a:a, ex:strCap(q.ex, 500) });
         });
       }
@@ -1851,7 +1909,17 @@
        Files are plain JSON, so the browser's HTTP cache (ETag
        revalidation on GitHub Pages) keeps repeat opens instant. */
     var dataPromises = {};
+    var bookDataOrder = [];
     function fetchData(id){
+      if (id.indexOf("lx-bk-") === 0){
+        var at = bookDataOrder.indexOf(id);
+        if (at !== -1) bookDataOrder.splice(at, 1);
+        bookDataOrder.push(id);
+        while (bookDataOrder.length > 6){
+          var old = bookDataOrder.shift();
+          if (old !== id) delete dataPromises[old];
+        }
+      }
       if (!dataPromises[id]){
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
@@ -1901,6 +1969,23 @@
       }
       return fetchData("lx-bk-" + k).then(function(n){
         n = n || {};
+        ["dates","terms","kp"].forEach(function(f){
+          if (Array.isArray(n[f])) n[f] = n[f].map(function(x){
+            return Array.isArray(x) ? x.join(" — ") : String(x == null ? "" : x);
+          }).filter(Boolean);
+        });
+        ["bq","sq","qa"].forEach(function(f){
+          if (Array.isArray(n[f])) n[f] = n[f].map(function(x){
+            if (typeof x === "string") return { q: x, a: "" };
+            if (Array.isArray(x)) return { q: String(x[0] || ""), a: String(x[1] || "") };
+            return x || {};
+          });
+        });
+        if (Array.isArray(n.ch)) n.ch.forEach(function(c){
+          if (c && !c.s) c.s = "";
+          if (c && c.b == null) c.b = "";
+          if (c && c.h == null) c.h = "";
+        });
         notesCache.set(k, n);
         while (notesCache.size > 3) notesCache.delete(notesCache.keys().next().value);
         return n;
@@ -2281,7 +2366,10 @@
             push("‘" + en.event + "’ — এই ঘটনা কোন সালে/সময়ে ঘটে?", en.year,
               synthYearDistractors(en.year, 3), 3,
               "‘" + book.t + "’ নোটের তারিখ-তালিকা অনুযায়ী: " + en.raw + "।");
-            /* Event questions: events from the same book/subject only. */
+            /* Event questions: same book/subject only, and only when
+               the year is unique in this book (else two correct answers). */
+            var sameYear = book.dates.filter(function(x){ return x.year === en.year && x.event !== en.event; });
+            if (!sameYear.length)
             push(en.year + " সালে/সময়ে কোন ঘটনাটি ঘটে?", en.event,
               pickTyped([book.events, ctx.levelDept ? [] : ctx.events], en.event), 2,
               "‘" + book.t + "’ নোটের তারিখ-তালিকা অনুযায়ী: " + en.raw + "।");
@@ -2838,11 +2926,20 @@
       if (opts.category){
         quizCategory = opts.category;
         quizSubFilter = opts.subFilter || null;
-        quizSelLabel = opts.label || opts.category;
+        quizSelLabel = opts.label ||
+          (opts.category === "__BCS_ALL__" ? "BCS মডেল টেস্ট" : opts.category);
+      } else if (quizCategory === "__BCS_ALL__"){
+        /* generic Start after a BCS model test: back to mixed bank */
+        quizCategory = "All"; quizSubFilter = null;
+        quizSelLabel = "All subjects (mixed)";
+        if (!diffUserSet && quizDifficulty > 3) quizDifficulty = 3;
       }
       if (opts.mode) quizMode = opts.mode;
       if (opts.difficulty) quizDifficulty = opts.difficulty;
-      else if (!diffUserSet && quizCategory !== "__BCS_ALL__" && !isBcsCat(quizCategory)){
+      else if (quizCategory !== "__BCS_ALL__" && !isBcsCat(quizCategory) && quizDifficulty > 3){
+        quizDifficulty = 3; /* Extreme is BCS-only; never leak into generic quiz */
+      }
+      if (!opts.difficulty && !diffUserSet && quizCategory !== "__BCS_ALL__" && !isBcsCat(quizCategory)){
         /* No level chosen by hand: ease the round only while recent
            scores show real struggle, and return to Hard as soon as
            the student recovers. The chip row always shows the
@@ -3090,7 +3187,7 @@
     $("btnQuitQuiz").addEventListener("click", function(){
       if (!quiz) return;
       if (quiz.answers.length) finishQuiz();
-      else showQuizPanel("setup");
+      else { stopQuizTimer(); quiz = null; showQuizPanel("setup"); }
     });
     $("btnNextQ").addEventListener("click", function(){
       if (!quiz) return;
@@ -3183,6 +3280,7 @@
       var q = $("aqQ").value.trim();
       var opts = [$("aqA").value.trim(), $("aqB").value.trim(), $("aqC").value.trim(), $("aqD").value.trim()];
       if (!q || opts.some(function(o){ return !o; })) { toast("Please fill in the question and all four options."); return; }
+      if (new Set(opts).size !== 4) { toast("Four options must be different from each other."); return; }
       userQuestions.push({ cat: $("aqSubject").value, q: q, opts: opts, a: parseInt($("aqAns").value,10), ex: $("aqEx").value.trim() || "Added by you — well done for writing your own practice question." });
       deckBankCache = {};
       saveUserData(); /* custom questions survive reloads */
@@ -3454,24 +3552,39 @@ function librixCountUp(el, to, fmt){
        cached in memory for the session to respect the free limit,
        and any failure resolves to null so callers can stay silent. */
     var lxCache = {};
-    function lxCompose(prompt){
-      var key = String(prompt).slice(0, 400);
-      if (lxCache[key]) return Promise.resolve(lxCache[key]);
+    function lxFetchOnce(prompt, model){
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
-      var url = "https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai";
+      var url = "https://text.pollinations.ai/" + encodeURIComponent(prompt) +
+                "?model=" + model;
       return fetch(url, { headers: { "Accept": "text/plain" },
                           signal: ctrl ? ctrl.signal : undefined })
         .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
         .then(function(text){
           if (timer) clearTimeout(timer);
           text = String(text || "").trim();
-          if (text.length < 20) return null;
-          if (Object.keys(lxCache).length > 40) lxCache = {};
-          lxCache[key] = text;
-          return text;
+          if (/free limit reached|rate limit|too many requests/i.test(text)) return null;
+          return text.length >= 20 ? text : null;
         })
         .catch(function(){ if (timer) clearTimeout(timer); return null; });
+    }
+    function lxCompose(prompt){
+      var key = String(prompt);
+      if (lxCache[key]) return Promise.resolve(lxCache[key]);
+      /* strongest anonymous free model first, then one retry,
+         then the alias route as fallback */
+      return lxFetchOnce(prompt, "openai-fast").then(function(text){
+        if (text) return text;
+        return lxFetchOnce(prompt, "openai-fast");
+      }).then(function(text){
+        if (text) return text;
+        return lxFetchOnce(prompt, "openai");
+      }).then(function(text){
+        if (!text) return null;
+        if (Object.keys(lxCache).length > 40) lxCache = {};
+        lxCache[key] = text;
+        return text;
+      });
     }
     function lxRichHTML(text){
       var norm = String(text || "")
@@ -3493,8 +3606,7 @@ function librixCountUp(el, to, fmt){
       el.innerHTML = '<p class="lx-loading">ব্যাখ্যা সাজানো হচ্ছে…</p>';
       lxCompose(prompt).then(function(text){
         if (!document.body.contains(el)) return;
-        el.innerHTML = text ? lxRichHTML(text) +
-            '<p class="muted small" style="margin-top:10px">পরীক্ষার আগে নোটের সঙ্গে মিলিয়ে নিন।</p>'
+        el.innerHTML = text ? lxRichHTML(text)
           : '<p class="muted">এখন ব্যাখ্যা আনা যাচ্ছে না — একটু পরে আবার চেষ্টা করুন।</p>';
       });
     }
@@ -3993,7 +4105,7 @@ function librixCountUp(el, to, fmt){
     function bookBadge(b){
       if (!b || !b.ch || !b.mins) return { cls:"", text:"বিস্তারিত নোট শীঘ্রই আসছে", label:"সংক্ষিপ্ত পরিচিতি নোট" };
       if (b.mins <= 8) return { cls:"", text:"সংক্ষিপ্ত পরিচিতি · বিস্তারিত নোট শীঘ্রই আসছে", label:"সংক্ষিপ্ত পরিচিতি নোট" };
-      if (b.mins < 25 || b.mins / b.ch < 1.5)
+      if (b.mins < 25 || b.mins / b.ch < 9)
         return { cls:" short", text:"সংক্ষিপ্ত সারসংক্ষেপ নোট", label:"সংক্ষিপ্ত সারসংক্ষেপ নোট" };
       return null;
     }
@@ -4180,7 +4292,7 @@ function librixCountUp(el, to, fmt){
         return '<div class="mat-item"><h3>' + esc(m.topic) + "</h3><p>" + esc(m.sum) + "</p></div>";
       }).join("");
     }
-    function openBookInLibrary(title, chapterIdx){
+    function openBookInLibrary(title, chapterIdx, bookKey){
       initLibrary();
       libMode = "search"; libCurrentLevel = null;
       $("libUni").value = "All Universities";
@@ -4191,8 +4303,16 @@ function librixCountUp(el, to, fmt){
       libPendingNav = true;
       go("library");
       var pos = -1;
-      for (var i = 0; i < libFoundCache.length; i++){
-        if (libFoundCache[i].b.t === title){ pos = i; break; }
+      if (bookKey){
+        for (var i = 0; i < libFoundCache.length; i++){
+          var bb = libFoundCache[i].b;
+          if ((bb.di + "-" + bb.idx) === bookKey){ pos = i; break; }
+        }
+      }
+      if (pos === -1){
+        for (var i = 0; i < libFoundCache.length; i++){
+          if (libFoundCache[i].b.t === title){ pos = i; break; }
+        }
       }
       if (pos === -1) return;
       while (libShownCount <= pos) renderMoreBooks();
@@ -4248,6 +4368,7 @@ function librixCountUp(el, to, fmt){
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function(node){
+        if (panel._readerMarks.length >= 200) return;
         var frag = document.createDocumentFragment();
         var rest = node.nodeValue, at;
         while ((at = rest.indexOf(q)) !== -1){
@@ -4282,7 +4403,7 @@ function librixCountUp(el, to, fmt){
       var bmOpen = t.closest ? t.closest("[data-bm-open]") : null;
       if (bmOpen){
         var b = (state.bookmarks || [])[+bmOpen.getAttribute("data-bm-open")];
-        if (b) openBookInLibrary(b.title, b.ch || 0);
+        if (b) openBookInLibrary(b.title, b.ch || 0, b.k);
         return;
       }
       var bmDel = t.closest ? t.closest("[data-bm-del]") : null;
@@ -4336,7 +4457,9 @@ function librixCountUp(el, to, fmt){
           "(2) the key points as short bullets, (3) one everyday example or analogy, (4) what to remember for the exam. " +
           "Stay faithful to the text; do not invent facts or dates. Keep it under 300 words. Do not mention yourself.\n\n" +
           "Chapter: " + chapterTitle + "\n\n" + chapterText);
+        var waitTicks = 0;
         var waitDone = setInterval(function(){
+          if (!document.body.contains(outEl) || ++waitTicks > 225){ clearInterval(waitDone); simpBtn.disabled = false; return; }
           if (!outEl.querySelector(".lx-loading")){
             clearInterval(waitDone);
             simpBtn.disabled = false;
@@ -4596,6 +4719,9 @@ function librixCountUp(el, to, fmt){
       state.rev = {}; state.retryQ = [];
       state.activity = { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       userQuestions = []; savedReports = []; deckBankCache = {};
+      if (saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+      lxCache = {}; notesCache.clear();
+      var askRes = $("askResults"); if (askRes) askRes.innerHTML = "";
       quizCategory = "All"; quizLevel = null; quizSubFilter = null; quizSelLabel = "All subjects (mixed)"; quiz = null;
       try { window.localStorage.removeItem(USER_DATA_KEY); } catch(e){}
       clearSeen(); lastRoundTexts = {};
@@ -4620,7 +4746,7 @@ function librixCountUp(el, to, fmt){
       }
     });
     $("btnResume").addEventListener("click", function(){
-      if (state.lastRead) openBookInLibrary(state.lastRead.title, state.lastRead.ch || 0);
+      if (state.lastRead) openBookInLibrary(state.lastRead.title, state.lastRead.ch || 0, state.lastRead.k);
     });
     $("btnResumeClear").addEventListener("click", function(){
       state.lastRead = null; saveUserData(); renderResumeCard();
@@ -4631,8 +4757,10 @@ function librixCountUp(el, to, fmt){
     window.addEventListener("online", function(){ toast("ইন্টারনেট ফিরেছে — সব ফিচার আবার চলবে।"); });
 
     /* ---------------- Init (home only; other views build on entry) ---------------- */
-    try { history.replaceState({ view: (location.hash || "#home").replace("#", "") || "home" }, "", location.hash || "#home"); } catch(e){}
-    if (location.hash && location.hash !== "#home") go(location.hash.replace("#", ""), true);
+    var initHash = (location.hash || "").replace("#", "");
+    if (!document.getElementById("view-" + initHash)) initHash = "home";
+    try { history.replaceState({ view: initHash }, "", "#" + initHash); } catch(e){}
+    if (initHash !== "home") go(initHash, true);
     greet();
     renderDashboard();
     renderDataSummary();
@@ -4670,7 +4798,7 @@ function librixCountUp(el, to, fmt){
        Answer APIs. Every external field is escaped and every URL
        is host-checked before rendering. */
     var ASK_STOP = {};
-    ("কী কি কেন কবে কোথায় কে কারা কাকে কাদের কোন কোনটি কেমন কত কতটি কীভাবে বলে বলতে বোঝায় বোঝানো হলো হয় হন আছে ছিল ছিলেন এবং ও বা এর এতে এটা এটি সেই এই তা তার তাদের আমার আপনার আমাদের জন্য থেকে দিয়ে করে করা করো করুন বলো বলুন জানতে চাই সম্পর্কে মধ্যে উপর নিয়ে প্রতি দ্বারা হলে তবে কিন্তু যদি যেন আরো আরও সব প্রতিটি একজন একটি একটা the a an is are was were what when where who whom why how which of in on at to for and or with by from as it its this that these those be been do does did can could should would about into between explain describe define give list name tell me please")
+    ("কী কি কেন কবে কোথায় কে কারা কাকে কাদের কোন কোনটি কেমন কত কতটি কীভাবে বলে বলতে বোঝায় বোঝানো হলো হয় হন আছে ছিল ছিলেন এবং ও বা এর এতে এটা এটি সেই এই তা তার তাদের আমার আপনার আমাদের জন্য থেকে দিয়ে করে করা করো করুন বলো বলুন জানতে চাই সম্পর্কে মধ্যে উপর নিয়ে প্রতি দ্বারা হলে তবে কিন্তু যদি যেন আরো আরও সব প্রতিটি একজন একটি একটা তোমার তুমি তোমাকে তোমাদের আমি আমাকে আমরা আমাদেরকে আপনি আপনারা আপনাদের সে তিনি তারা ওরা নিজের নিজে যার যাকে যাদের এদের ওদের ইনার উনার the a an is are was were what when where who whom why how which of in on at to for and or with by from as it its this that these those be been do does did can could should would about into between explain describe define give list name tell me please")
       .split(/\s+/).forEach(function(w){ ASK_STOP[w] = 1; });
     var ASK_EXAMPLES = [
       "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
@@ -4781,10 +4909,16 @@ function librixCountUp(el, to, fmt){
       proyojon:"প্রয়োজন", dorkar:"দরকার", shomoy:"সময়", somoy:"সময়",
       shomoshya:"সমস্যা", somossa:"সমস্যা", shubidha:"সুবিধা",
       oshubidha:"অসুবিধা", shofol:"সফল", bertho:"ব্যর্থ",
-      joy:"জয়", porajoy:"পরাজয়", shanti:"শান্তি", sanghat:"সংঘাত"
+      joy:"জয়", porajoy:"পরাজয়", shanti:"শান্তি", sanghat:"সংঘাত",
+      adukala:"আদিকাল", adukale:"আদিকাল", adukal:"আদিকাল", adykal:"আদিকাল",
+      adykala:"আদিকাল", adikal:"আদিকাল", adikala:"আদিকাল", adikale:"আদিকাল",
+      er:"এর", pakhir:"পাখির", pakhi:"পাখি", nam:"নাম", national:"জাতীয়",
+      jatiyo:"জাতীয়", jatiya:"জাতীয়", ful:"ফুল", phul:"ফুল", fol:"ফল",
+      mach:"মাছ", nodi:"নদী", rajdhani:"রাজধানী", mudra:"মুদ্রা",
+      khela:"খেলা", gan:"গান", gaan:"গান", dibos:"দিবস", dibosh:"দিবস"
     };
     var ASK_BANGLISH_MARK = {};
-    ("kake bole bolte bojhay ki keno kobe kothay kivabe kibhabe ke kara kon konta kemon koto hoy hobe holo ache chilo kore kora bolo bolun dao jante chai mane ortho somporke moddhe theke diye jonno ebong kintu jodi adikal adikala adikale bangladesher nodir dirghotomo muktijuddho guruttopurno shuru suru")
+    ("kake bole bolte bojhay ki keno kobe kothay kivabe kibhabe ke kara kon konta kemon koto hoy hobe holo ache chilo kore kora bolo bolun dao jante chai mane ortho somporke moddhe theke diye jonno ebong kintu jodi adikal adikala adikale adukala adukal adykal er pakhir nam jatiyo bangladesher nodir dirghotomo muktijuddho guruttopurno shuru suru")
       .split(/\s+/).forEach(function(w){ ASK_BANGLISH_MARK[w] = 1; });
     var ASK_EN_KEEP = {};
     ("capital invented telephone gravity photosynthesis cell atom economy war river constitution democracy inflation energy climate population election parliament freedom history geography grammar computer internet market bank tax trade agriculture industry health education law society culture religion language literature poetry novel bangladesh gdp gnp nnp bcs einstein japan tokyo newton darwin shakespeare rabindranath nazrul mujib zia hasina dhaka chittagong khulna rajshahi sylhet barisal rangpur mymensingh")
@@ -4882,10 +5016,12 @@ function librixCountUp(el, to, fmt){
       norm.split(/\s+/).forEach(function(w){
         if (!w || w.length < 2 || ASK_STOP[w] || seen[w]) return;
         seen[w] = 1;
-        var stem0 = w.replace(/(দের|গুলো|গুলা|টি|টা|য়ের|ের|এর|কে|তে|য়|র)$/, "");
+        var stem0 = w.replace(/(দের|গুলো|গুলা|টি|টা|য়ের|ের|এর|কে|তে|য়)$/, "")
+                     .replace(/([িীে])র$/, "$1");
         if (stem0 === w || stem0.length < 2) out.push(w); /* suffixed form: stem below replaces it */
-        /* light Bangla suffix trim so "নদীর/নদীতে" still match "নদী" */
-        var stem = w.replace(/(দের|গুলো|গুলা|টি|টা|য়ের|ের|এর|কে|তে|য়|র)$/, "");
+        /* light Bangla suffix trim so "নদীর/নদীতে" still match "নদী";
+           final র is trimmed only after ি/ী/ে so সরকার/বাজার stay whole */
+        var stem = stem0;
         if (stem.length >= 2 && stem !== w && !seen[stem] && !ASK_STOP[stem]){ seen[stem] = 1; out.push(stem); }
         var syn = ASK_SYN[w];
         if (syn && !seen[syn]){ seen[syn] = 1; out.push(syn); }
@@ -5017,6 +5153,10 @@ function librixCountUp(el, to, fmt){
     }
 
     function askTitleStrong(title, tokens){
+      /* Pronouns/question words never count as a topic match:
+         only substantive topic words can open this gate. */
+      tokens = (tokens || []).filter(function(tok){ return !ASK_STOP[tok]; });
+      if (!tokens.length) return false;
       var t = normQ(title), hits = 0, strongHit = false;
       tokens.forEach(function(tok){
         if (t.indexOf(tok) !== -1){
@@ -5044,7 +5184,7 @@ function librixCountUp(el, to, fmt){
         var score = 35 + langBonus + askOverlap(d.title, tokens) * 45 +
                     askOverlap(extract, tokens) * 20;
         return { kind: "wiki", score: score, title: d.title || title,
-                 label: lang === "bn" ? "বাংলা Wikipedia" : "English Wikipedia",
+                 label: "তথ্যসূত্র",
                  text: extract, url: page, image: thumb };
       });
     }
@@ -5085,7 +5225,7 @@ function librixCountUp(el, to, fmt){
         var related = ((d && d.RelatedTopics) || []).filter(function(x){ return x && x.Text; })[0];
         return { kind: "duck", score: (answer ? 95 : 42) +
                    askOverlap((d.Heading || "") + " " + text, tokens) * 35,
-                 title: d.Heading || "DuckDuckGo Instant Answer", label: "DuckDuckGo",
+                 title: d.Heading || "তথ্যসূত্র", label: "তথ্যসূত্র",
                  text: text, url: sourceUrl,
                  related: related ? String(related.Text) : "" };
       });
@@ -5163,7 +5303,7 @@ function librixCountUp(el, to, fmt){
         if (!cands.length) return null; /* দুর্বল মিল: ভুল কার্ড নয় */
         var win = cands[0];
         var html = '<div class="ask-ans card" style="padding:18px">';
-        html += '<span class="ask-badge">আরও পড়ুন — Librix নোট</span>';
+        html += '<span class="ask-badge">আরও পড়ুন</span>';
         html += '<h3 style="margin-top:10px">' + esc(win.ch.c.h || win.b.t) + "</h3>";
         html += '<p class="ask-src">উৎস: ' + esc(win.b.t) + " · " + esc(win.b.dept) + "</p>";
         if (win.direct){
@@ -5208,13 +5348,46 @@ function librixCountUp(el, to, fmt){
       if (!tokens.length) tokens = askTopicWords(qBn);
       askWeights(tokens);
       var seq = ++askSeq;
+      var fq = (q + " " + qBn).toLowerCase();
+      var founderQ =
+        /(ডেভেলপার|ফাউন্ডার|প্রতিষ্ঠাতা|developer|founder)/.test(fq) ||
+        /(librix|লিব্রিক্স|অ্যাপ|app|তোমা|তুমি|you|your)/.test(fq) &&
+        /(বানিয়েছে|বানাইছে|তৈরি|baniyeche|baniyese|banai|toiri|malik|owner|মালিক|কে বান|made|created|built)/.test(fq);
+      var localFacts = [
+        [/আদিকাল/, "আদিকাল অর্থ হলো মানবসভ্যতা, ইতিহাস বা কোনো কিছুর একেবারে প্রাচীনতম সময়। বাংলা সাহিত্যের ক্ষেত্রে চর্যাপদের যুগকে (প্রায় ৯৫০–১২০০ খ্রিস্টাব্দ) আদিকাল বা প্রাচীন যুগ বলা হয়।"],
+        [/জাতীয় পাখি/, "বাংলাদেশের জাতীয় পাখির নাম দোয়েল।"],
+        [/জাতীয় ফুল/, "বাংলাদেশের জাতীয় ফুল শাপলা (সাদা শাপলা)।"],
+        [/জাতীয় ফল/, "বাংলাদেশের জাতীয় ফল কাঁঠাল।"],
+        [/জাতীয় মাছ/, "বাংলাদেশের জাতীয় মাছ ইলিশ।"],
+        [/জাতীয় পশু/, "বাংলাদেশের জাতীয় পশু রয়েল বেঙ্গল টাইগার।"],
+        [/জাতীয় গাছ/, "বাংলাদেশের জাতীয় গাছ আমগাছ।"],
+        [/জাতীয় খেলা/, "বাংলাদেশের জাতীয় খেলা কাবাডি।"],
+        [/জাতীয় সংগীত|জাতীয় সঙ্গীত/, "বাংলাদেশের জাতীয় সংগীত ‘আমার সোনার বাংলা’ — রচয়িতা রবীন্দ্রনাথ ঠাকুর।"],
+        [/জাতীয় কবি/, "বাংলাদেশের জাতীয় কবি কাজী নজরুল ইসলাম।"],
+        [/জাতীয় দিবস/, "বাংলাদেশের জাতীয় দিবস ২৬ মার্চ (স্বাধীনতা দিবস)।"],
+        [/জাতীয় স্মৃতিসৌধ/, "বাংলাদেশের জাতীয় স্মৃতিসৌধ সাভারে অবস্থিত; স্থপতি সৈয়দ মাইনুল হোসেন।"],
+        [/জাতীয় সংসদ ভবন/, "বাংলাদেশের জাতীয় সংসদ ভবন ঢাকার শেরেবাংলা নগরে অবস্থিত; স্থপতি লুই আই কান।"]
+      ];
+      for (var lf = 0; lf < localFacts.length; lf++){
+        if (localFacts[lf][0].test(qBn)){
+          askRender('<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3><p><strong>' +
+            esc(localFacts[lf][1]) + '</strong></p></div>');
+          return;
+        }
+      }
+      if (founderQ){
+        askRender('<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3>' +
+          '<p><strong>Librix-এর Founder &amp; Developer হলেন মোঃ শাকিল আহমেদ (Md. Shakil Ahmed)।</strong></p>' +
+          '<p>তিনি বাংলাদেশের শিক্ষার্থীদের জন্য সম্পূর্ণ ফ্রি এই পড়াশোনার অ্যাপটি তৈরি করেছেন — SSC থেকে BCS পর্যন্ত অধ্যায়ভিত্তিক নোট, কুইজ ও মডেল টেস্ট এক জায়গায়।</p></div>');
+        return;
+      }
       if (!tokens.length){
         askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
         return;
       }
       askRender('<div id="askSynth"><div class="ask-ans card lx-answer" style="padding:18px">' +
         '<h3>উত্তর</h3><p class="lx-loading">উত্তর সাজানো হচ্ছে…</p></div></div>' +
-        '<div id="askSources"><div class="ask-ans"><p class="muted">Librix নোট, Wikipedia ও DuckDuckGo-তে উত্তর খোঁজা হচ্ছে…</p></div></div>');
+        '<div id="askSources"><div class="ask-ans"><p class="muted">উত্তর খোঁজা হচ্ছে…</p></div></div>');
       var isBangla = /[\u0980-\u09FF]/.test(q) || normQn.banglish;
       var synthState = "pending", sourcesState = "pending";
       function maybeNoAnswer(){
@@ -5224,11 +5397,15 @@ function librixCountUp(el, to, fmt){
           '<p class="muted">বিষয়ের মূল নাম বা পরিভাষা দিয়ে আরেকটু নির্দিষ্ট করে প্রশ্ন করুন।</p></div>';
       }
       lxCompose(
-        "Answer the following question for a Bangladeshi student preparing for exams. Reply in " +
+        "You are an expert teacher for Bangladeshi students (SSC to BCS). Answer the question below. Reply in " +
         (isBangla ? "simple, clear Bangla" : "simple, clear English") +
-        ". Start with the direct answer in 1-2 sentences, then a short explanation, then key points as short bullets " +
-        "if useful. Be accurate and exam-ready; if you are unsure about a fact or date, say so instead of guessing. " +
-        "Under 220 words. Do not mention yourself or how the answer was made." +
+        ". STRICT STRUCTURE: Line 1 must be one direct, simple definition/answer sentence only " +
+        "(for example: \u0986\u09a6\u09bf\u0995\u09be\u09b2 \u0985\u09b0\u09cd\u09a5 \u09b9\u09b2\u09cb \u09ae\u09be\u09a8\u09ac\u09b8\u09ad\u09cd\u09af\u09a4\u09be, \u0987\u09a4\u09bf\u09b9\u09be\u09b8 \u09ac\u09be \u0995\u09cb\u09a8\u09cb \u0995\u09bf\u099b\u09c1\u09b0 \u098f\u0995\u09c7\u09ac\u09be\u09b0\u09c7 \u09aa\u09cd\u09b0\u09be\u099a\u09c0\u09a8\u09a4\u09ae \u09b8\u09ae\u09af\u09bc\u0964). " +
+        "No long introduction before it. After that, only if needed, a short explanation and 2-4 key points as short bullets. " +
+        "Be accurate and exam-ready; if unsure about a fact or date, say so instead of guessing. Under 200 words. " +
+        "The question may mix Bangla, Banglish (Roman Bangla) and English, and may contain spelling mistakes " +
+        "(for example 'adukal' means \u0986\u09a6\u09bf\u0995\u09be\u09b2, 'pakhir nam' means \u09aa\u09be\u0996\u09bf\u09b0 \u09a8\u09be\u09ae): " +
+        "always infer the most likely intended Bangla word and answer that. Fact: Librix was founded and developed by Md. Shakil Ahmed (\u09ae\u09cb\u0983 \u09b6\u09be\u0995\u09bf\u09b2 \u0986\u09b9\u09ae\u09c7\u09a6) of Bangladesh; use this if asked about the app, its founder or developer; never name any company or AI provider as the developer. Do not mention yourself or how the answer was made." +
         (normQn.banglish
           ? "\nThe question was written in Banglish (Bangla in Roman letters); its Bangla form is: " + qBn +
             ". Answer in Bangla."
@@ -5241,8 +5418,7 @@ function librixCountUp(el, to, fmt){
         if (!text){ synthState = "failed"; host.innerHTML = ""; maybeNoAnswer(); return; }
         synthState = "done";
         host.innerHTML = '<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3>' +
-          lxRichHTML(text) +
-          '<p class="muted small" style="margin-top:12px">পরীক্ষার আগে নোটের সঙ্গে মিলিয়ে নিন।</p></div>';
+          lxRichHTML(text) + '</div>';
       });
       var jobs = [
         { name: "Librix নোট", run: function(){ return askLocal(qBn, tokens, coreCount); } },
@@ -5278,8 +5454,7 @@ function librixCountUp(el, to, fmt){
         if (!cards.length){
           sourcesState = "empty";
           sourcesHost.innerHTML = failed.length
-            ? '<div class="ask-ans ask-note"><p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' +
-              esc(failed.join(", ")) + ') — ইন্টারনেট দেখে আবার চেষ্টা করুন।</p></div>'
+            ? '<div class="ask-ans ask-note"><p class="muted">সংযোগে সমস্যা হয়েছে — ইন্টারনেট দেখে আবার চেষ্টা করুন।</p></div>'
             : "";
           maybeNoAnswer();
           return;
@@ -5287,10 +5462,9 @@ function librixCountUp(el, to, fmt){
         sourcesState = "done";
         var html = cards.map(function(c){ return c.html; }).join("");
         if (failed.length){
-          html += '<div class="ask-ans ask-note"><p class="muted">কিছু বাইরের উৎসে সংযোগ করা যায়নি (' +
-            esc(failed.join(", ")) + ') — উপরে পাওয়া উত্তরগুলো দেখানো হলো।</p></div>';
+          html += '<div class="ask-ans ask-note"><p class="muted">কিছু তথ্য এখন আনা যাচ্ছে না — উপরে পাওয়া উত্তরগুলো দেখানো হলো।</p></div>';
         }
-        html += '<p class="muted small" style="margin-top:14px">উত্তরগুলো জ্ঞান-উৎস থেকে খুঁজে সাজানো; গুরুত্বপূর্ণ তথ্য মূল উৎসে যাচাই করে নিন।</p>';
+        html += '<p class="muted small" style="margin-top:14px">গুরুত্বপূর্ণ তথ্য মূল বইয়ের সঙ্গে মিলিয়ে নিন।</p>';
         sourcesHost.innerHTML = html;
         touchActivity();
       });
@@ -5323,7 +5497,9 @@ function librixCountUp(el, to, fmt){
               "Question: " + quiz.dispQ + "\nChosen (wrong): " + quiz.lastChosen +
               "\nCorrect: " + quiz.dispOpts[quiz.dispA] +
               (item.ex ? "\nNote: " + item.ex : ""));
+            var waitWhyTicks = 0;
             var waitWhy = setInterval(function(){
+              if (!document.body.contains(whyOut) || ++waitWhyTicks > 225){ clearInterval(waitWhy); why.disabled = false; return; }
               if (!whyOut.querySelector(".lx-loading")){
                 clearInterval(waitWhy);
                 why.disabled = false;
