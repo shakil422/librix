@@ -2,6 +2,7 @@
 # https://shakil422.github.io/librix/
 User-agent: *
 Allow: /
+Disallow: /librix/admin.html
 Disallow: /admin.html
 
 Sitemap: https://shakil422.github.io/librix/sitemap.xml
