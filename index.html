@@ -983,7 +983,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v5.3</p>
+          <p class="muted small">Version v5.6</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1144,7 +1144,7 @@
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p>Librix <strong>v5.5</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v5.6</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -2054,7 +2054,7 @@
        revalidation on GitHub Pages) keeps repeat opens instant. */
     var dataPromises = {};
     var bookDataOrder = [];
-    function fetchData(id){
+    function fetchData(id, fresh){
       if (id.indexOf("lx-bk-") === 0){
         var at = bookDataOrder.indexOf(id);
         if (at !== -1) bookDataOrder.splice(at, 1);
@@ -2064,11 +2064,16 @@
           if (old !== id) delete dataPromises[old];
         }
       }
+      /* Self-check retry: a fresh fetch bypasses every cache layer so
+         a corrupted cached copy can never keep a book broken. */
+      if (fresh) delete dataPromises[id];
       if (!dataPromises[id]){
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
-        dataPromises[id] = fetch("assets/data/" + id + ".json",
-            { credentials: "same-origin", signal: ctrl ? ctrl.signal : undefined })
+        dataPromises[id] = fetch("assets/data/" + id + ".json" +
+            (fresh ? "?fresh=" + Date.now() : ""),
+            { credentials: "same-origin", cache: fresh ? "reload" : "default",
+              signal: ctrl ? ctrl.signal : undefined })
           .then(function(r){ if (timer) clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .catch(function(e){ if (timer) clearTimeout(timer); delete dataPromises[id]; throw e; });
       }
@@ -2161,15 +2166,33 @@
        so browsing the library does not keep every book in memory.
        Each book is its own small file, fetched on first open. */
     var notesCache = new Map();
-    function loadBookNotes(b){
+    /* In-app self-check (verify -> repair -> verify again): a book
+       file must arrive as an object with real chapters. Anything
+       else is treated as broken data, never rendered as a blank or
+       half book, and the reader is offered a cache-free retry. */
+    function bookDataOk(n){
+      if (!n || typeof n !== "object" || !Array.isArray(n.ch) || !n.ch.length)
+        return false;
+      return n.ch.every(function(c){
+        return c && typeof c.h === "string" && c.h.trim() &&
+               typeof c.b === "string" && c.b.trim();
+      });
+    }
+    function loadBookNotes(b, fresh){
       var k = b.di + "-" + b.idx;
+      if (fresh) notesCache.delete(k);
       if (notesCache.has(k)){
         var v = notesCache.get(k);
         notesCache.delete(k); notesCache.set(k, v);
         return Promise.resolve(v);
       }
-      return fetchData("lx-bk-" + k).then(function(n){
-        n = n || {};
+      return fetchData("lx-bk-" + k, fresh).then(function(n){
+        if (!bookDataOk(n)){
+          delete dataPromises["lx-bk-" + k];
+          var bad = new Error("bad-data");
+          bad.badData = true;
+          throw bad;
+        }
         ["dates","terms","kp"].forEach(function(f){
           if (Array.isArray(n[f])) n[f] = n[f].map(function(x){
             return Array.isArray(x) ? x.join(" — ") : String(x == null ? "" : x);
@@ -4594,7 +4617,7 @@ function librixCountUp(el, to, fmt){
       libShownCount += next.length;
       updateLibMore();
     }
-    function toggleBookNotes(btn){
+    function toggleBookNotes(btn, fresh){
       var card = btn.closest(".book");
       if (!card) return;
       var panel = card.querySelector(".notes-panel");
@@ -4611,7 +4634,7 @@ function librixCountUp(el, to, fmt){
       panel.innerHTML = '<p class="read-time">বই লোড হচ্ছে…</p>';
       panel.classList.add("open");
       btn.textContent = "Hide study notes";
-      loadBookNotes(b).then(function(n){
+      loadBookNotes(b, fresh).then(function(n){
         if (panel._lxToken !== token || !panel.classList.contains("open")) return;
         panel.innerHTML = notesHTML(n, b.mins, b.t, bookSourceLine(b), b);
         panel.style.setProperty("--reader-scale", (state.readerFont || 100) / 100);
@@ -4620,10 +4643,13 @@ function librixCountUp(el, to, fmt){
           noteRead(b.di + "-" + b.idx, b.t, dept, 0, "");
           scheduleSave();
         }
-      }).catch(function(){
+      }).catch(function(err){
         if (panel._lxToken !== token || !panel.classList.contains("open")) return;
-        panel.innerHTML = '<p class="read-time">বইটি লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>' +
-          '<button type="button" class="btn" data-retry-book style="margin-top:10px">আবার চেষ্টা করুন</button>';
+        panel.innerHTML = '<p class="read-time">' +
+          (err && err.badData
+            ? "বইটির তথ্যে সমস্যা ধরা পড়েছে — নিচের বোতামে নতুন করে লোড করে দেখুন। তবু না হলে Contact-এ বইয়ের নাম জানান।"
+            : "বইটি লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।") + '</p>' +
+          '<button type="button" class="btn" data-retry-book style="margin-top:10px">নতুন করে লোড করুন</button>';
       });
     }
     /* Warm a book's file when the reader clearly intends to open it
@@ -4954,7 +4980,7 @@ function librixCountUp(el, to, fmt){
         if (retry){
           var card = retry.closest(".book");
           var openBtn = card ? card.querySelector("[data-open-book]") : null;
-          if (openBtn){ toggleBookNotes(openBtn); toggleBookNotes(openBtn); }
+          if (openBtn){ toggleBookNotes(openBtn); toggleBookNotes(openBtn, true); }
           return;
         }
         var btn = e.target.closest("[data-open-book]");
