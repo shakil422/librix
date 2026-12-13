@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "6.4",
+      "softwareVersion": "6.5",
       "inLanguage": [
         "bn",
         "en"
@@ -1111,7 +1111,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v6.4</p>
+          <p class="muted small">Version v6.5</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1296,7 +1296,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p class="footer-ver">Librix <strong>v6.4</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v6.5</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1328,6 +1328,12 @@
     </nav>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="read-progress" id="readProgress" aria-hidden="true"><i id="readProgressBar"></i><span id="readProgressPct">0%</span></div>
+<button type="button" class="toc-fab" id="tocFab" aria-label="সূচিপত্র খুলুন">সূচিপত্র</button>
+<div class="toc-panel" id="tocPanel" role="dialog" aria-label="সূচিপত্র"></div>
+<div class="tts-bar" id="ttsBar"><span class="tts-title" id="ttsTitle"></span><button type="button" id="ttsPause">থামুন</button><button type="button" class="ghost" id="ttsStop">বন্ধ</button></div>
+<div id="printArea"></div>
+
 
     <!-- ======================= SHARE SHEET ======================= -->
     <div class="share-sheet-wrap" id="shareSheetWrap" hidden>
@@ -1844,7 +1850,50 @@
           transition:none; }
         .lvl-row:active,.level-opt:active{ transform:none; }
       }
-    </style>
+    
+    /* ---- Reading: progress bar, floating TOC, listen bar, print ---- */
+    .read-progress{ position:fixed; top:0; left:0; right:0; height:4px; z-index:80;
+      background:transparent; display:none; }
+    .read-progress.on{ display:block; }
+    .read-progress i{ display:block; height:100%; width:0; background:var(--brand,#2563EB); }
+    .read-progress span{ position:absolute; top:6px; right:10px; font-size:12px; font-weight:700;
+      color:var(--brand,#2563EB); background:var(--surface,#fff); border:1px solid var(--border,#ddd);
+      border-radius:999px; padding:1px 8px; }
+    .toc-fab{ position:fixed; right:14px; bottom:96px; z-index:79; display:none;
+      min-height:2.75rem; padding:10px 16px; border-radius:999px; border:1px solid var(--border,#ddd);
+      background:var(--brand,#2563EB); color:#fff; font-weight:700; font-size:15px;
+      box-shadow:0 4px 20px rgba(0,0,0,.18); cursor:pointer; }
+    .toc-fab.on{ display:block; }
+    .toc-panel{ position:fixed; right:12px; left:12px; bottom:150px; z-index:81; display:none;
+      max-height:62vh; overflow:auto; background:var(--surface,#fff); color:var(--ink,#1E293B);
+      border:1px solid var(--border,#ddd); border-radius:16px; padding:14px 16px;
+      box-shadow:0 8px 32px rgba(0,0,0,.22); }
+    .toc-panel.on{ display:block; }
+    .toc-panel h4{ margin:0 0 8px; font-size:17px; }
+    .toc-panel button{ display:block; width:100%; text-align:left; background:none; border:none;
+      color:inherit; font:inherit; font-size:15px; padding:8px 6px; cursor:pointer;
+      border-bottom:1px solid var(--border,#eee); }
+    .toc-panel button.sub{ padding-left:24px; font-size:14px; opacity:.85; }
+    .toc-panel .toc-close{ width:auto; float:right; font-weight:700; border:none; }
+    .tts-bar{ position:fixed; left:12px; right:12px; bottom:96px; z-index:82; display:none;
+      align-items:center; gap:10px; background:var(--surface,#fff); color:var(--ink,#1E293B);
+      border:1px solid var(--border,#ddd); border-radius:14px; padding:10px 14px;
+      box-shadow:0 8px 32px rgba(0,0,0,.22); font-size:14px; font-weight:600; }
+    .tts-bar.on{ display:flex; }
+    .tts-bar .tts-title{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tts-bar button{ min-height:2.5rem; padding:7px 14px; border-radius:10px; cursor:pointer;
+      border:1px solid var(--border,#ddd); background:var(--brand,#2563EB); color:#fff; font-weight:700; }
+    .tts-bar button.ghost{ background:none; color:inherit; }
+    #printArea{ display:none; }
+    @media print{
+      body > *{ display:none !important; }
+      #printArea{ display:block !important; color:#000; background:#fff;
+        font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif; font-size:12pt; line-height:1.7; }
+      #printArea h1{ font-size:18pt; } #printArea h2{ font-size:15pt; }
+      #printArea .ch-tools, #printArea .lx-explain{ display:none !important; }
+      #printArea .chapter{ page-break-inside:auto; }
+    }
+</style>
 
     
     <script>
@@ -1870,6 +1919,7 @@
       readerFont: 100,      // percent, 90..130
       bookmarks: [],        // {k,title,dept,ch,chTitle,when}
       lastRead: null,       // {k,title,dept,ch,chTitle,when}
+      readPos: null,        // {k,ch,ratio} exact scroll spot inside chapter
       rev: {},              // "bookKey:ch" -> {title,dept,ch,chTitle,last,iv}
       retryQ: [],           // question texts missed recently, re-served sooner
       srs: {},              // hash -> {q,cat,due,iv,ease,lapses,reps,last}
@@ -2702,7 +2752,7 @@
       if (!has) return null;
       var out = { state:{ goal:60, quizMinutes:0, quizzes:0, scores:[], best:null, bestStreak:0,
                     subjectQuiz:{}, week:[0,0,0,0,0,0,0], weekStart:weekStartKey(), notes:[],
-                    topicQuiz:{}, readerFont:100, bookmarks:[], lastRead:null,
+                    topicQuiz:{}, readerFont:100, bookmarks:[], lastRead:null, readPos:null,
                     rev:{}, retryQ:[], srs:{}, flash:{ prog:{} }, savedQ:[],
                     activity:{ lastDay:"", streak:0, todayDay:"", todayCount:0 },
                      prefs:{ theme:"auto", sound:false } },
@@ -2756,6 +2806,9 @@
       if (Array.isArray(st.bookmarks))
         st.bookmarks.slice(0, 100).forEach(function(b){ var nb = normReadRef(b); if (nb) out.state.bookmarks.push(nb); });
       out.state.lastRead = normReadRef(st.lastRead);
+      if (st.readPos && typeof st.readPos === "object" && strCap(st.readPos.k, 40))
+        out.state.readPos = { k:strCap(st.readPos.k, 40), ch:numCap(st.readPos.ch, 60),
+          ratio:Math.max(0, Math.min(1, Number(st.readPos.ratio) || 0)) };
       if (st.rev && typeof st.rev === "object" && !Array.isArray(st.rev)){
         Object.keys(st.rev).slice(0, 300).forEach(function(k){
           if (k === "__proto__" || k === "constructor" || k === "prototype") return;
@@ -2857,6 +2910,7 @@
       state.readerFont = norm.state.readerFont || 100;
       state.bookmarks = norm.state.bookmarks || [];
       state.lastRead = norm.state.lastRead || null;
+      state.readPos = norm.state.readPos || null;
       state.rev = norm.state.rev || {};
       state.retryQ = norm.state.retryQ || [];
       state.srs = norm.state.srs || {};
@@ -2885,7 +2939,7 @@
                        scores:state.scores.slice(-1000), best:state.best, bestStreak:state.bestStreak,
                        subjectQuiz:state.subjectQuiz, week:state.week, weekStart:state.weekStart,
                        notes:state.notes, topicQuiz:state.topicQuiz, readerFont:state.readerFont,
-                       bookmarks:state.bookmarks, lastRead:state.lastRead, rev:state.rev,
+                       bookmarks:state.bookmarks, lastRead:state.lastRead, readPos:state.readPos, rev:state.rev,
                        retryQ:state.retryQ, srs:state.srs, flash:state.flash, savedQ:state.savedQ,
                        activity:state.activity, prefs:state.prefs },
                userQuestions:userQuestions, reports:savedReports,
@@ -5344,6 +5398,8 @@ function librixCountUp(el, to, fmt){
               (isBookmarked(book.di + "-" + book.idx, i) ? "বুকমার্ক করা আছে" : "বুকমার্ক করুন") +
               '</button>' : "") +
             '<button type="button" class="rt-btn" data-simplify-ch="' + i + '">সহজ করে বুঝিয়ে দাও</button>' +
+            '<button type="button" class="rt-btn" data-tts-ch="' + i + '">শুনুন</button>' +
+            '<button type="button" class="rt-btn" data-print-ch="' + i + '">PDF / প্রিন্ট</button>' +
             (book ? '<button type="button" class="rt-btn" data-flash-ch="' + i + '">অধ্যায়ের ফ্ল্যাশকার্ড</button>' : "") +
             '</div></div>' +
             '<div class="lx-explain" data-simplify-out hidden></div>' +
@@ -5747,6 +5803,7 @@ function librixCountUp(el, to, fmt){
         panel._lxToken = (panel._lxToken || 0) + 1; /* cancel a pending render */
         panel.classList.remove("open");
         panel.innerHTML = ""; /* release the notes DOM (and its layout cost) */
+        stopTTS(); updateReadingChrome();
         btn.textContent = "Read study notes";
         if (parseRoute(location.hash).kind === "book"){
           pushRoute("#/library", { view:"library" });
@@ -5766,6 +5823,8 @@ function librixCountUp(el, to, fmt){
         if (panel._lxToken !== token || !panel.classList.contains("open")) return;
         panel.innerHTML = notesHTML(n, b.mins, b.t, bookSourceLine(b), b);
         panel.style.setProperty("--reader-scale", (state.readerFont || 100) / 100);
+        restoreReadPos(panel, b.di + "-" + b.idx);
+        updateReadingChrome();
         if (!state.lastRead || state.lastRead.k !== (b.di + "-" + b.idx)){
           state.lastRead = { k:b.di + "-" + b.idx, title:b.t, dept:dept, ch:0, chTitle:"", when:dayKey() };
           noteRead(b.di + "-" + b.idx, b.t, dept, 0, "");
@@ -5862,7 +5921,11 @@ function librixCountUp(el, to, fmt){
         var chs = panel ? panel.querySelectorAll(".chapter") : [];
         var target = (chapterIdx && chs[chapterIdx]) ? chs[chapterIdx] : card;
         if ((chapterIdx && !chs[chapterIdx]) && tries++ < 25){ setTimeout(jump, 200); return; }
-        target.scrollIntoView({ block: "start" });
+        var rp = state.readPos, bk = card.getAttribute("data-book-key");
+        if (target !== card && rp && rp.k === bk && rp.ch === chapterIdx && rp.ratio > 0.02){
+          var tr = target.getBoundingClientRect();
+          window.scrollTo(0, window.scrollY + tr.top + rp.ratio * target.offsetHeight - 140);
+        } else target.scrollIntoView({ block: "start" });
       };
       setTimeout(jump, 80);
     }
@@ -6071,8 +6134,16 @@ function librixCountUp(el, to, fmt){
             curTitle = h ? h.textContent : "";
           }
         });
-        if (cur < 0) return;
+        if (cur < 0){ updateReadingChrome(); return; }
         var key = book.di + "-" + book.idx;
+        var chEl = chs[cur], chRect = chEl.getBoundingClientRect();
+        var ratio = chEl.offsetHeight ? Math.max(0, Math.min(1, (140 - chRect.top) / chEl.offsetHeight)) : 0;
+        if (!state.readPos || state.readPos.k !== key || state.readPos.ch !== cur ||
+            Math.abs((state.readPos.ratio || 0) - ratio) > 0.01){
+          state.readPos = { k:key, ch:cur, ratio:ratio };
+          scheduleSave();
+        }
+        updateReadingChrome();
         if (!state.lastRead || state.lastRead.k !== key || state.lastRead.ch !== cur){
           state.lastRead = { k:key, title:book.t, dept:dept, ch:cur, chTitle:curTitle, when:dayKey() };
           noteRead(key, book.t, dept, cur, curTitle);
@@ -6276,7 +6347,7 @@ function librixCountUp(el, to, fmt){
       state.week = [0,0,0,0,0,0,0]; state.weekStart = weekStartKey();
       state.notes = []; state.editingNote = null;
       state.topicQuiz = {}; state.readerFont = 100; state.bookmarks = [];
-      state.lastRead = null;
+      state.lastRead = null; state.readPos = null;
       state.rev = {}; state.retryQ = []; state.srs = {}; state.flash = { prog:{} }; state.savedQ = [];
       state.activity = { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.prefs = { theme:"auto", sound:false }; applyPrefs();
@@ -6293,6 +6364,151 @@ function librixCountUp(el, to, fmt){
       refreshAfterDataChange();
       toast("All your study data has been deleted from this browser.");
     });
+
+
+    /* ---- Reading UX: progress %, floating TOC, auto-resume,
+       listen (Web Speech), chapter print/PDF ---- */
+    function readingPanel(){ return document.querySelector(".notes-panel.open"); }
+    function updateReadingChrome(){
+      var panel = readingPanel();
+      var lib = $("view-library");
+      var on = !!(panel && lib && lib.classList.contains("active") &&
+                 panel.querySelector(".chapter"));
+      var fab = $("tocFab"), prog = $("readProgress");
+      if (fab) fab.classList.toggle("on", on);
+      if (prog) prog.classList.toggle("on", on);
+      if (!on){ var tp = $("tocPanel"); if (tp) tp.classList.remove("on"); return; }
+      var r = panel.getBoundingClientRect();
+      var total = Math.max(1, panel.offsetHeight - window.innerHeight + 160);
+      var pct = Math.max(0, Math.min(100, Math.round(((140 - r.top) / total) * 100)));
+      var bar = $("readProgressBar"), lab = $("readProgressPct");
+      if (bar) bar.style.width = pct + "%";
+      if (lab) lab.textContent = pct + "%";
+    }
+    var readChromeRaf = false;
+    window.addEventListener("scroll", function(){
+      if (readChromeRaf) return; readChromeRaf = true;
+      requestAnimationFrame(function(){ readChromeRaf = false; updateReadingChrome(); });
+    }, { passive:true });
+    function restoreReadPos(panel, key){
+      var rp = state.readPos;
+      if (!rp || rp.k !== key || !(rp.ratio > 0.02)) return;
+      setTimeout(function(){
+        if (!panel.classList.contains("open")) return;
+        var chs = panel.querySelectorAll(".chapter");
+        var el = chs[rp.ch]; if (!el) return;
+        var r = el.getBoundingClientRect();
+        window.scrollTo(0, window.scrollY + r.top + rp.ratio * el.offsetHeight - 140);
+        updateReadingChrome();
+      }, 90);
+    }
+    function buildTOC(){
+      var panel = readingPanel(), box = $("tocPanel");
+      if (!panel || !box) return;
+      var html = '<button type="button" class="toc-close" data-toc-close aria-label="বন্ধ করুন">✕</button><h4>সূচিপত্র</h4>';
+      panel.querySelectorAll(".chapter").forEach(function(ch, i){
+        if (!ch.id) ch.id = "lx-ch-" + i;
+        var h = ch.querySelector(".ch-head h4");
+        html += '<button type="button" data-toc-go="' + ch.id + '">' +
+          (i + 1) + ". " + esc(h ? h.textContent : ("অধ্যায় " + (i + 1))) + "</button>";
+        ch.querySelectorAll("h5.ch-sub").forEach(function(sub, j){
+          if (!sub.id) sub.id = ch.id + "-s" + j;
+          html += '<button type="button" class="sub" data-toc-go="' + sub.id + '">' +
+            esc(sub.textContent) + "</button>";
+        });
+      });
+      box.innerHTML = html;
+      box.classList.add("on");
+    }
+    /* Listen: chapter text in small chunks so long chapters keep
+       playing; Bengali voice when the phone has one. */
+    var ttsChunks = [], ttsIdx = 0, ttsPaused = false, ttsWarned = false;
+    function stopTTS(){
+      ttsChunks = []; ttsIdx = 0; ttsPaused = false;
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+      var bar = $("ttsBar"); if (bar) bar.classList.remove("on");
+    }
+    function ttsSpeakNext(){
+      if (ttsIdx >= ttsChunks.length){ stopTTS(); return; }
+      var text = ttsChunks[ttsIdx];
+      var u = new SpeechSynthesisUtterance(text);
+      var bn = /[\u0980-\u09FF]/.test(text);
+      u.lang = bn ? "bn-BD" : "en-US";
+      try {
+        var voices = speechSynthesis.getVoices() || [];
+        var v = voices.filter(function(x){ return bn ? /^bn/i.test(x.lang) : /^en/i.test(x.lang); })[0];
+        if (v) u.voice = v;
+        else if (bn && !ttsWarned){ ttsWarned = true;
+          toast("ফোনে বাংলা ভয়েস পাওয়া যায়নি — ফোনের ভয়েসেই পড়া হচ্ছে।"); }
+      } catch(e){}
+      u.rate = 0.95;
+      u.onend = function(){ if (!ttsPaused){ ttsIdx++; ttsSpeakNext(); } };
+      u.onerror = function(){ if (!ttsPaused){ ttsIdx++; ttsSpeakNext(); } };
+      speechSynthesis.speak(u);
+    }
+    function startTTS(chEl){
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance){
+        toast("এই ফোনে শোনার সুবিধা নেই।"); return;
+      }
+      stopTTS();
+      var clone = chEl.cloneNode(true);
+      clone.querySelectorAll(".ch-tools,.lx-explain,.ch-meta").forEach(function(x){ x.remove(); });
+      var text = (clone.textContent || "").replace(/\s+/g, " ").trim();
+      if (!text) return;
+      var parts = text.match(/[^।.!?]+[।.!?]+|[^।.!?]+$/g) || [text];
+      ttsChunks = [];
+      parts.forEach(function(p){
+        p = p.trim(); if (!p) return;
+        while (p.length > 220){ ttsChunks.push(p.slice(0, 220)); p = p.slice(220); }
+        if (p) ttsChunks.push(p);
+      });
+      ttsIdx = 0; ttsPaused = false;
+      var h = chEl.querySelector(".ch-head h4");
+      $("ttsTitle").textContent = "শোনা হচ্ছে: " + (h ? h.textContent : "অধ্যায়");
+      $("ttsPause").textContent = "থামুন";
+      $("ttsBar").classList.add("on");
+      ttsSpeakNext();
+    }
+    function printChapter(btn){
+      var chEl = btn.closest(".chapter"); if (!chEl) return;
+      var card = btn.closest(".book");
+      var bookTitle = card && card.querySelector("h3") ? card.querySelector("h3").textContent : "Librix";
+      var clone = chEl.cloneNode(true);
+      clone.querySelectorAll(".ch-tools,.lx-explain").forEach(function(x){ x.remove(); });
+      $("printArea").innerHTML = "<h1>" + esc(bookTitle) + "</h1>" + clone.innerHTML +
+        "<p>Librix · Developed by Md. Shakil Ahmed</p>";
+      setTimeout(function(){ window.print(); }, 60);
+    }
+    document.addEventListener("click", function(e){
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      if (t.closest("#tocFab")){ buildTOC(); return; }
+      if (t.closest("[data-toc-close]")){ $("tocPanel").classList.remove("on"); return; }
+      var goBtn = t.closest("[data-toc-go]");
+      if (goBtn){
+        var el = document.getElementById(goBtn.getAttribute("data-toc-go"));
+        $("tocPanel").classList.remove("on");
+        if (el){ var r = el.getBoundingClientRect();
+          window.scrollTo(0, window.scrollY + r.top - 120); }
+        return;
+      }
+      var ttsBtn = t.closest("[data-tts-ch]");
+      if (ttsBtn){ startTTS(ttsBtn.closest(".chapter")); return; }
+      var prBtn = t.closest("[data-print-ch]");
+      if (prBtn){ printChapter(prBtn); return; }
+      if (t.closest("#ttsStop")){ stopTTS(); return; }
+      if (t.closest("#ttsPause")){
+        if (!window.speechSynthesis) return;
+        if (ttsPaused){ ttsPaused = false; speechSynthesis.resume();
+          $("ttsPause").textContent = "থামুন"; }
+        else { ttsPaused = true; speechSynthesis.pause();
+          $("ttsPause").textContent = "আবার শুনুন"; }
+        return;
+      }
+    });
+    window.addEventListener("afterprint", function(){
+      var pa = $("printArea"); if (pa) pa.innerHTML = "";
+    });
+    window.addEventListener("beforeunload", function(){ stopTTS(); });
 
     /* Weak-chapter suggestions, resume card, offline notice */
     document.addEventListener("click", function(e){
