@@ -540,6 +540,15 @@
         <p class="muted small" style="margin-top:4px">আপনার নোট এখনো এই পেজেই আছে, হারায়নি — কিন্তু পেজ বন্ধ করলে হারিয়ে যেতে পারে। এখনই Export করে ব্যাকআপ রাখুন, অথবা ব্রাউজারের জায়গা খালি করুন।</p>
         <button type="button" class="btn primary" data-goto="about" style="margin-top:10px;padding:8px 16px;min-height:2.5rem">Export করে ব্যাকআপ রাখুন</button>
       </div>
+      <div id="backupRemind" hidden role="status" style="margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px">
+        <p style="font-weight:700">ব্যাকআপ রাখা ভালো হবে</p>
+        <p class="muted small" style="margin-top:4px" id="backupRemindText">আপনার নোট ও অগ্রগতি এই ডিভাইসেই আছে। ফোন বদলালে বা ব্রাউজারের ডেটা মুছলে যেন না হারায়, মাঝে মাঝে Export করে ব্যাকআপ ফাইলটি নিরাপদ জায়গায় রাখুন।</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn primary" id="btnBackupNow" style="padding:8px 16px;min-height:2.5rem">এখন Export করুন</button>
+          <button type="button" class="btn" id="btnBackupLater" style="padding:8px 16px;min-height:2.5rem">পরে মনে করিয়ে দিন</button>
+          <button type="button" class="btn" id="btnBackupOff" style="padding:8px 16px;min-height:2.5rem">আর দেখাবেন না</button>
+        </div>
+      </div>
       <h1 class="sr-only">Librix — বাংলাদেশের ছাত্রদের জন্য ফ্রি স্টাডি অ্যাপ: SSC, HSC, Honours, Masters, Degree ও BCS নোট ও কুইজ</h1>
 
       <!-- ======================= HOME / DASHBOARD ======================= -->
@@ -597,7 +606,7 @@
               </button>
               <button type="button" class="level-opt" data-level="Honours">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10m4.5 11V10M14.5 21V10M19 21V10M2 10l10-6 10 6H2Z"/></svg>
-                <b>Honours</b><small>অনার্স · <span data-level-count="Honours">৮৫টি বই</span></small>
+                <b>Honours</b><small>অনার্স · <span data-level-count="Honours">২৮২টি বই</span></small>
               </button>
               <button type="button" class="level-opt" data-level="Masters">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
@@ -868,7 +877,7 @@
       <section class="view" id="view-notes">
         <div class="card">
           <h2 style="font-size:1.25rem">Study Notes</h2>
-          <p class="muted small" style="margin-top:3px">Write it down to remember it. নোট এই ডিভাইসের ব্রাউজারেই (localStorage) সেভ থাকে — পেজ রিলোড করলেও মুছবে না, আর কোথাও আপলোড হয় না। অন্য ফোনে নিতে About থেকে Export করে ব্যাকআপ রাখুন।</p>
+          <p class="muted small" style="margin-top:3px">Write it down to remember it. নোট এই ডিভাইসের ব্রাউজারেই সেভ থাকে — পেজ রিলোড করলেও মুছবে না, আর কোথাও আপলোড হয় না। অন্য ফোনে নিতে About থেকে Export করে ব্যাকআপ রাখুন।</p>
           <form id="noteForm" class="form-grid" style="margin-top:14px">
             <div class="field">
               <label for="noteTitle">Title</label>
@@ -985,7 +994,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v5.6</p>
+          <p class="muted small">Version v5.7</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1031,9 +1040,9 @@
             <li><strong>Ask searches &amp; explanations.</strong> When you use “প্রশ্ন করো”, the question you type is sent to Wikipedia (Bangla/English), DuckDuckGo and an answer-generation service (Pollinations) to compose an answer, alongside searching Librix notes on your device. If you tap “সহজ করে বুঝিয়ে দাও” in a chapter or “কেন ভুল হলো বুঝিয়ে দাও” in a quiz, the relevant chapter excerpt or quiz question and answers are sent to that same service to prepare the explanation. Do not enter personal or sensitive information in a question.</li>
             <li><strong>BCS questions.</strong> When you start a BCS quiz, Librix may download the latest BCS questions from the Librix question server. No personal data is sent with that request, and if the server cannot be reached the quiz simply uses the questions built into the app.</li>
             <li><strong>No advertising at present.</strong> Librix currently shows no ads and loads no ad-network code. If advertising (such as Google AdSense) is introduced in the future, the Privacy Policy will be updated first to explain any cookies and your choices.</li>
-            <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser (localStorage) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
+            <li><strong>Your data stays on your device.</strong> Notes, custom questions, quiz scores, progress and saved question reports are stored only in your own browser storage (IndexedDB, with a localStorage mirror) on this device, so they survive page reloads. Nothing is uploaded to a server, because the app has no server database. Clearing your browser data or using private/incognito mode can erase them — export a backup below to be safe.</li>
             <li><strong>Protected rendering.</strong> Everything you type — including imported backup files — is validated and sanitised before it is shown on screen, which blocks script-injection (XSS) attacks, and the page carries a Content Security Policy (CSP) that limits where scripts and resources may load from.</li>
-            <li><strong>Installable &amp; offline-ready.</strong> Librix can be installed on your home screen like an app. A service worker caches the app shell and study files you open on your device so it opens offline; updates are fetched fresh whenever you are online. This cache holds app files only — your notes and scores remain in local storage as described above.</li>
+            <li><strong>Installable &amp; offline-ready.</strong> Librix can be installed on your home screen like an app. A service worker caches the app shell and study files you open on your device so it opens offline; updates are fetched fresh whenever you are online. This cache holds app files only — your notes and scores remain in on-device browser storage as described above.</li>
             <li><strong>Export, import or delete — anytime.</strong> Use the controls below to download a backup of your data, restore it on another device, or erase everything from this browser instantly — no request, no waiting.</li>
           </ul>
           <div style="margin-top:16px">
@@ -1069,12 +1078,12 @@
       <section class="view" id="view-privacy">
         <div class="card prose">
           <h2 style="font-size:1.35rem">Privacy Policy</h2>
-          <p class="muted small">Last updated: 12 December 2026</p>
+          <p class="muted small">Last updated: 13 December 2026</p>
           <p>This Privacy Policy explains what information Librix ("we", "the app") handles when you use this website, and the choices you have. By using Librix you agree to this policy.</p>
           <h3>1. Information we collect</h3>
-          <p>Librix is designed to work without an account. We do not ask for your name, password, phone number or payment details, and we do not operate a sign-up system. The study data you create — notes, custom quiz questions, quiz scores and progress, saved question reports, and the list of questions you have recently seen — is stored only in your own browser on your device (localStorage). It is never uploaded to our servers, because Librix has no server database for user data.</p>
+          <p>Librix is designed to work without an account. We do not ask for your name, password, phone number or payment details, and we do not operate a sign-up system. The study data you create — notes, custom quiz questions, quiz scores and progress, saved question reports, and the list of questions you have recently seen — is stored only in your own browser storage on your device (IndexedDB, with a localStorage mirror). It is never uploaded to our servers, because Librix has no server database for user data.</p>
           <h3>2. Data stored on your device — and your control over it</h3>
-          <p>Because your study data is kept in your browser's local storage, it survives page reloads on the same device and browser. It stays there until you delete it: the <strong>“Delete all my data”</strong> button in the About section erases your notes, custom questions, scores and saved reports from this browser immediately, at any time. You can also <strong>Export</strong> a backup file (JSON) of your data and <strong>Import</strong> it later or on another device, from the same place. Clearing your browser's site data, switching browsers, or using private/incognito mode can remove or prevent this storage, so export a backup of anything important. On a shared device, remember that anyone using the same browser profile can see locally stored notes — delete them when you are done, and do not store sensitive personal information in study notes.</p>
+          <p>Because your study data is kept in your browser's on-device storage, it survives page reloads on the same device and browser. It stays there until you delete it: the <strong>“Delete all my data”</strong> button in the About section erases your notes, custom questions, scores and saved reports from this browser immediately, at any time. You can also <strong>Export</strong> a backup file (JSON) of your data and <strong>Import</strong> it later or on another device, from the same place. Clearing your browser's site data, switching browsers, or using private/incognito mode can remove or prevent this storage, so export a backup of anything important. On a shared device, remember that anyone using the same browser profile can see locally stored notes — delete them when you are done, and do not store sensitive personal information in study notes.</p>
           <h3>3. Advertising</h3>
           <p>Librix currently displays <strong>no advertising</strong> and loads no advertising-network code or ad cookies. If advertising is introduced in the future — for example through Google AdSense — this policy will be updated before ads go live to explain which partners are used, that advertising partners may use cookies or similar technologies to serve and measure ads, and how you can manage ad personalisation through Google's Privacy &amp; Terms pages and your Google Ads Settings, or by disabling cookies in your browser. The core study features will continue to work either way.</p>
           <h3>4. Ask searches, explanations and analytics</h3>
@@ -1084,7 +1093,7 @@
           <h3>5. Children's privacy</h3>
           <p>Librix is an educational tool suitable for students. We do not knowingly collect personal information from children. Because the app has no accounts and keeps study data only in the user's own browser on their device, no personal data about children is transmitted to us.</p>
           <h3>6. Data security</h3>
-          <p>Because your study data never leaves your device unless you export or email it yourself, its security depends on your device and browser. Browser local storage is not encrypted, so keep your device locked, keep your browser up to date, and treat exported backup files as private — they contain your notes and scores.</p>
+          <p>Because your study data never leaves your device unless you export or email it yourself, its security depends on your device and browser. Browser on-device storage is not encrypted, so keep your device locked, keep your browser up to date, and treat exported backup files as private — they contain your notes and scores.</p>
           <h3>7. Third-party links</h3>
           <p>The app may link to external websites. We are not responsible for the privacy practices or content of those sites.</p>
           <h3>8. Changes to this policy</h3>
@@ -1098,7 +1107,7 @@
       <section class="view" id="view-terms">
         <div class="card prose">
           <h2 style="font-size:1.35rem">Terms of Use — ব্যবহারের শর্তাবলি</h2>
-          <p class="muted small">Last updated: 12 December 2026</p>
+          <p class="muted small">Last updated: 13 December 2026</p>
           <p>Librix ব্যবহার করলে আপনি এই শর্তাবলিতে সম্মত হচ্ছেন। সম্মত না হলে অনুগ্রহ করে অ্যাপটি ব্যবহার করবেন না।</p>
           <h3>1. সেবা সম্পর্কে</h3>
           <p>Librix একটি ফ্রি স্টাডি সহায়ক অ্যাপ: SSC, HSC, Honours, Masters, Degree ও BCS প্রস্তুতির জন্য অধ্যায়ভিত্তিক নোট, MCQ কুইজ ও মিনি মডেল টেস্ট। এটি কোনো শিক্ষা বোর্ড, বিশ্ববিদ্যালয় বা সরকারি প্রতিষ্ঠানের অফিসিয়াল সেবা নয় এবং কোনো পরীক্ষার ফলাফলের নিশ্চয়তা দেয় না।</p>
@@ -1146,7 +1155,7 @@
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p>Librix <strong>v5.6</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v5.7</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <nav class="muted small" aria-label="স্তরভিত্তিক পেজ" style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:6px"><a href="ssc/">SSC নোট</a><a href="hsc/">HSC নোট</a><a href="honours/">Honours নোট</a><a href="masters/">Masters নোট</a><a href="degree/">Degree নোট</a><a href="bcs/">BCS প্রস্তুতি</a></nav>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
@@ -1661,7 +1670,7 @@
          their level (Library / Quiz), never scattered on Home. */
       $("qaQuizSub").textContent = bankTotal + "টি প্রস্তুত প্রশ্ন + হাজারো generated · SSC · HSC · Honours · Masters · Degree · BCS";
       var libSub = $("qaLibSub");
-      if (libSub) libSub.textContent = LX_META.totalBooks + " books with chapter-wise in-depth notes — অধ্যায়ভিত্তিক গভীর নোট, স্তর বেছে ঢুকুন";
+      if (libSub) libSub.textContent = LX_BOOK_COUNTS.total + " books with chapter-wise in-depth notes — অধ্যায়ভিত্তিক গভীর নোট, স্তর বেছে ঢুকুন";
       renderStreakCard();
       renderResumeCard();
       renderTodayCard();
@@ -1843,18 +1852,33 @@
         return { dept: dept, di: di, idx: bi, t: m[0], a: m[1], topic: m[2], d: m[3], ch: m[4], mins: m[5], grp: m[6], hay: null };
       });
     });
+    /* Book counts are computed from the catalog data itself, so the
+       dashboard can never disagree with the library contents. */
+    var LX_BOOK_COUNTS = (function(){
+      var counts = { SSC:0, HSC:0, Honours:0, Masters:0, Degree:0, total:0 };
+      ALL_DEPTS.forEach(function(dept){
+        var pre = dept.split(" \u00b7 ")[0];
+        var lv = (pre === "SSC" || pre === "HSC" || pre === "Masters" || pre === "Degree") ? pre : "Honours";
+        var n = (BOOKS_BY_DEPT[dept] || []).length;
+        counts[lv] += n; counts.total += n;
+      });
+      return counts;
+    })();
     var userQuestions = [];
     var bankAcad = null, bankBcs = null, deckBankCache = {};
 
-    /* ---------------- On-device persistence (localStorage) ----------------
+    /* ---------------- On-device persistence (IndexedDB) ----------------
        Notes, custom questions, quiz scores/progress and saved question
-       reports are stored ONLY in this browser (localStorage), so they
+       reports are stored ONLY in this browser: IndexedDB is the primary
+       store (far larger than localStorage's ~5MB), with a localStorage
+       mirror kept in sync as fallback and for older browsers. They
        survive reloads on the same device. Nothing is uploaded. The
        student can export/import a JSON backup or delete everything
        from About -> Security & Privacy. All loaded/imported data is
        validated and capped before use, and rendered through esc(). */
     var USER_DATA_KEY = "librix_user_data_v1";
     var savedReports = [];
+    var backupMeta = { savedAt:0, firstSeenAt:0, lastExportAt:0, backupOff:false, backupSnoozeUntil:0 };
     function weekStartKey(d){
       d = d ? new Date(d) : new Date();
       var day = (d.getDay() + 6) % 7; /* Mon=0 */
@@ -1880,7 +1904,8 @@
                     topicQuiz:{}, readerFont:100, bookmarks:[], lastRead:null,
                     rev:{}, retryQ:[],
                     activity:{ lastDay:"", streak:0, todayDay:"", todayCount:0 } },
-                  userQuestions:[], reports:[], seen:null };
+                  userQuestions:[], reports:[], seen:null,
+                  meta:{ savedAt:0, firstSeenAt:0, lastExportAt:0, backupOff:false, backupSnoozeUntil:0 } };
       out.state.goal = numCap(st.goal, 600) || 60;
       out.state.quizMinutes = numCap(st.quizMinutes, 1000000);
       out.state.quizzes = numCap(st.quizzes, 100000);
@@ -1965,6 +1990,13 @@
         });
       }
       if (Array.isArray(src.seen)) out.seen = src.seen.filter(function(x){ return typeof x === "string"; }).slice(-2000);
+      if (src.meta && typeof src.meta === "object" && !Array.isArray(src.meta)){
+        out.meta.savedAt = numCap(src.meta.savedAt, 9007199254740991);
+        out.meta.firstSeenAt = numCap(src.meta.firstSeenAt, 9007199254740991);
+        out.meta.lastExportAt = numCap(src.meta.lastExportAt, 9007199254740991);
+        out.meta.backupOff = !!src.meta.backupOff;
+        out.meta.backupSnoozeUntil = numCap(src.meta.backupSnoozeUntil, 9007199254740991);
+      }
       return out;
     }
     function applyUserData(norm){
@@ -1987,6 +2019,8 @@
       state.retryQ = norm.state.retryQ || [];
       state.activity = norm.state.activity || { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.editingNote = null;
+      backupMeta = norm.meta || backupMeta;
+      if (!backupMeta.firstSeenAt) backupMeta.firstSeenAt = Date.now();
       userQuestions = norm.userQuestions;
       savedReports = norm.reports;
       /* Seen-question memory has its own key; restore it on import
@@ -2006,46 +2040,151 @@
                        bookmarks:state.bookmarks, lastRead:state.lastRead, rev:state.rev,
                        retryQ:state.retryQ, activity:state.activity },
                userQuestions:userQuestions, reports:savedReports,
-               seen:(typeof seenIds !== "undefined" && Array.isArray(seenIds)) ? seenIds.slice(-2000) : [] };
+               seen:(typeof seenIds !== "undefined" && Array.isArray(seenIds)) ? seenIds.slice(-2000) : [],
+               meta:{ savedAt:backupMeta.savedAt, firstSeenAt:backupMeta.firstSeenAt,
+                      lastExportAt:backupMeta.lastExportAt, backupOff:!!backupMeta.backupOff,
+                      backupSnoozeUntil:backupMeta.backupSnoozeUntil } };
     }
     var saveTimer = null, saveWarned = false;
+    /* ---- IndexedDB primary store with localStorage mirror ----
+       Every save dual-writes. The storage-full warning appears only
+       when BOTH stores fail, so a full localStorage no longer blocks
+       saving once IndexedDB holds the data. */
+    var idbPromise = null, idbLoadDone = false, idbDirtyBeforeLoad = false;
+    function idbOpen(){
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise(function(resolve, reject){
+        if (!window.indexedDB) { reject(new Error("no indexedDB")); return; }
+        var req;
+        try { req = window.indexedDB.open("librix-db", 1); }
+        catch(e){ reject(e); return; }
+        req.onupgradeneeded = function(){
+          var db = req.result;
+          if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+        };
+        req.onsuccess = function(){ resolve(req.result); };
+        req.onerror = function(){ reject(req.error || new Error("indexedDB open failed")); };
+        req.onblocked = function(){ reject(new Error("indexedDB blocked")); };
+      });
+      idbPromise.catch(function(){ idbPromise = null; });
+      return idbPromise;
+    }
+    function idbTx(mode, fn){
+      return idbOpen().then(function(db){
+        return new Promise(function(resolve, reject){
+          var tx = db.transaction("kv", mode);
+          var req = fn(tx.objectStore("kv"));
+          tx.oncomplete = function(){ resolve(req ? req.result : undefined); };
+          tx.onerror = function(){ reject(tx.error || new Error("indexedDB tx failed")); };
+          tx.onabort = function(){ reject(tx.error || new Error("indexedDB tx aborted")); };
+        });
+      });
+    }
+    function idbPutUserData(snap){
+      return idbTx("readwrite", function(store){ return store.put(snap, "userData"); });
+    }
+    function idbGetUserData(){
+      return idbTx("readonly", function(store){ return store.get("userData"); });
+    }
+    function idbDeleteUserData(){
+      return idbTx("readwrite", function(store){ return store.delete("userData"); });
+    }
+    function showStorageWarn(show){
+      var warn = $("storageWarn"); if (warn) warn.hidden = !show;
+      if (!show) saveWarned = false;
+    }
     function saveUserData(){
+      if (!backupMeta.firstSeenAt) backupMeta.firstSeenAt = Date.now();
+      backupMeta.savedAt = Date.now();
+      var snap = userDataSnapshot();
+      var localOk = false;
       try {
-        window.localStorage.setItem(USER_DATA_KEY, JSON.stringify(userDataSnapshot()));
-        saveWarned = false;
-        var warn = $("storageWarn"); if (warn) warn.hidden = true;
-        renderDataSummary();
-        return true;
+        window.localStorage.setItem(USER_DATA_KEY, JSON.stringify(snap));
+        localOk = true;
       } catch(e){
-        /* Storage full: free the seen-question cache (rebuildable)
-           and retry once before warning — notes must not be lost. */
+        /* localStorage full: free the rebuildable seen-question cache
+           and retry the mirror once; IndexedDB below is primary. */
         try {
           window.localStorage.removeItem("librix_quiz_seen_v1");
-          window.localStorage.setItem(USER_DATA_KEY, JSON.stringify(userDataSnapshot()));
-          saveWarned = false;
-          var warn2 = $("storageWarn"); if (warn2) warn2.hidden = true;
-          renderDataSummary();
-          return true;
+          window.localStorage.setItem(USER_DATA_KEY, JSON.stringify(snap));
+          localOk = true;
         } catch(e2){}
-        var warn3 = $("storageWarn"); if (warn3) warn3.hidden = false;
+      }
+      if (!idbLoadDone) idbDirtyBeforeLoad = true;
+      var idbAttempt = idbPutUserData(snap).then(function(){
+        showStorageWarn(false);
+        return true;
+      }).catch(function(){ return false; });
+      if (localOk){
+        showStorageWarn(false);
+        renderDataSummary();
+        checkBackupReminder();
+        return true;
+      }
+      /* Mirror failed: warn only if IndexedDB also fails. */
+      idbAttempt.then(function(idbOk){
+        if (idbOk){ showStorageWarn(false); renderDataSummary(); checkBackupReminder(); return; }
+        showStorageWarn(true);
         if (!saveWarned){
           saveWarned = true;
           toast("স্টোরেজ ভর্তি — ডেটা সেভ হয়নি, তবে এই পেজেই আছে। Export করে ব্যাকআপ রাখুন।");
         }
-        return false;
-      }
+      });
+      renderDataSummary();
+      return false;
     }
     function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveUserData, 400); }
+    function hasMeaningfulData(){
+      return state.notes.length > 0 || userQuestions.length > 0 || state.quizzes > 0 ||
+             state.bookmarks.length > 0 || savedReports.length > 0;
+    }
+    function checkBackupReminder(){
+      var box = $("backupRemind"); if (!box) return;
+      var now = Date.now(), DAY = 86400000;
+      var due = hasMeaningfulData() && !backupMeta.backupOff &&
+        now >= (backupMeta.backupSnoozeUntil || 0) &&
+        (backupMeta.lastExportAt
+          ? now - backupMeta.lastExportAt >= 14 * DAY
+          : backupMeta.firstSeenAt && now - backupMeta.firstSeenAt >= 7 * DAY);
+      box.hidden = !due;
+    }
     function loadUserData(){
       try {
         var raw = window.localStorage.getItem(USER_DATA_KEY);
-        if (!raw){ state.weekStart = weekStartKey(); return; }
-        var norm = normalizeUserData(JSON.parse(raw));
-        if (norm) applyUserData(norm); else state.weekStart = weekStartKey();
+        if (!raw){ state.weekStart = weekStartKey(); }
+        else {
+          var norm = normalizeUserData(JSON.parse(raw));
+          if (norm) applyUserData(norm); else state.weekStart = weekStartKey();
+        }
       } catch(e){
         /* Corrupted or blocked storage: start clean, app still works. */
         state.weekStart = weekStartKey();
       }
+      if (!backupMeta.firstSeenAt) backupMeta.firstSeenAt = Date.now();
+      /* IndexedDB reconciliation: whichever copy is newer wins; the
+         loser is overwritten so both stores converge. If the student
+         already changed something before this finished, the current
+         in-memory data wins and is pushed to IndexedDB instead. */
+      idbGetUserData().then(function(rec){
+        idbLoadDone = true;
+        if (idbDirtyBeforeLoad){ saveUserData(); return; }
+        var recNorm = rec ? normalizeUserData(rec) : null;
+        var recSavedAt = recNorm && recNorm.meta ? recNorm.meta.savedAt : 0;
+        if (recNorm && recSavedAt > (backupMeta.savedAt || 0)){
+          applyUserData(recNorm);
+          try { window.localStorage.setItem(USER_DATA_KEY, JSON.stringify(userDataSnapshot())); } catch(e){}
+          if (typeof refreshAfterDataChange === "function") refreshAfterDataChange();
+          else { renderDashboard(); renderDataSummary(); }
+        } else if (hasMeaningfulData() || backupMeta.savedAt){
+          /* Migrate / refresh the IndexedDB copy from current data. */
+          backupMeta.savedAt = Math.max(backupMeta.savedAt || 0, Date.now());
+          idbPutUserData(userDataSnapshot()).catch(function(){});
+        }
+        checkBackupReminder();
+      }).catch(function(){
+        idbLoadDone = true;
+        checkBackupReminder();
+      });
     }
     loadUserData();
     window.addEventListener("pagehide", function(){
@@ -3815,7 +3954,7 @@ function levelBn(lv){
 }
 (function(){
   function bn(x){ return String(x).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
-  var counts = LX_META.levelCounts;
+  var counts = LX_BOOK_COUNTS;
   document.querySelectorAll("[data-level-count]").forEach(function(el){
     var lv = el.getAttribute("data-level-count");
     if (counts[lv]) el.textContent = bn(counts[lv]) + "টি বই";
@@ -5030,6 +5169,7 @@ function librixCountUp(el, to, fmt){
       renderDashboard(); renderCatChips(); renderBcs(); renderNotes(); renderProgress(); renderDataSummary(); greet();
     }
     $("btnExport").addEventListener("click", function(){
+      backupMeta.lastExportAt = Date.now();
       var payload = { app:"Librix", type:"librix-user-data", version:1,
                       exportedAt:new Date().toISOString(), data:userDataSnapshot() };
       try {
@@ -5042,10 +5182,22 @@ function librixCountUp(el, to, fmt){
         a.download = "librix-my-data-" + d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + ".json";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        saveUserData();
         toast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে — নিরাপদ জায়গায় রাখুন, এতে আপনার নোট ও স্কোর আছে।");
       } catch(e){
         toast("ডাউনলোড করা যায়নি — অন্য ব্রাউজারে চেষ্টা করুন।");
       }
+    });
+    $("btnBackupNow").addEventListener("click", function(){ $("btnExport").click(); });
+    $("btnBackupLater").addEventListener("click", function(){
+      backupMeta.backupSnoozeUntil = Date.now() + 7 * 86400000;
+      saveUserData(); checkBackupReminder();
+      toast("ঠিক আছে — এক সপ্তাহ পরে আবার মনে করিয়ে দেবো।");
+    });
+    $("btnBackupOff").addEventListener("click", function(){
+      backupMeta.backupOff = true;
+      saveUserData(); checkBackupReminder();
+      toast("ব্যাকআপ রিমাইন্ডার বন্ধ হলো। About থেকে যেকোনো সময় Export করতে পারবেন।");
     });
     var pendingImport = null;
     $("btnImport").addEventListener("click", function(){ $("importFile").click(); });
@@ -5124,7 +5276,10 @@ function librixCountUp(el, to, fmt){
       lxCache = {}; notesCache.clear();
       var askRes = $("askResults"); if (askRes) askRes.innerHTML = "";
       quizCategory = "All"; quizLevel = null; quizSubFilter = null; quizSelLabel = "All subjects (mixed)"; quiz = null;
+      backupMeta = { savedAt:0, firstSeenAt:Date.now(), lastExportAt:0, backupOff:false, backupSnoozeUntil:0 };
       try { window.localStorage.removeItem(USER_DATA_KEY); } catch(e){}
+      idbDeleteUserData().catch(function(){});
+      checkBackupReminder();
       clearSeen(); lastRoundTexts = {};
       refreshAfterDataChange();
       toast("All your study data has been deleted from this browser.");
