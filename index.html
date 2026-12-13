@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "6.3",
+      "softwareVersion": "6.4",
       "inLanguage": [
         "bn",
         "en"
@@ -1111,7 +1111,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v6.3</p>
+          <p class="muted small">Version v6.4</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1296,7 +1296,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p class="footer-ver">Librix <strong>v6.3</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v6.4</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1986,10 +1986,76 @@
     })();
 
     /* ---------------- Navigation ----------------
-       Views are hash-routed (#quiz, #library, ...) so the phone's
-       Back button returns to the previous screen instead of leaving
-       the app — essential once installed on the home screen. */
+       Views are hash-routed (#/quiz, #/library, #/book/<id>, ...)
+       so links are shareable and the phone's Back button returns
+       to the previous screen instead of leaving the app. Legacy
+       hashes (#quiz, #library, chapter anchors) keep working and
+       are canonicalised to the #/... form. */
     var currentView = "home";
+    var routeSuppressPush = 0;
+    var LX_DEFAULT_TITLE = document.title;
+    var LX_DEFAULT_DESC = (document.querySelector('meta[name="description"]') || {}).content || "";
+    var LX_VIEW_META = {
+      home:    [LX_DEFAULT_TITLE, LX_DEFAULT_DESC],
+      library: ["লাইব্রেরি — অধ্যায়ভিত্তিক নোট | Librix", "SSC, HSC, Honours, Masters ও Degree-র অধ্যায়ভিত্তিক ফ্রি নোট — Librix লাইব্রেরিতে স্তর বেছে পড়ুন।"],
+      quiz:    ["কুইজ ও মডেল টেস্ট | Librix", "SSC থেকে BCS — MCQ কুইজ, মিনি মডেল টেস্ট আর ব্যাখ্যাসহ অনুশীলন, সম্পূর্ণ ফ্রি।"],
+      bcs:     ["BCS প্রস্তুতি — Extreme অনুশীলন | Librix", "BCS প্রিলিমিনারির ধাঁচে কঠিন প্রশ্ন, মিনি মডেল টেস্ট ও ব্যাখ্যা — Librix-এ সম্পূর্ণ ফ্রি।"],
+      ask:     ["প্রশ্ন করো | Librix", "যেকোনো পড়ার প্রশ্ন লিখুন — Librix নোট থেকে উত্তর খুঁজে সাজিয়ে দেওয়া হয়।"],
+      notes:   ["আমার নোট | Librix", "আপনার নিজের নোট এই ডিভাইসেই সেভ থাকে — Librix।"],
+      progress:["আমার অগ্রগতি | Librix", "কুইজ স্কোর, স্ট্রিক ও রিভিশনের অগ্রগতি — Librix।"],
+      flashcards:["ফ্ল্যাশকার্ড | Librix", "বইয়ের মূল তথ্য, পরিভাষা ও সাল ফ্ল্যাশকার্ডে ঝালিয়ে নিন — Librix।"],
+      about:   ["About | Librix", "Librix — SSC থেকে BCS পর্যন্ত ফ্রি অধ্যায়ভিত্তিক নোট ও কুইজের স্টাডি অ্যাপ।"],
+      privacy: ["Privacy Policy | Librix", "Librix Privacy Policy — আপনার পড়ার ডেটা আপনার ডিভাইসেই থাকে।"],
+      terms:   ["Terms of Use | Librix", "Librix Terms of Use।"]
+    };
+    function setRouteMeta(title, desc, hash){
+      document.title = title;
+      var url = location.origin + location.pathname + (hash || "");
+      var set = function(sel, val){
+        var el = document.querySelector(sel);
+        if (el && val) el.setAttribute("content", val);
+      };
+      set('meta[name="description"]', desc);
+      set('meta[property="og:title"]', title);
+      set('meta[property="og:description"]', desc);
+      set('meta[property="og:url"]', url);
+      set('meta[name="twitter:title"]', title);
+      set('meta[name="twitter:description"]', desc);
+      set('meta[name="twitter:url"]', url);
+    }
+    function setViewMeta(view){
+      var m = LX_VIEW_META[view] || LX_VIEW_META.home;
+      setRouteMeta(m[0], m[1], view === "home" ? "" : "#/" + view);
+    }
+    function setBookMeta(b, dept){
+      setRouteMeta(b.t + " — " + dept + " নোট | Librix",
+        (b.d || b.topic || "") + " — Librix-এ অধ্যায়ভিত্তিক ফ্রি নোট পড়ুন।",
+        "#/book/" + b.di + "-" + b.idx);
+    }
+    /* Parse "#/book/12-3", "#/quiz", legacy "#quiz" and chapter
+       anchors into one route object; unknown hashes fall to home. */
+    function parseRoute(hash){
+      var h = String(hash || "").replace(/^#/, "");
+      if (/^nb\d+-c\d+$/.test(h)) return { kind:"anchor", id:h };
+      var parts = h.replace(/^\//, "").split("/").filter(function(x){ return x !== ""; });
+      if (!parts.length) return { kind:"view", view:"home" };
+      if (parts[0] === "book" && /^\d+-\d+$/.test(parts[1] || ""))
+        return { kind:"book", key:parts[1],
+                 ch: /^\d+$/.test(parts[2] || "") ? parseInt(parts[2], 10) : 0 };
+      if (document.getElementById("view-" + parts[0]))
+        return { kind:"view", view:parts[0] };
+      return { kind:"view", view:"home", unknown:true };
+    }
+    function routeHashFor(r){
+      if (r.kind === "book") return "#/book/" + r.key + (r.ch ? "/" + r.ch : "");
+      if (r.kind === "anchor") return "#" + r.id;
+      return "#/" + r.view;
+    }
+    function pushRoute(hash, stateObj){
+      if (routeSuppressPush > 0) return;
+      if (location.hash === hash) return;
+      try { history.pushState(stateObj || {}, "", hash); } catch(e){}
+    }
     function setExamMode(){
       var on = !!(typeof quiz !== "undefined" && quiz && quiz.deadline && !quiz.finished &&
                   currentView === "quiz" && !$("quizPlay").hidden);
@@ -2033,37 +2099,39 @@
         if (libPendingNav) libPendingNav = false; else showLibMenu();
       }
       if (!fromHistory && view !== currentView){
-        try { history.pushState({ view: view }, "", "#" + view); } catch(e){}
-      } else if (!fromHistory && location.hash !== "#" + view){
-        try { history.replaceState({ view: view }, "", "#" + view); } catch(e){}
+        pushRoute("#/" + view, { view: view });
+      } else if (!fromHistory && location.hash !== "#/" + view &&
+                 parseRoute(location.hash).kind !== "book"){
+        try { history.replaceState({ view: view }, "", "#/" + view); } catch(e){}
       }
       currentView = view;
+      if (parseRoute(location.hash).kind !== "book") setViewMeta(view);
       setExamMode();
     }
     function isChapterAnchor(h){ return /^nb\d+-c\d+$/.test(h || ""); }
-    window.addEventListener("popstate", function(e){
-      var h = (location.hash || "").replace("#", "");
-      if (isChapterAnchor(h)){
-        var target = document.getElementById(h);
+    var lastRouteAt = 0, lastRouteHash = "";
+    function handleRoute(){
+      /* Back fires popstate AND hashchange for one move — handle once. */
+      var now = Date.now();
+      if (location.hash === lastRouteHash && now - lastRouteAt < 120) return;
+      lastRouteHash = location.hash; lastRouteAt = now;
+      var r = parseRoute(location.hash);
+      if (r.kind === "anchor"){
+        var target = document.getElementById(r.id);
         if (target){ target.scrollIntoView({ block: "start" }); return; }
         go("library", true); return;
       }
-      var v = (e.state && e.state.view) || h || "home";
-      if (!document.getElementById("view-" + v)){
-        v = "home";
-        try { history.replaceState({ view: v }, "", "#" + v); } catch(err){}
-      }
-      go(v, true);
-    });
-    window.addEventListener("hashchange", function(){
-      var h = (location.hash || "").replace("#", "");
-      if (isChapterAnchor(h)){
-        var target = document.getElementById(h);
-        if (target) target.scrollIntoView({ block: "start" });
+      if (r.kind === "book"){
+        if (typeof openBookByKey === "function") openBookByKey(r.key, r.ch, true);
         return;
       }
-      if (h && h !== currentView && document.getElementById("view-" + h)) go(h, true);
-    });
+      if (r.unknown){
+        try { history.replaceState({ view: "home" }, "", "#/home"); } catch(err){}
+      }
+      go(r.view, true);
+    }
+    window.addEventListener("popstate", handleRoute);
+    window.addEventListener("hashchange", handleRoute);
     document.addEventListener("click", function(e){
       var el = e.target.closest("[data-goto]");
       if (el) go(el.getAttribute("data-goto"));
@@ -3358,6 +3426,9 @@
        and none is eliminable by type, length or format alone. */
     function pickTyped(tiers, correct){
       var correctNorm = String(correct).trim();
+      var correctYear = (typeof yearKind === "function") ? yearKind(correctNorm) : null;
+      var correctPerson = !correctYear && correctNorm.length <= 60 &&
+        typeof isPersonTerm === "function" && isPersonTerm(correctNorm);
       var correctTokens = tokenSet(correctNorm);
       var correctLatin = latinRatio(correctNorm);
       var scored = [], seen = {};
@@ -3372,6 +3443,17 @@
         for (var i = 0; i < list.length; i++){
           var cand = String(list[i]).trim();
           if (!cand || cand === correctNorm || seen[cand]) continue;
+          /* Same category only: years with years, person names with
+             person names, short concepts never with person names. */
+          if (correctYear){
+            var cy = yearKind(cand);
+            if (!cy || cy.kind !== correctYear.kind) continue;
+          } else if (correctPerson){
+            if (!isPersonTerm(cand)) continue;
+          } else if (correctNorm.length <= 60 && cand.length <= 60 &&
+                     typeof isPersonTerm === "function" && isPersonTerm(cand)){
+            continue;
+          }
           if (cand.length > 6 && (cand.indexOf(correctNorm) !== -1 || correctNorm.indexOf(cand) !== -1)) continue;
           var lr = Math.abs(Math.log((cand.length+4)/(correctNorm.length+4)));
           if (lr > 1.05) continue;
@@ -3426,6 +3508,29 @@
       /* English multi-word capitalised names: "Max Weber", "Jane Austen" */
       if (/^[A-Z][a-z]+(\s+([A-Z]\.|[A-Z][a-z]+|al-|ibn|bin|de|van|von)){1,3}$/.test(t)) return true;
       return false;
+    }
+    /* Final same-category gate for every generated question: if the
+       options are not all one kind (all years / all person names /
+       all concepts / all event-year pairs / all term-definition
+       pairs), the question is skipped rather than dealt mixed. */
+    function genOptsSameCategory(correct, distractors){
+      if (!distractors || distractors.length !== 3) return false;
+      var all = [correct].concat(distractors).map(function(x){ return String(x).trim(); });
+      if (new Set(all).size !== 4) return false;
+      var kindOf = function(x){
+        var y = yearKind(x);
+        if (y) return "year:" + y.kind;
+        var pair = x.split(" — ");
+        if (pair.length >= 2){
+          var right = pair.slice(1).join(" — ");
+          if (yearKind(right)) return "event-year-pair";
+          return (isPersonTerm(pair[0]) ? "person" : "concept") + "-def-pair";
+        }
+        if (isPersonTerm(x)) return "person";
+        return "concept";
+      };
+      var k0 = kindOf(all[0]);
+      return all.every(function(x){ return kindOf(x) === k0; });
     }
     /* Generated pool, built in small idle-time slices (never a long
        main-thread block while scrolling). Input is the compact
@@ -3507,6 +3612,7 @@
           var sub = book.t.replace(/ \((SSC|Degree|Masters)\)$/, "");
           var push = function(q, correct, distractors, d, ex){
             if (!distractors || st.seenQ[q]) return;
+            if (!genOptsSameCategory(correct, distractors)) return;
             st.seenQ[q] = 1;
             var o = makeGenOpts(correct, distractors);
             st.pool.push({ cat:cat, sub:sub, gen:1, d:d, q:q, opts:o.opts, a:o.a, m:"bn", ex:ex });
@@ -3643,6 +3749,7 @@
       function rnd(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
       function pushQ(c, book, q, correct, distractors, d, ex, q2){
         if (!distractors || distractors.length !== 3) return false;
+        if (!genOptsSameCategory(correct, distractors)) return false;
         var all = [correct].concat(distractors);
         if (new Set(all).size !== 4) return false;
         /* Pair forms share one stem; identity is stem + options, so
@@ -3720,13 +3827,16 @@
           var tm2 = rnd(book.terms);
           var correctPair = tm2.term + " — " + tm2.def;
           pushQ(c, book, "নিচের কোন জোড়াটি সঠিক?", correctPair,
-            wrongPairs(book.terms, "term", "def", 3, tm2.term), 4,
+            wrongPairs(book.terms.filter(function(x){ return x.person === tm2.person; }),
+                       "term", "def", 3, tm2.term), 4,
             exBase + tm2.raw + "।", "Which pair is correct?");
         } else if (form === 5 && book.terms.length >= 6){
           var wp = wrongPairs(book.terms, "term", "def", 1, null);
           if (!wp) continue;
           var wrongLeft = wp[0].split(" — ")[0];
-          var tp = truePairs(book.terms, "term", "def", 3, wrongLeft);
+          var wrongPerson = isPersonTerm(wrongLeft);
+          var tp = truePairs(book.terms.filter(function(x){ return x.person === wrongPerson; }),
+                             "term", "def", 3, wrongLeft);
           if (!tp) continue;
           pushQ(c, book, "নিচের কোন জোড়াটি সঠিক নয়?", wp[0], tp, 4,
             "ভুল জোড়াটি ছাড়া বাকি তিনটি ‘" + book.title + "’ নোট অনুযায়ী সঠিক।",
@@ -5519,7 +5629,7 @@ function librixCountUp(el, to, fmt){
       var unis = unisForDept(dept);
       return '<article class="card book' + (riseIdx >= 0 && riseIdx < 8 ? " rise" : "") + '"' +
         (riseIdx > 0 && riseIdx < 8 ? ' style="animation-delay:' + (riseIdx * 35) + 'ms"' : "") +
-        ' data-dept="' + esc(dept) + '" data-idx="' + b.idx + '">' +
+        ' data-dept="' + esc(dept) + '" data-idx="' + b.idx + '" data-book-key="' + b.di + "-" + b.idx + '">' +
         '<span class="badge ok bk-cat">' + esc(dept) + "</span>" +
         (badge ? '<span class="bk-badge' + badge.cls + '">' + badge.text + "</span>" : "") +
         "<h3>" + esc(b.t) + "</h3>" +
@@ -5631,15 +5741,23 @@ function librixCountUp(el, to, fmt){
       var card = btn.closest(".book");
       if (!card) return;
       var panel = card.querySelector(".notes-panel");
+      var dept = card.getAttribute("data-dept");
+      var b = BOOKS_BY_DEPT[dept][+card.getAttribute("data-idx")];
       if (panel.classList.contains("open")){
         panel._lxToken = (panel._lxToken || 0) + 1; /* cancel a pending render */
         panel.classList.remove("open");
         panel.innerHTML = ""; /* release the notes DOM (and its layout cost) */
         btn.textContent = "Read study notes";
+        if (parseRoute(location.hash).kind === "book"){
+          pushRoute("#/library", { view:"library" });
+          setViewMeta("library");
+        }
         return;
       }
-      var dept = card.getAttribute("data-dept");
-      var b = BOOKS_BY_DEPT[dept][+card.getAttribute("data-idx")];
+      if (b){
+        pushRoute("#/book/" + b.di + "-" + b.idx, { view:"library", book:b.di + "-" + b.idx });
+        setBookMeta(b, dept);
+      }
       var token = panel._lxToken = (panel._lxToken || 0) + 1;
       panel.innerHTML = '<p class="read-time">বই লোড হচ্ছে…</p>';
       panel.classList.add("open");
@@ -5700,7 +5818,7 @@ function librixCountUp(el, to, fmt){
         return '<div class="mat-item"><h3>' + esc(m.topic) + "</h3><p>" + esc(m.sum) + "</p></div>";
       }).join("");
     }
-    function openBookInLibrary(title, chapterIdx, bookKey){
+    function openBookInLibrary(title, chapterIdx, bookKey, fromRoute){
       initLibrary();
       libMode = "search"; libCurrentLevel = null;
       $("libUni").value = "All Universities";
@@ -5709,7 +5827,9 @@ function librixCountUp(el, to, fmt){
       $("libSearch").value = title;
       renderLibrary();
       libPendingNav = true;
+      if (fromRoute) routeSuppressPush++;
       go("library");
+      if (fromRoute) routeSuppressPush--;
       var pos = -1;
       if (bookKey){
         for (var i = 0; i < libFoundCache.length; i++){
@@ -5729,7 +5849,14 @@ function librixCountUp(el, to, fmt){
       if (!card) return;
       var btn = card.querySelector("[data-open-book]");
       var panel = card.querySelector(".notes-panel");
-      if (btn && panel && !panel.classList.contains("open")) btn.click();
+      if (btn && panel && !panel.classList.contains("open")){
+        if (fromRoute) routeSuppressPush++;
+        btn.click();
+        if (fromRoute) routeSuppressPush--;
+      } else if (fromRoute && panel && panel.classList.contains("open")){
+        var bb2 = libFoundCache[pos].b;
+        setBookMeta(bb2, libFoundCache[pos].dept);
+      }
       var tries = 0;
       var jump = function(){
         var chs = panel ? panel.querySelectorAll(".chapter") : [];
@@ -5738,6 +5865,19 @@ function librixCountUp(el, to, fmt){
         target.scrollIntoView({ block: "start" });
       };
       setTimeout(jump, 80);
+    }
+    /* Deep link #/book/<deptIndex>-<bookIndex>[/<chapter>] */
+    function openBookByKey(key, chapterIdx, fromRoute){
+      var m = String(key || "").match(/^(\d+)-(\d+)$/);
+      var dept = m ? ALL_DEPTS[+m[1]] : null;
+      var b = dept ? (BOOKS_BY_DEPT[dept] || [])[+m[2]] : null;
+      if (!b){
+        try { history.replaceState({ view:"library" }, "", "#/library"); } catch(e){}
+        go("library", true);
+        toast("বইটি খুঁজে পাওয়া যায়নি — লাইব্রেরি থেকে বেছে নিন।");
+        return;
+      }
+      openBookInLibrary(b.t, chapterIdx || 0, key, fromRoute);
     }
     /* ---- Reader: font size, in-book search, bookmarks, resume ---- */
     function renderBookmarks(){
@@ -6182,10 +6322,13 @@ function librixCountUp(el, to, fmt){
     window.addEventListener("online", function(){ toast("ইন্টারনেট ফিরেছে — সব ফিচার আবার চলবে।"); });
 
     /* ---------------- Init (home only; other views build on entry) ---------------- */
-    var initHash = (location.hash || "").replace("#", "");
-    if (!document.getElementById("view-" + initHash)) initHash = "home";
-    try { history.replaceState({ view: initHash }, "", "#" + initHash); } catch(e){}
-    if (initHash !== "home") go(initHash, true);
+    var initRoute = parseRoute(location.hash);
+    if (initRoute.kind === "anchor") initRoute = { kind:"view", view:"home" };
+    try { history.replaceState({ view: initRoute.kind === "book" ? "library" : initRoute.view },
+                                 "", routeHashFor(initRoute)); } catch(e){}
+    if (initRoute.kind === "book") openBookByKey(initRoute.key, initRoute.ch, true);
+    else if (initRoute.view !== "home") go(initRoute.view, true);
+    else setViewMeta("home");
     greet();
     renderDashboard();
     renderDataSummary();
@@ -6891,11 +7034,27 @@ function librixCountUp(el, to, fmt){
         '<div id="askSources"></div>');
       var isBangla = /[\u0980-\u09FF]/.test(q) || normQn.banglish;
       var synthState = "pending", sourcesState = "pending", extHits = null;
+      var localHtmlState = "";
+      function askRetryBtn(){
+        return '<button type="button" class="btn" data-ask-retry style="margin-top:10px">আবার চেষ্টা করুন</button>';
+      }
       function maybeNoAnswer(){
-        if (seq !== askSeq || synthState !== "failed" || sourcesState !== "empty") return;
+        if (seq !== askSeq || synthState !== "failed") return;
         var host = $("askSynth");
-        if (host) host.innerHTML = '<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর খুঁজে পাইনি।</strong></p>' +
-          '<p class="muted">বিষয়ের মূল নাম বা পরিভাষা দিয়ে আরেকটু নির্দিষ্ট করে প্রশ্ন করুন।</p></div>';
+        if (!host) return;
+        if (localHtmlState){
+          /* Outside answer failed, but Librix notes answered below. */
+          host.innerHTML = '<div class="ask-ans ask-note"><p class="muted">' +
+            'সাজানো উত্তরটি এখন আনা যাচ্ছে না — নিচে Librix নোট থেকে পাওয়া উত্তর দেখানো হলো।</p>' +
+            askRetryBtn() + '</div>';
+          return;
+        }
+        if (sourcesState !== "empty") return;
+        host.innerHTML = '<div class="ask-ans"><p><strong>দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর এখন খুঁজে পাইনি।</strong></p>' +
+          '<p class="muted">' + (navigator.onLine === false
+            ? "আপনি অফলাইনে আছেন — ইন্টারনেট ফিরলে আবার চেষ্টা করুন, অথবা লাইব্রেরির বই থেকে পড়ুন।"
+            : "বিষয়ের মূল নাম বা পরিভাষা দিয়ে আরেকটু নির্দিষ্ট করে প্রশ্ন করুন।") + '</p>' +
+          askRetryBtn() + '</div>';
       }
       function showSynth(text){
         var host = $("askSynth");
@@ -6958,8 +7117,19 @@ function librixCountUp(el, to, fmt){
         if (!text){ synthState = "failed"; tryFallback(); return; }
         showSynth(text);
       });
+      /* Librix notes answer first: render it the moment it is ready,
+         without waiting for any outside service. */
+      var localPromise = Promise.resolve().then(function(){ return askLocal(qBn, tokens, coreCount); });
+      localPromise
+        .then(function(hit){
+          if (seq !== askSeq || !hit || (hit.kind !== "local" && hit.kind !== "local-error")) return;
+          localHtmlState = hit.html;
+          var sh = $("askSources");
+          if (sh && synthState !== "done") sh.innerHTML = localHtmlState;
+          if (synthState === "failed") maybeNoAnswer();
+        }).catch(function(){});
       var jobs = [
-        { name: "local", run: function(){ return askLocal(qBn, tokens, coreCount); } },
+        { name: "local", run: function(){ return localPromise; } },
         { name: "ref1", run: function(){
             var first = isBangla ? "bn" : "en", second = isBangla ? "en" : "bn";
             return askWiki(first, qBn, tokens, 12).then(function(hit){
@@ -6982,6 +7152,7 @@ function librixCountUp(el, to, fmt){
           if (r.hit.kind === "local" || r.hit.kind === "local-error") localHtml += r.hit.html;
           else extHits.push(r.hit); /* reference only — never rendered raw */
         });
+        localHtmlState = localHtml || localHtmlState;
         extHits.sort(function(a, b){ return (b.score || 0) - (a.score || 0); });
         var sourcesHost = $("askSources");
         if (sourcesHost){
@@ -7007,6 +7178,8 @@ function librixCountUp(el, to, fmt){
         askSearch($("askInput").value);
       });
       document.addEventListener("click", function(e){
+        var retry = e.target.closest("[data-ask-retry]");
+        if (retry){ askSearch($("askInput").value); return; }
         var ex = e.target.closest("[data-ask-example]");
         if (ex){ $("askInput").value = ex.getAttribute("data-ask-example"); askSearch(ex.getAttribute("data-ask-example")); return; }
         var why = e.target.closest("[data-why-wrong]");
@@ -7163,7 +7336,8 @@ function librixCountUp(el, to, fmt){
               ? "Librix-এ পড়ছি: \u201C" + bookTitle + "\u201D" + (topicText ? " — " + topicText : "") + "।\n"
               : "") +
               "অধ্যায়ভিত্তিক নোটসহ সম্পূর্ণ ফ্রি পড়তে পারবেন এখানে:",
-            url: SITE + "#library"
+            url: SITE + (card && card.getAttribute("data-book-key")
+              ? "#/book/" + card.getAttribute("data-book-key") : "#/library")
           };
         }
         if (kind === "quiz"){
@@ -7176,7 +7350,7 @@ function librixCountUp(el, to, fmt){
             title: "Librix কুইজ — আমার ফলাফল",
             text: "Librix কুইজে আমার ফলাফল: " + score + (percent ? " (" + percent + ")" : "") +
               "। আপনিও নিজের প্রস্তুতি যাচাই করে দেখুন — SSC থেকে BCS, সম্পূর্ণ ফ্রি।",
-            url: SITE + "#quiz"
+            url: SITE + "#/quiz"
           };
         }
         return {
