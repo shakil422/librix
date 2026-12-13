@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "6.2",
+      "softwareVersion": "6.3",
       "inLanguage": [
         "bn",
         "en"
@@ -127,8 +127,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://gc.zgo.at" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root{
         --bg:#F3F5FA; --surface:#FFFFFF; --surface-2:#EBEEF6; --ink:#131A2C; --muted:#5A6579;
@@ -525,6 +525,52 @@
         .view.active,.rise,.opt.correct,.opt.wrong,.explain.show,.notes-panel.open,.pulse{ animation:none !important; }
         .btn,.cat-chips button,.qa button,.subject,.tab,.book,.level-opt,.qbar i{ transition:none !important; }
       }
+
+      /* ---- v6.3: clear digits, quiz fixes, exam mode ---- */
+      body{ font-family:"Inter","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif; }
+      .shell{ padding-bottom:95px; }
+      @media (min-width:900px){ .shell{ padding-bottom:32px; } }
+      .brand-name,.footer-brand-txt b{ font-family:"Inter","Hind Siliguri",sans-serif;
+        font-weight:800; font-size:20px; letter-spacing:-.2px; }
+      .brand-sub{ font-size:11px; color:#94A3B8; }
+      .footer-brand-txt small{ font-size:11px; color:#94A3B8; }
+      @media (max-width:520px){ .brand-name{ font-size:20px; } .brand-sub{ font-size:11px; } }
+      .card.bcs-hero{ background:linear-gradient(135deg,#1E3A8A 0%,#312E81 100%); color:#EEF2FF; }
+      .qtext{ font-size:19px; font-weight:600; line-height:1.5; }
+      .opts{ gap:10px; }
+      .opt{ background:var(--surface); border:1px solid var(--line);
+        font-size:15px; padding:14px 16px; }
+      :root[data-theme="dark"] .opt{ background:#1E293B; border-color:#334155; }
+      .opt.correct{ background:rgba(16,185,129,.15); border-color:#10B981; }
+      .opt.wrong{ background:rgba(239,68,68,.15); border-color:#EF4444; }
+      .opt.correct .key{ background:#10B981; color:#fff; }
+      .opt.wrong .key{ background:#EF4444; color:#fff; }
+      .bcs-cat b,.subject b{ font-size:17px; font-weight:700; }
+      .bcs-cat span,.subject span{ font-size:13px; color:#94A3B8; }
+      .bcs-cat{ position:relative; padding-right:38px; }
+      .bcs-cat .cat-arr{ position:absolute; right:14px; top:50%; transform:translateY(-50%);
+        color:#94A3B8; font-size:20px; font-weight:700; }
+      .q-timer{ font-variant-numeric:tabular-nums; font-family:"Inter",sans-serif; }
+      .qbar{ height:6px; margin:2px 0 12px; }
+      .qbar i{ background:#2563EB; }
+      .q-finish{ border:1.5px solid #EF4444; color:#EF4444; background:transparent;
+        border-radius:999px; padding:4px 12px; min-height:2rem; font-size:.82rem;
+        font-weight:700; cursor:pointer; }
+      .q-tools{ display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+      .q-lang-pill{ margin-left:auto; border:1px solid var(--line); background:var(--surface-2);
+        color:var(--ink); border-radius:999px; padding:5px 13px; min-height:2.1rem;
+        font-size:.85rem; font-weight:700; cursor:pointer; }
+      .q-lang-pill:disabled{ opacity:.45; cursor:default; }
+      .q-save{ border:1px solid var(--line); background:var(--surface-2); color:var(--muted);
+        border-radius:999px; width:2.4rem; height:2.4rem; display:grid; place-items:center;
+        font-size:1.05rem; cursor:pointer; }
+      .q-save.on{ color:#F59E0B; border-color:#F59E0B; background:rgba(245,158,11,.14); }
+      #btnNextQ.skip{ background:transparent; border:1.5px solid var(--line);
+        color:var(--muted); box-shadow:none; }
+      #btnNextQ.ready{ background:#2563EB; border-color:#2563EB; color:#fff; }
+      body.exam-mode .appbar,body.exam-mode .tabbar{ display:none; }
+      body.exam-mode .shell{ padding-top:14px; }
+      body.exam-mode{ padding-bottom:24px; }
     </style>
   </head>
   <body>
@@ -586,7 +632,7 @@
         <div class="card" id="streakCard" style="margin-bottom:16px;padding:16px 18px">
           <div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between">
             <p style="font-weight:800" id="streakLine">দৈনিক স্ট্রিক: ০ দিন</p>
-            <p class="muted small" id="goalLine">আজকের ছোট লক্ষ্য: ১০টি প্রশ্নের উত্তর দিন</p>
+            <p class="muted small" id="goalLine">আজকের ছোট লক্ষ্য: 10টি প্রশ্নের উত্তর দিন</p>
           </div>
           <div class="qbar" style="margin-top:10px"><i id="goalBarFill" style="width:0%"></i></div>
         </div>
@@ -661,7 +707,7 @@
               </button>
               <button type="button" data-goto="quiz">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
-                <span>Enter the Quiz Arena<small id="qaQuizSub">3390টি প্রস্তুত প্রশ্ন + হাজারো generated · 36 subjects</small></span>
+                <span>Enter the Quiz Arena<small id="qaQuizSub">3390টি প্রস্তুত প্রশ্ন + হাজারো স্বয়ংক্রিয় প্রশ্ন · 36 subjects</small></span>
                 <span class="arr">→</span>
               </button>
               <button type="button" data-goto="ask">
@@ -789,11 +835,12 @@
             <h3 style="margin:18px 0 10px;font-size:1rem">Mode</h3>
             <div class="cat-chips" id="modeChips"></div>
             <div class="grid stats" style="margin-top:18px;grid-template-columns:repeat(3,1fr)">
-              <div><b class="num" id="qTotal" style="font-family:Inter,sans-serif;font-size:1.25rem;font-weight:800;display:block">3390</b><span class="muted small">প্রস্তুত প্রশ্ন (+ হাজারো generated)</span></div>
+              <div><b class="num" id="qTotal" style="font-family:Inter,sans-serif;font-size:1.25rem;font-weight:800;display:block">3390</b><span class="muted small">প্রস্তুত প্রশ্ন (+ হাজারো স্বয়ংক্রিয় প্রশ্ন)</span></div>
               <div><b class="num" id="qBest" style="font-family:Inter,sans-serif;font-size:1.25rem;font-weight:800;display:block">—</b><span class="muted small">Best score</span></div>
               <div><b class="num" id="qPlayed" style="font-family:Inter,sans-serif;font-size:1.25rem;font-weight:800;display:block">0</b><span class="muted small">Rounds played</span></div>
             </div>
-            <button type="button" class="btn primary" id="btnStartQuiz" style="margin-top:20px;width:100%">
+            <button type="button" class="btn" id="btnSavedQuiz" style="margin-top:20px;width:100%" hidden>★ সেভ করা প্রশ্ন দিয়ে রিভিশন কুইজ</button>
+            <button type="button" class="btn primary" id="btnStartQuiz" style="margin-top:12px;width:100%">
               Start quiz — 10 questions
             </button>
           </div>
@@ -847,18 +894,21 @@
           <div class="qmeta">
             <span class="badge ok" id="qCatBadge">Mixed</span>
             <span class="muted small">Question <span class="num" id="qNow">1</span> of <span class="num" id="qOf">10</span> · Score <span class="num" id="qScore">0</span> · Streak <span class="num" id="qStreak">0</span></span>
-            <span class="q-timer num" id="qTimer" hidden>00:00</span>
+            <span style="display:inline-flex;align-items:center;gap:8px">
+              <span class="q-timer num" id="qTimer" hidden>00:00</span>
+              <button type="button" class="q-finish" id="btnQuitQuiz" hidden>Finish</button>
+            </span>
           </div>
-          <div class="q-actions">
-            <button type="button" class="btn" id="btnLangToggle">বাংলা / English</button>
-            <button type="button" class="btn" id="btnQuitQuiz" hidden>Finish &amp; see result</button>
+          <div class="qbar" role="progressbar" aria-label="Quiz progress"><i id="qBarFill" style="width:10%"></i></div>
+          <div class="q-tools">
+            <button type="button" class="q-save" id="btnSaveQ" aria-label="প্রশ্ন সেভ করুন" aria-pressed="false" title="রিভিশনের জন্য সেভ করুন">☆</button>
+            <button type="button" class="q-lang-pill" id="btnLangToggle">বাংলা / English</button>
           </div>
-          <div class="qbar"><i id="qBarFill" style="width:10%"></i></div>
           <p class="qtext" id="qText"></p>
           <div class="opts" id="qOpts"></div>
           <div class="explain" id="qExplain"></div>
           <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <span class="badge" id="qGenBadge" hidden style="background:var(--accent-soft);color:var(--accent)">Generated প্রশ্ন · নোট থেকে স্বয়ংক্রিয়ভাবে তৈরি</span>
+            <span class="badge" id="qGenBadge" hidden style="background:var(--accent-soft);color:var(--accent)">স্বয়ংক্রিয় প্রশ্ন · নোট থেকে তৈরি</span>
             <button type="button" class="btn" id="btnReportQ" style="padding:7px 14px;min-height:2.4rem">⚑ এই প্রশ্নে ভুল আছে? Report</button>
           </div>
           <div id="reportPanel" hidden style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px">
@@ -874,7 +924,7 @@
               <button type="button" class="btn" id="btnReportCancel">Cancel</button>
             </div>
           </div>
-          <button type="button" class="btn primary" id="btnNextQ" style="margin-top:16px;width:100%" disabled>Next question</button>
+          <button type="button" class="btn primary skip" id="btnNextQ" style="margin-top:16px;width:100%">Skip / পরের প্রশ্ন</button>
         </div>
 
         <!-- Result -->
@@ -1061,7 +1111,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v6.2</p>
+          <p class="muted small">Version v6.3</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1093,7 +1143,7 @@
           <ul>
             <li><strong>Original notes.</strong> Librix study notes are written in our own words as chapter-wise summaries and explanations based on the relevant syllabus (NCTB for SSC/HSC, National University for Honours, Masters and Degree). They are not copied textbook text.</li>
             <li><strong>Reference books are credited.</strong> Where a library entry is based on a well-known reference book, the book card names that book's author as the source. Book titles and author names belong to their respective owners; naming them here is for identification and study reference only.</li>
-            <li><strong>Questions.</strong> Prepared questions are written for Librix and sample-checked; if you spot an error, please report it. “Generated” questions are built automatically from the dates and glossaries in our own notes, are labelled as generated during the quiz, and show their source note in the explanation. If any answer looks wrong, use the Report button on that question.</li>
+            <li><strong>Questions.</strong> Prepared questions are written for Librix and sample-checked; if you spot an error, please report it. “Generated” questions are built automatically from the dates and glossaries in our own notes, are labelled as auto-made during the quiz, and show their source note in the explanation. If any answer looks wrong, use the Report button on that question.</li>
             <li><strong>Corrections &amp; takedown.</strong> If you are a rights holder and believe any content should be corrected or removed, email <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a> with the book or question title and we will review it promptly.</li>
           </ul>
         </div>
@@ -1246,7 +1296,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p class="footer-ver">Librix <strong>v6.2</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v6.3</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1824,12 +1874,16 @@
       retryQ: [],           // question texts missed recently, re-served sooner
       srs: {},              // hash -> {q,cat,due,iv,ease,lapses,reps,last}
       flash: { prog:{} },   // cardId -> {s:"k"|"u",last}
+      savedQ: [],           // starred quiz questions for revision
       activity: { lastDay:"", streak:0, todayDay:"", todayCount:0 },
       prefs: { theme:"auto", sound:false }   // theme: auto|light|dark|sepia
     };
 
     function todayIdx(){ return (new Date().getDay() + 6) % 7; } // Mon=0
-    function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    /* One digit rule everywhere: English digits (Inter) — Bengali
+       digits render faint/unclear on phones, incl. inside books. */
+    function clearDigits(s){ return String(s).replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); }); }
+    function esc(s){ return clearDigits(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
     function toast(msg){
       var t = $("toast"); t.textContent = msg; t.classList.add("show");
       clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
@@ -1936,6 +1990,11 @@
        Back button returns to the previous screen instead of leaving
        the app — essential once installed on the home screen. */
     var currentView = "home";
+    function setExamMode(){
+      var on = !!(typeof quiz !== "undefined" && quiz && quiz.deadline && !quiz.finished &&
+                  currentView === "quiz" && !$("quizPlay").hidden);
+      document.body.classList.toggle("exam-mode", on);
+    }
     function go(view, fromHistory){
       if (!document.getElementById("view-" + view)) view = "home";
       var views = document.querySelectorAll(".view");
@@ -1979,6 +2038,7 @@
         try { history.replaceState({ view: view }, "", "#" + view); } catch(e){}
       }
       currentView = view;
+      setExamMode();
     }
     function isChapterAnchor(h){ return /^nb\d+-c\d+$/.test(h || ""); }
     window.addEventListener("popstate", function(e){
@@ -2052,7 +2112,7 @@
       $("statAvg").textContent = state.scores.length ? Math.round(state.scores.reduce(function(a,b){return a+b;},0)/state.scores.length) + "%" : "—";
       /* Home shows only the six level menus — subjects live inside
          their level (Library / Quiz), never scattered on Home. */
-      $("qaQuizSub").textContent = bankTotal + "টি প্রস্তুত প্রশ্ন + হাজারো generated · SSC · HSC · Honours · Masters · Degree · BCS";
+      $("qaQuizSub").textContent = bankTotal + "টি প্রস্তুত প্রশ্ন + হাজারো স্বয়ংক্রিয় প্রশ্ন · SSC · HSC · Honours · Masters · Degree · BCS";
       var libSub = $("qaLibSub");
       if (libSub) libSub.textContent = LX_BOOK_COUNTS.total + " books with chapter-wise in-depth notes — অধ্যায়ভিত্তিক গভীর নোট, স্তর বেছে ঢুকুন";
       renderStreakCard();
@@ -2082,7 +2142,7 @@
       var y = new Date(); y.setDate(y.getDate() - 1);
       return (act.lastDay === dayKey() || act.lastDay === dayKey(y)) ? (act.streak || 0) : 0;
     }
-    function bnNumHome(x){ return String(x).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+    function bnNumHome(x){ return String(x); }
     function renderStreakCard(){
       var line = $("streakLine"); if (!line) return;
       var act = state.activity || {};
@@ -2098,7 +2158,7 @@
       var lr = state.lastRead;
       if (!lr || !lr.title){ card.hidden = true; return; }
       card.hidden = false;
-      $("resumeText").textContent = lr.title + (lr.chTitle ? " · " + lr.chTitle : (lr.ch ? " · অধ্যায় " + bnNumHome(lr.ch + 1) : ""));
+       $("resumeText").textContent = clearDigits(lr.title) + (lr.chTitle ? " · " + lr.chTitle : (lr.ch ? " · অধ্যায় " + bnNumHome(lr.ch + 1) : ""));
     }
 
     /* ---- Quiet guidance ----
@@ -2197,7 +2257,7 @@
       /* 4. Brand-new student: one gentle starting step. */
       if (!items.length && state.quizzes === 0 && !state.lastRead){
         items.push('<div class="weak-row"><div class="wr-txt"><b>এখান থেকে শুরু করো</b>' +
-          '<p class="muted small">প্রথমে নিজের স্তর বেছে একটি বই খুলুন, অথবা ১০টি প্রশ্নের ছোট কুইজে নিজেকে যাচাই করুন।</p></div>' +
+          '<p class="muted small">প্রথমে নিজের স্তর বেছে একটি বই খুলুন, অথবা 10টি প্রশ্নের ছোট কুইজে নিজেকে যাচাই করুন।</p></div>' +
           '<button type="button" class="btn primary" data-today-quiz="1">কুইজ শুরু</button></div>');
       }
       card.hidden = !items.length;
@@ -2388,7 +2448,7 @@
                                            flashSession.chapter >= 0 ? flashSession.chapter : null);
       flashSession.idx = 0; flashSession.flipped = false;
       flashSession.known = 0; flashSession.unknown = 0;
-      $("flashTitle").textContent = b.t;
+      $("flashTitle").textContent = clearDigits(b.t);
       renderFlashCard();
     }
     function renderFlashCard(){
@@ -2408,9 +2468,9 @@
         return;
       }
       $("flashKindFront").textContent = card.kind;
-      $("flashFront").textContent = card.front;
+      $("flashFront").textContent = clearDigits(card.front);
       $("flashKindBack").textContent = card.kind + " · উত্তর";
-      $("flashBack").textContent = card.back;
+      $("flashBack").textContent = clearDigits(card.back);
       $("flashCard").classList.toggle("flipped", !!flashSession.flipped);
       $("flashProgress").textContent = "কার্ড " + bnNum(flashSession.idx + 1) + " / " + bnNum(cards.length) +
         " · জানি " + bnNum(flashSession.known) + " · জানি না " + bnNum(flashSession.unknown);
@@ -2575,7 +2635,7 @@
       var out = { state:{ goal:60, quizMinutes:0, quizzes:0, scores:[], best:null, bestStreak:0,
                     subjectQuiz:{}, week:[0,0,0,0,0,0,0], weekStart:weekStartKey(), notes:[],
                     topicQuiz:{}, readerFont:100, bookmarks:[], lastRead:null,
-                    rev:{}, retryQ:[], srs:{}, flash:{ prog:{} },
+                    rev:{}, retryQ:[], srs:{}, flash:{ prog:{} }, savedQ:[],
                     activity:{ lastDay:"", streak:0, todayDay:"", todayCount:0 },
                      prefs:{ theme:"auto", sound:false } },
                   userQuestions:[], reports:[], seen:null,
@@ -2666,6 +2726,17 @@
             last:/^\d{4}-\d{2}-\d{2}$/.test(strCap(r.last, 12)) ? strCap(r.last, 12) : "" };
         });
       }
+      if (Array.isArray(st.savedQ)){
+        st.savedQ.slice(0, 300).forEach(function(q){
+          if (!q || typeof q !== "object" || !Array.isArray(q.opts) || q.opts.length !== 4) return;
+          var opts = q.opts.map(function(o){ return strCap(o, 300).trim(); });
+          var text = strCap(q.q, 600).trim();
+          var a = parseInt(q.a, 10);
+          if (!text || opts.some(function(o){ return !o; }) || !(a >= 0 && a <= 3)) return;
+          out.state.savedQ.push({ cat:strCap(q.cat, 80).trim() || "Mixed", sub:strCap(q.sub, 80),
+            q:text, opts:opts, a:a, ex:strCap(q.ex, 600), gen:!!q.gen, when:strCap(q.when, 40) });
+        });
+      }
       if (st.activity && typeof st.activity === "object" && !Array.isArray(st.activity)){
         out.state.activity = { lastDay:strCap(st.activity.lastDay, 12),
           streak:numCap(st.activity.streak, 100000),
@@ -2722,6 +2793,7 @@
       state.retryQ = norm.state.retryQ || [];
       state.srs = norm.state.srs || {};
       state.flash = norm.state.flash || { prog:{} };
+      state.savedQ = norm.state.savedQ || [];
       srsMigrateRetry();
       state.activity = norm.state.activity || { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.prefs = norm.state.prefs || { theme:"auto", sound:false };
@@ -2746,7 +2818,7 @@
                        subjectQuiz:state.subjectQuiz, week:state.week, weekStart:state.weekStart,
                        notes:state.notes, topicQuiz:state.topicQuiz, readerFont:state.readerFont,
                        bookmarks:state.bookmarks, lastRead:state.lastRead, rev:state.rev,
-                       retryQ:state.retryQ, srs:state.srs, flash:state.flash,
+                       retryQ:state.retryQ, srs:state.srs, flash:state.flash, savedQ:state.savedQ,
                        activity:state.activity, prefs:state.prefs },
                userQuestions:userQuestions, reports:savedReports,
                seen:(typeof seenIds !== "undefined" && Array.isArray(seenIds)) ? seenIds.slice(-2000) : [],
@@ -3120,7 +3192,7 @@
       for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
       return a;
     }
-    function bnDigits(s){ return String(s).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+    function bnDigits(s){ return String(s); }
 
     /* ---- Seen-question memory across visits ---- */
     var SEEN_KEY = "librix_quiz_seen_v1";
@@ -3696,7 +3768,7 @@
           ans = Math.round(base*(100+up)*(100-down)/10000);
           q = bnDigits(base) + " টাকার পণ্যের দাম প্রথমে " + bnDigits(up) + "% বাড়িয়ে পরে বর্ধিত দামের ওপর " + bnDigits(down) + "% ছাড় দেওয়া হলো। চূড়ান্ত দাম কত?";
           q2 = "Price " + base + " taka, raised " + up + "% then discounted " + down + "%. Final price:";
-          ex = bnDigits(base) + "×" + bnDigits(100+up) + "/১০০×" + bnDigits(100-down) + "/১০০ = " + bnDigits(ans) + " টাকা।";
+          ex = bnDigits(base) + "×" + bnDigits(100+up) + "/100×" + bnDigits(100-down) + "/100 = " + bnDigits(ans) + " টাকা।";
           unit = " টাকা";
         } else if (kind === 1){ /* work: together then one leaves */
           var a = pick([12,15,18,20,24,30,36,40,45,60]), b = pick([12,15,18,20,24,30,36,40,45,60]);
@@ -3707,7 +3779,7 @@
           ans = Math.round((1-done)*b*10)/10;
           q = "A একটি কাজ " + bnDigits(a) + " দিনে ও B " + bnDigits(b) + " দিনে করতে পারে। দুজনে একসঙ্গে " + bnDigits(together) + " দিন কাজ করার পর A চলে গেলে বাকি কাজ B একা কত দিনে শেষ করবে?";
           q2 = "A in " + a + " days, B in " + b + " days. After " + together + " days together A leaves; B alone needs:";
-          ex = "একসঙ্গে করা অংশ = " + bnDigits(together) + "×(১/" + bnDigits(a) + "+১/" + bnDigits(b) + "); বাকি অংশ B-এর হারে ভাগ করলে " + bnDigits(ans) + " দিন।";
+          ex = "একসঙ্গে করা অংশ = " + bnDigits(together) + "×(1/" + bnDigits(a) + "+1/" + bnDigits(b) + "); বাকি অংশ B-এর হারে ভাগ করলে " + bnDigits(ans) + " দিন।";
           unit = " দিন";
         } else if (kind === 2){ /* average speed with stoppage */
           var v1 = ri(4,16)*5, v2 = ri(4,16)*5; if (v1 === v2) continue;
@@ -3721,9 +3793,9 @@
         } else if (kind === 3){ /* CI vs SI difference */
           var p = ri(4,40)*1000, r = ri(4,15);
           ans = Math.round(p*(Math.pow(1+r/100,3)-1) - p*r*3/100);
-          q = bnDigits(p) + " টাকার ওপর বার্ষিক " + bnDigits(r) + "% হারে ৩ বছরে চক্রবৃদ্ধি সুদ ও সরল সুদের পার্থক্য কত?";
+          q = bnDigits(p) + " টাকার ওপর বার্ষিক " + bnDigits(r) + "% হারে 3 বছরে চক্রবৃদ্ধি সুদ ও সরল সুদের পার্থক্য কত?";
           q2 = "Difference between compound and simple interest on " + p + " at " + r + "% for 3 years:";
-          ex = "চক্রবৃদ্ধি সুদ − সরল সুদ = " + bnDigits(p) + "[(১+" + bnDigits(r) + "/১০০)³−১−৩×" + bnDigits(r) + "/১০০] = " + bnDigits(ans) + " টাকা।";
+          ex = "চক্রবৃদ্ধি সুদ − সরল সুদ = " + bnDigits(p) + "[(1+" + bnDigits(r) + "/100)³−১−৩×" + bnDigits(r) + "/100] = " + bnDigits(ans) + " টাকা।";
           unit = " টাকা";
         } else if (kind === 4){ /* quadratic-difference sequence */
           var s = ri(2,30), d0 = ri(2,12), inc = ri(2,6);
@@ -3762,9 +3834,9 @@
           var side = ri(4,25), rad = ri(2,14);
           ans = Math.round((side*side - 3.1416*rad*rad)*10)/10;
           if (ans <= 0) continue;
-          q = bnDigits(side) + " সেমি বাহুবিশিষ্ট বর্গক্ষেত্রের ভিতর থেকে " + bnDigits(rad) + " সেমি ব্যাসার্ধের বৃত্ত কেটে নিলে অবশিষ্ট ক্ষেত্রফল কত বর্গসেমি? (π=৩.১৪১৬)";
+          q = bnDigits(side) + " সেমি বাহুবিশিষ্ট বর্গক্ষেত্রের ভিতর থেকে " + bnDigits(rad) + " সেমি ব্যাসার্ধের বৃত্ত কেটে নিলে অবশিষ্ট ক্ষেত্রফল কত বর্গসেমি? (π=3.1416)";
           q2 = "Square side " + side + " cm minus circle radius " + rad + " cm. Remaining area (cm²):";
-          ex = bnDigits(side*side) + " − ৩.১৪১৬×" + bnDigits(rad*rad) + " = " + bnDigits(ans) + " বর্গসেমি।";
+          ex = bnDigits(side*side) + " − 3.1416×" + bnDigits(rad*rad) + " = " + bnDigits(ans) + " বর্গসেমি।";
           unit = " বর্গসেমি";
         } else if (kind === 9){ /* ages ratio past/future */
           var sonNow = ri(6,18), mult = ri(2,4), yrs = pick([5,8,10,12,15]);
@@ -3778,7 +3850,7 @@
           ans = Math.round(cost*(100+mark)*(100-disc)/10000 - cost);
           q = bnDigits(cost) + " টাকায় কেনা পণ্যের গায়ের দাম ক্রয়মূল্যের ওপর " + bnDigits(mark) + "% বাড়িয়ে লেখা হলো, তারপর গায়ের দামে " + bnDigits(disc) + "% ছাড়ে বিক্রি হলো। লাভ/ক্ষতি কত টাকা? (ধনাত্মক = লাভ)";
           q2 = "Cost " + cost + ", marked up " + mark + "%, then " + disc + "% discount. Profit (taka):";
-          ex = "বিক্রয়মূল্য = " + bnDigits(cost) + "×" + bnDigits(100+mark) + "/১০০×" + bnDigits(100-disc) + "/১০০; লাভ = " + bnDigits(ans) + " টাকা।";
+          ex = "বিক্রয়মূল্য = " + bnDigits(cost) + "×" + bnDigits(100+mark) + "/100×" + bnDigits(100-disc) + "/100; লাভ = " + bnDigits(ans) + " টাকা।";
           unit = " টাকা";
         } else if (kind === 11){ /* weighted average replacement */
           var n = ri(8,30), avg = ri(40,85), outV = ri(20,60), inV = ri(70,99);
@@ -3798,7 +3870,7 @@
           ans = fact(men)*fact(women)*2;
           q = bnDigits(men) + " জন পুরুষ ও " + bnDigits(women) + " জন মহিলা একটি সারিতে এমনভাবে বসবেন যাতে সব পুরুষ একসঙ্গে ও সব মহিলা একসঙ্গে থাকেন। কতভাবে বসা যায়?";
           q2 = men + " men and " + women + " women in a row, each group together. Arrangements:";
-          ex = "দুটি দলকে দুটি একক ধরলে ২! × " + bnDigits(men) + "! × " + bnDigits(women) + "! = " + bnDigits(ans) + "।";
+          ex = "দুটি দলকে দুটি একক ধরলে 2! × " + bnDigits(men) + "! × " + bnDigits(women) + "! = " + bnDigits(ans) + "।";
         } else if (kind === 14){ /* logarithm chain */
           var b1 = pick([2,3,5]), e1 = ri(3,7), b2 = pick([2,3,5]), e2 = ri(2,6);
           if (b1 === b2) continue;
@@ -3813,7 +3885,7 @@
           sub = "মানসিক দক্ষতা";
           q = "ঘড়িতে " + bnDigits(hh) + "টা " + bnDigits(mm) + " মিনিটে ঘণ্টা ও মিনিটের কাঁটার মধ্যবর্তী ছোট কোণ কত ডিগ্রি?";
           q2 = "Smaller angle between clock hands at " + hh + ":" + (mm<10?"0":"") + mm + " (degrees):";
-          ex = "|৩০×" + bnDigits(hh) + " − ৫.৫×" + bnDigits(mm) + "| থেকে ছোট কোণ = " + bnDigits(ans) + "°।";
+          ex = "|30×" + bnDigits(hh) + " − 5.5×" + bnDigits(mm) + "| থেকে ছোট কোণ = " + bnDigits(ans) + "°।";
           unit = "°";
         } else if (kind === 16){ /* coding shift */
           var word = pick(["LIBRIX","DHAKA","BANGLA","SCHOOL","MARKET","GARDEN","RIVER","DOCTOR","TEACHER","STUDENT"]);
@@ -3822,7 +3894,7 @@
             return String.fromCharCode((ch.charCodeAt(0)-65+shift)%26+65);
           }).join("");
           sub = "মানসিক দক্ষতা";
-          q = "একটি কোডে প্রতিটি অক্ষরকে বর্ণমালায় " + bnDigits(shift) + " ধাপ এগিয়ে লেখা হয়। ‘" + word + "’ শব্দটির কোডে অক্ষরগুলোর অবস্থান-সংখ্যার (A=১) যোগফল কত?";
+          q = "একটি কোডে প্রতিটি অক্ষরকে বর্ণমালায় " + bnDigits(shift) + " ধাপ এগিয়ে লেখা হয়। ‘" + word + "’ শব্দটির কোডে অক্ষরগুলোর অবস্থান-সংখ্যার (A=1) যোগফল কত?";
           q2 = "Each letter shifted " + shift + " places. Sum of letter positions (A=1) in the code of " + word + ":";
           ans = coded.split("").reduce(function(s,ch){ return s + ch.charCodeAt(0)-64; }, 0);
           ex = "কোডটি ‘" + coded + "’; অবস্থান-সংখ্যার যোগফল " + bnDigits(ans) + "।";
@@ -3849,7 +3921,7 @@
           ans = Math.round(1/(1/fill - 1/leak)*10)/10;
           q = "একটি পাইপ " + bnDigits(fill) + " ঘণ্টায় ট্যাংক ভরে, কিন্তু ছিদ্র দিয়ে " + bnDigits(leak) + " ঘণ্টায় ট্যাংক খালি হয়। দুটোই খোলা থাকলে খালি ট্যাংক ভরতে কত ঘণ্টা লাগবে?";
           q2 = "Pipe fills in " + fill + " h, leak empties in " + leak + " h. Together, fill time (h):";
-          ex = "নিট হার = ১/" + bnDigits(fill) + " − ১/" + bnDigits(leak) + "; সময় = " + bnDigits(ans) + " ঘণ্টা।";
+          ex = "নিট হার = 1/" + bnDigits(fill) + " − 1/" + bnDigits(leak) + "; সময় = " + bnDigits(ans) + " ঘণ্টা।";
           unit = " ঘণ্টা";
         }
         if (seenQ[q]) continue;
@@ -4008,6 +4080,9 @@
       });
       var dn = {1:"সহজ (Easy)", 2:"মাঝারি (Medium)", 3:"কঠিন (Hard)", 4:"Extreme"}[quizDifficulty] || "কঠিন (Hard)";
       $("btnStartQuiz").textContent = (quizMode === "unlimited" ? "Start Unlimited quiz" : "Start quiz — 10 questions") + " · " + quizSelLabel + " · " + dn;
+      var sb2 = $("btnSavedQuiz");
+      if (sb2){ var sn = (state.savedQ || []).length; sb2.hidden = !sn;
+        sb2.textContent = "★ সেভ করা প্রশ্ন দিয়ে রিভিশন কুইজ (" + sn + "টি)"; }
       $("qTotal").textContent = LX_META.qbTotal + userQuestions.length;
       $("qBest").textContent = state.best === null ? "—" : state.best + "%";
       $("qPlayed").textContent = state.quizzes;
@@ -4016,6 +4091,13 @@
       $("quizSetup").hidden = which !== "setup";
       $("quizPlay").hidden = which !== "play";
       $("quizResult").hidden = which !== "result";
+      if (which !== "play") document.body.classList.remove("exam-mode");
+      var sb = $("btnSavedQuiz");
+      if (sb){
+        var n = (state.savedQ || []).length;
+        sb.hidden = !n;
+        sb.textContent = "★ সেভ করা প্রশ্ন দিয়ে রিভিশন কুইজ (" + n + "টি)";
+      }
     }
     var lastRoundTexts = {};   // texts served in the previous round (in-session)
     var QUIZ_FAMILIES = [
@@ -4181,6 +4263,13 @@
     var quizLoading = false;
     function startQuiz(opts){
       if (quizLoading) return;
+      if (opts && opts.saved){
+        if (!(state.savedQ || []).length){ toast("এখনো কোনো প্রশ্ন সেভ করা নেই — কুইজে ☆ চাপলেই সেভ হবে।"); return; }
+        quizMode = "classic"; quizCount = state.savedQ.length;
+        lastQuizOpts = { saved:true };
+        dealQuiz({ saved:true });
+        return;
+      }
       if (!opts || opts.type) opts = {};
       if (opts.category){
         quizCategory = opts.category;
@@ -4227,7 +4316,7 @@
         });
     }
     function dealQuiz(opts){
-      var deck = buildQuizDeck();
+      var deck = opts.saved ? shuffle((state.savedQ || []).slice()) : buildQuizDeck();
       if (!deck.length){ toast("No questions in the bank yet — add one below."); return; }
       quiz = { mode: quizMode, cycle: deck, cycleLen: deck.length, list: [], idx: 0, score: 0, wrong: 0, negative: !!opts.negative, answers: [], startedAt: Date.now(), locked: false, streak: 0, bestStreak: 0, showAlt: false, dispQ: "", dispOpts: [], order: null, orderIdx: -1, dispA: 0,
                deadline: opts.timedSec ? Date.now() + opts.timedSec*1000 : 0, timerInt: null };
@@ -4237,13 +4326,14 @@
       showQuizPanel("play");
       renderQuestion();
       startQuizTimer();
+      setExamMode();
     }
 
     /* ---- BCS section ---- */
     var BCS_META = [
       { cat:"BCS · বাংলা ভাষা ও সাহিত্য", desc:"ব্যাকরণ ও সাহিত্যের সূক্ষ্ম, ঘাম-ঝরানো প্রশ্ন", icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>' },
       { cat:"BCS · English", desc:"Advanced vocabulary, grammar traps & literature", icon:'<path d="M4 20 14.5 4.5a2.1 2.1 0 0 1 3 3L7 23l-4 1 1-4Z" transform="translate(0,-1) scale(.92)"/>' },
-      { cat:"BCS · গাণিতিক যুক্তি", desc:"বহু ধাপের গণিত — সঙ্গে generated অঙ্ক", icon:'<path d="M18 5H7l6 7-6 7h11"/>' },
+      { cat:"BCS · গাণিতিক যুক্তি", desc:"বহু ধাপের গণিত — সঙ্গে স্বয়ংক্রিয় অঙ্ক", icon:'<path d="M18 5H7l6 7-6 7h11"/>' },
       { cat:"BCS · বাংলাদেশ বিষয়াবলি", desc:"সংবিধান, মুক্তিযুদ্ধ ও গভীর সাধারণ জ্ঞান", icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>' },
       { cat:"BCS · আন্তর্জাতিক বিষয়াবলি", desc:"আন্তর্জাতিক সংস্থা, ইতিহাস ও ভূগোল", icon:'<circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/>' },
       { cat:"BCS · বিজ্ঞান ও প্রযুক্তি", desc:"বিজ্ঞান ও প্রযুক্তির গভীর প্রশ্ন", icon:'<path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/>' }
@@ -4268,7 +4358,8 @@
         b.type = "button"; b.className = "bcs-cat";
         b.innerHTML = '<span class="bcs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + m.icon + '</svg></span>' +
           '<b>' + esc(m.cat.replace("BCS · ", "")) + '</b><span>' + esc(m.desc) + '</span><br>' +
-          '<span class="num">' + st[0] + ' প্রশ্ন</span> <span class="bcs-extreme">Extreme ' + extreme + 'টি</span>';
+          '<span class="num">' + st[0] + ' প্রশ্ন</span> <span class="bcs-extreme">Extreme ' + extreme + 'টি</span>' +
+          '<span class="cat-arr" aria-hidden="true">→</span>';
         b.addEventListener("click", function(){
           startQuiz({ category: m.cat, mode: "unlimited", difficulty: bcsDifficulty });
         });
@@ -4309,7 +4400,7 @@
       $("qScore").textContent = quiz.negative ? (quiz.score - quiz.wrong * 0.5) : quiz.score;
       $("qStreak").textContent = quiz.streak;
       $("qBarFill").style.width = quizBarPct(false);
-      $("qText").textContent = quiz.dispQ;
+      $("qText").textContent = clearDigits(quiz.dispQ);
       $("qExplain").className = "explain"; $("qExplain").innerHTML = "";
       var lt = $("btnLangToggle");
       if (item.q2){
@@ -4320,8 +4411,10 @@
         lt.textContent = "বাংলা / English";
       }
       $("btnQuitQuiz").hidden = !(quiz.mode === "unlimited" || quiz.deadline);
-      var next = $("btnNextQ"); next.disabled = true;
-      next.textContent = quiz.mode !== "unlimited" && quiz.idx === quiz.list.length - 1 ? "See my result" : "Next question";
+      var next = $("btnNextQ"); next.disabled = false;
+      next.className = "btn primary skip";
+      next.textContent = "Skip / পরের প্রশ্ন";
+      updateSaveBtn();
       var box = $("qOpts"); box.innerHTML = "";
       var keys = ["A","B","C","D"];
       quiz.dispOpts.forEach(function(opt, i){
@@ -4369,13 +4462,16 @@
       ex.innerHTML = "<b>" + (correct ? "Correct. " : "Not quite. ") + "</b>" +
         (item.ex ? "<b>ব্যাখ্যা:</b> " + esc(item.ex)
                  : "এই প্রশ্নের ব্যাখ্যা এখনো যোগ হয়নি — নিচের Report বাটনে জানালে যোগ করে দেব।") +
-        (quiz.negative && !correct ? " <b>(নেগেটিভ মার্কিং: −০.৫)</b>" : "") +
+        (quiz.negative && !correct ? " <b>(নেগেটিভ মার্কিং: −0.5)</b>" : "") +
         (!correct ? '<br><button type="button" class="btn lx-why-btn" data-why-wrong>কেন ভুল হলো বুঝিয়ে দাও</button>' +
                      '<div class="lx-explain" data-why-out hidden></div>' : "");
       ex.classList.add("show");
       $("btnLangToggle").disabled = true; /* no silent dead tap after answering */
       var nextBtn = $("btnNextQ");
       nextBtn.disabled = false;
+      nextBtn.className = "btn primary ready";
+      nextBtn.textContent = quiz.mode !== "unlimited" && quiz.idx === quiz.list.length - 1
+        ? "See my result →" : "Next question →";
       /* The explanation pushes Next below the bottom nav on phones —
          nudge just enough that it is tappable without scrolling. */
       var r = nextBtn.getBoundingClientRect();
@@ -4387,6 +4483,7 @@
       if (!quiz || quiz.finished) return; /* never count one round twice */
       quiz.finished = true;
       stopQuizTimer();
+      document.body.classList.remove("exam-mode");
       var total = quiz.answers.length;
       if (!total){ quiz.finished = false; showQuizPanel("setup"); return; }
       lastRoundTexts = {};
@@ -4427,9 +4524,9 @@
       quiz.answers.forEach(function(an, n){
         var d = document.createElement("div");
         d.className = "review-item";
-        d.innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><b>'+(n+1)+'. '+esc(an.q)+'</b><span class="badge '+(an.ok?"ok":"no")+'">'+(an.ok?"Correct":"Wrong")+'</span></div>' +
+        d.innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><b>'+(n+1)+'. '+esc(an.q)+'</b><span class="badge '+(an.ok?"ok":"no")+'">'+(an.skipped?"Skipped":an.ok?"Correct":"Wrong")+'</span></div>' +
           '<p class="small" style="margin-top:6px">Your answer: '+esc(an.chosen)+(an.ok ? "" : '<br>Correct answer: <b>'+esc(an.correctAns)+'</b>')+'</p>' +
-          '<p class="muted small">'+esc(an.cat)+(an.gen ? " · Generated প্রশ্ন" : "")+'</p>' +
+          '<p class="muted small">'+esc(an.cat)+(an.gen ? " · স্বয়ংক্রিয় প্রশ্ন" : "")+'</p>' +
           (an.ex ? '<p class="small" style="margin-top:6px"><b>ব্যাখ্যা:</b> '+esc(an.ex)+'</p>' : "") +
           '<button type="button" class="btn" data-report-idx="'+n+'" style="padding:6px 12px;min-height:2.2rem;margin-top:8px">⚑ Report this question</button>';
         rl.appendChild(d);
@@ -4438,6 +4535,42 @@
       flushSeen();
       renderCatChips(); renderDashboard(); greet();
     }
+    function isSavedQ(item){
+      return (state.savedQ || []).some(function(x){ return x.q === item.q; });
+    }
+    function updateSaveBtn(){
+      var b = $("btnSaveQ"); if (!b || !quiz) return;
+      var on = isSavedQ(quiz.list[quiz.idx]);
+      b.textContent = on ? "★" : "☆";
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "সেভ করা প্রশ্ন সরান" : "প্রশ্ন সেভ করুন");
+    }
+    $("btnSaveQ").addEventListener("click", function(){
+      if (!quiz) return;
+      var item = quiz.list[quiz.idx];
+      state.savedQ = state.savedQ || [];
+      var at = -1;
+      state.savedQ.forEach(function(x, i){ if (x.q === item.q) at = i; });
+      if (at !== -1){
+        state.savedQ.splice(at, 1);
+        toast("সেভ করা প্রশ্ন থেকে সরানো হলো।");
+      } else {
+        state.savedQ.unshift({ cat:item.cat || "Mixed", sub:item.sub || "", q:item.q,
+          opts:(item.opts || []).slice(0, 4), a:item.a, ex:item.ex || "",
+          gen:!!item.gen, when:reportWhen() });
+        state.savedQ = state.savedQ.slice(0, 300);
+        /* Saved questions also join today's revision queue. */
+        var store = srsStore(), k = srsHash(item.q);
+        if (!store[k]) store[k] = { q:String(item.q).slice(0, 600), cat:item.cat || "",
+          due:dayKey(), iv:0, ease:2.5, lapses:0, reps:0, last:"" };
+        else if (store[k].due > dayKey()) store[k].due = dayKey();
+        toast("প্রশ্ন সেভ হলো — রিভিশনে পাবেন।");
+      }
+      scheduleSave();
+      updateSaveBtn();
+    });
+    $("btnSavedQuiz").addEventListener("click", function(){ startQuiz({ saved:true }); });
     $("btnStartQuiz").addEventListener("click", startQuiz);
     $("btnLangToggle").addEventListener("click", function(){
       if (!quiz || quiz.locked) return;
@@ -4449,10 +4582,17 @@
     $("btnQuitQuiz").addEventListener("click", function(){
       if (!quiz) return;
       if (quiz.answers.length) finishQuiz();
-      else { stopQuizTimer(); quiz = null; showQuizPanel("setup"); }
+      else { stopQuizTimer(); quiz = null; document.body.classList.remove("exam-mode"); showQuizPanel("setup"); }
     });
     $("btnNextQ").addEventListener("click", function(){
       if (!quiz) return;
+      if (!quiz.locked){
+        /* Skip: recorded as unanswered — no negative marking. */
+        var it = quiz.list[quiz.idx];
+        quiz.answers.push({ q: quiz.dispQ, bq: it.q, cat: it.cat,
+          chosen: "— (উত্তর দেননি)", correctAns: quiz.dispOpts[quiz.dispA],
+          ok: false, skipped: true, gen: !!it.gen, ex: it.ex || "" });
+      }
       if (quiz.idx < quiz.list.length - 1){ quiz.idx++; renderQuestion(); }
       else if (quiz.mode === "unlimited"){ extendQuizCycle(); quiz.idx++; renderQuestion(); }
       else { finishQuiz(); return; }
@@ -4679,7 +4819,7 @@ function levelBn(lv){
   return lv;
 }
 (function(){
-  function bn(x){ return String(x).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+  function bn(x){ return String(x); }
   var counts = LX_BOOK_COUNTS;
   document.querySelectorAll("[data-level-count]").forEach(function(el){
     var lv = el.getAttribute("data-level-count");
@@ -4788,7 +4928,7 @@ function librixCountUp(el, to, fmt){
 
     /* ---------------- Library rendering ---------------- */
     var notesSeq = 0;
-    function bnNum(x){ return String(x).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+    function bnNum(x){ return String(x); }
     function readMins(n){
       var total = 0;
       function add(s){ if (s) total += String(s).length; }
@@ -4867,7 +5007,7 @@ function librixCountUp(el, to, fmt){
       el.innerHTML = '<p class="lx-loading">ব্যাখ্যা সাজানো হচ্ছে…</p>';
       lxCompose(prompt).then(function(text){
         if (!document.body.contains(el)) return;
-        el.innerHTML = text ? lxRichHTML(text)
+        el.innerHTML = text ? lxRichHTML(askScrubIdentity(text, ""))
           : '<p class="muted">এখন ব্যাখ্যা আনা যাচ্ছে না — একটু পরে আবার চেষ্টা করুন।</p>';
       });
     }
@@ -5997,7 +6137,7 @@ function librixCountUp(el, to, fmt){
       state.notes = []; state.editingNote = null;
       state.topicQuiz = {}; state.readerFont = 100; state.bookmarks = [];
       state.lastRead = null;
-      state.rev = {}; state.retryQ = []; state.srs = {}; state.flash = { prog:{} };
+      state.rev = {}; state.retryQ = []; state.srs = {}; state.flash = { prog:{} }; state.savedQ = [];
       state.activity = { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.prefs = { theme:"auto", sound:false }; applyPrefs();
       userQuestions = []; savedReports = []; deckBankCache = {};
@@ -6512,12 +6652,12 @@ function librixCountUp(el, to, fmt){
         .replace(/\[[^\]]*\]/g, " ")
         .replace(/\([^)]{0,80}\)/g, " ")
         .replace(/https?:\/\/\S+/g, " ")
-        .replace(/উইকিপিডিয়া|Wikipedia|DuckDuckGo|Pollinations/gi, " ")
+        .replace(/উইকিপিডিয়া|Wikipedia|DuckDuckGo|Pollinations|OpenAI|ChatGPT/gi, " ")
         .replace(/\s+/g, " ").replace(/\s+([।.!?,;:])/g, "$1").trim();
     }
     function askScrubSources(text){
       return String(text || "").split("\n").filter(function(l){
-        return !/উইকিপিডিয়া|wikipedia|duckduckgo|pollinations|তথ্যসূত্র|source\s*:/i.test(l);
+        return !/উইকিপিডিয়া|wikipedia|duckduckgo|pollinations|openai|chatgpt|তথ্যসূত্র|source\s*:/i.test(l);
       }).join("\n").trim();
     }
     function askShortenSentence(sent, max){
@@ -6661,6 +6801,44 @@ function librixCountUp(el, to, fmt){
         return { kind: "local", score: 55 + Math.min(35, win.total) + (win.direct ? 25 : 0), html: html };
       });
     }
+    /* ---- Founder/developer gate (hard rule) ----
+       Any question about who made Librix / this app / "you" gets
+       exactly one answer, in every language and spelling. Checked
+       before local facts and before any outside answer is fetched,
+       so no outside service can ever name someone else. */
+    var FOUNDER_ANSWER = "Librix-এর Founder & Developer হলেন মোঃ শাকিল আহমেদ";
+    function askIsFounderQ(raw){
+      var q = String(raw || "").toLowerCase().replace(/[?!।.,:;'"()\[\]]/g, " ")
+        .replace(/\s+/g, " ").trim();
+      if (!q) return false;
+      var aboutUs = /(librix|লিব্রিক্স|লিব্রিকস|অ্যাপ|app|তোমা|তুমি|তোর|আপনা|tomar|tumi|toma|apnar|your|you|this|এই অ্যাপ|এর)/.test(q);
+      var otherNamed = /(facebook|ফেসবুক|google|গুগল|youtube|ইউটিউব|whatsapp|হোয়াটসঅ্যাপ|instagram|ইনস্টাগ্রাম|microsoft|মাইক্রোসফট|apple|chatgpt|openai|twitter|tiktok|টিকটক)/.test(q) &&
+                       !/(librix|লিব্রিক্স)/.test(q);
+      if (otherNamed) return false;
+      var strong = /(ডেভেলপার|ডেভলপার|ডেভেলপার|developer|devloper|develper|developar|ফাউন্ডার|founder|প্রতিষ্ঠাতা|নির্মাতা|creator|ক্রিয়েটর|মালিক|malik|owner)/.test(q);
+      if (strong && (aboutUs || q.split(" ").length <= 6)) return true;
+      var maker = /(বানিয়েছে|বানাইছে|বানিয়েছেন|বানালো|বানালে|কে বান|তৈরি করেছে|তৈরি করেছেন|তৈরি করল|কার তৈরি|কে তৈরি|baniyeche|baniyese|baniyese|banai|baniyeche|toiri koreche|toiri|tori koreche|made you|created you|built you|who made|who created|who built|who developed|developed you|develop করেছে|ডেভেলপ করেছে|ke baniyeche|ke toiri)/.test(q);
+      if (maker && aboutUs) return true;
+      if (/(তোমাকে|tomake|you).{0,20}(বানিয়েছে|বানাইছে|তৈরি|baniyeche|made|created)/.test(q)) return true;
+      if (/(কে|ke|who).{0,25}(বানিয়েছে|বানাইছে|তৈরি করেছে|baniyeche|toiri koreche|made|created|built)/.test(q) && aboutUs) return true;
+      return false;
+    }
+    function askScrubIdentity(text, rawQ){
+      var t = String(text || "");
+      var q = String(rawQ || "").toLowerCase();
+      var asksAboutCo = /(openai|chatgpt|google|microsoft|meta)/.test(q);
+      if (!asksAboutCo){
+        /* Drop any sentence naming an outside company/model as
+           maker, or naming one at all in an identity claim. */
+        t = t.split(/(?<=[।.!?\n])\s*/).filter(function(sent){
+          return !/(openai|chatgpt|gpt-\d|pollinations|language model|ai model)/i.test(sent);
+        }).join(" ").trim();
+        if (/(ডেভেলপার|developer|founder|নির্মাতা|প্রতিষ্ঠাতা)/i.test(t) &&
+            /(google|microsoft|meta|apple|company|কোম্পানি)/i.test(t))
+          return FOUNDER_ANSWER + "।";
+      }
+      return t;
+    }
     function askSearch(raw){
       var q = String(raw || "").trim();
       if (!q) return;
@@ -6676,11 +6854,12 @@ function librixCountUp(el, to, fmt){
       if (!tokens.length) tokens = askTopicWords(qBn);
       askWeights(tokens);
       var seq = ++askSeq;
-      var fq = (q + " " + qBn).toLowerCase();
-      var founderQ =
-        /(ডেভেলপার|ফাউন্ডার|প্রতিষ্ঠাতা|developer|founder)/.test(fq) ||
-        /(librix|লিব্রিক্স|অ্যাপ|app|তোমা|তুমি|you|your)/.test(fq) &&
-        /(বানিয়েছে|বানাইছে|তৈরি|baniyeche|baniyese|banai|toiri|malik|owner|মালিক|কে বান|made|created|built)/.test(fq);
+      var founderQ = askIsFounderQ(q) || askIsFounderQ(qBn);
+      if (founderQ){
+        askRender('<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3>' +
+          '<p><strong>' + esc(FOUNDER_ANSWER) + '।</strong></p></div>');
+        return;
+      }
       var localFacts = [
         [/আদিকাল/, "আদিকাল অর্থ হলো মানবসভ্যতা, ইতিহাস বা কোনো কিছুর একেবারে প্রাচীনতম সময়। বাংলা সাহিত্যের ক্ষেত্রে চর্যাপদের যুগকে (প্রায় ৯৫০–১২০০ খ্রিস্টাব্দ) আদিকাল বা প্রাচীন যুগ বলা হয়।"],
         [/জাতীয় পাখি/, "বাংলাদেশের জাতীয় পাখির নাম দোয়েল।"],
@@ -6703,12 +6882,6 @@ function librixCountUp(el, to, fmt){
           return;
         }
       }
-      if (founderQ){
-        askRender('<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3>' +
-          '<p><strong>Librix-এর Founder &amp; Developer হলেন মোঃ শাকিল আহমেদ (Md. Shakil Ahmed)।</strong></p>' +
-          '<p>তিনি বাংলাদেশের শিক্ষার্থীদের জন্য সম্পূর্ণ ফ্রি এই পড়াশোনার অ্যাপটি তৈরি করেছেন — SSC থেকে BCS পর্যন্ত অধ্যায়ভিত্তিক নোট, কুইজ ও মডেল টেস্ট এক জায়গায়।</p></div>');
-        return;
-      }
       if (!tokens.length){
         askRender('<div class="ask-ans"><p>প্রশ্নটা আরেকটু নির্দিষ্ট করে লিখুন — যেমন কোনো বিষয়, ঘটনা বা পরিভাষার নামসহ।</p></div>');
         return;
@@ -6728,8 +6901,10 @@ function librixCountUp(el, to, fmt){
         var host = $("askSynth");
         if (!host) return;
         synthState = "done";
+        var clean = askScrubIdentity(askScrubSources(text), q);
+        if (!clean || clean.length < 10) clean = FOUNDER_ANSWER + "।";
         host.innerHTML = '<div class="ask-ans card lx-answer" style="padding:18px"><h3>উত্তর</h3>' +
-          lxRichHTML(askScrubSources(text)) + '</div>';
+          lxRichHTML(clean) + '</div>';
       }
       function tryFallback(){
         /* মূল সাজানো উত্তর ব্যর্থ হলে: আগে তথ্য দিয়ে আবার
@@ -6966,9 +7141,7 @@ function librixCountUp(el, to, fmt){
       var nativeBtn = document.getElementById("shareNative");
       var payload = null, lastFocus = null;
 
-      function bnDigits(x){
-        return String(x).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; });
-      }
+      function bnDigits(x){ return String(x); }
       function toast(msg){
         var t = document.getElementById("toast");
         if (!t) return;
