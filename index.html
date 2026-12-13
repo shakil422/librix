@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "5.9",
+      "softwareVersion": "6.0",
       "inLanguage": [
         "bn",
         "en"
@@ -700,7 +700,7 @@
 
         <div class="card" style="margin-top:16px">
           <div class="card-head">
-            <h2>Library — স্তর অনুযায়ী সব বই</h2>
+            <h2>বই খুঁজুন</h2>
             <button type="button" class="btn" data-goto="library" style="padding:8px 16px;min-height:2.5rem;flex:none">Library খুলুন</button>
           </div>
                     <form id="homeSearchForm" style="margin-bottom:16px">
@@ -712,7 +712,6 @@
               </div>
             </div>
           </form>
-          <div class="lvl-menu" id="homeLevelMenu"></div>
         </div>
 
         <div class="card tip" style="margin-top:16px">
@@ -772,6 +771,11 @@
             <h2 style="font-size:1.3rem">Quiz Arena — Unlimited MCQ Quiz Practice in Bangla &amp; English</h2>
             <p class="muted" style="margin-top:4px">প্রতিবার নতুন প্রশ্ন — বাংলা ও English-এ।</p>
             <p class="muted small" style="margin-top:10px">ভুল মনে হলে প্রশ্নের নিচে <strong>Report</strong> করুন।</p>
+            <button type="button" class="quiz-bcs-entry" data-goto="bcs">
+              <span class="quiz-bcs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+              <span><b>BCS প্রস্তুতি</b><small>Extreme প্রশ্ন ও মিনি মডেল টেস্ট — কুইজের ভেতর থেকেই</small></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </button>
             <h3 style="margin:18px 0 4px;font-size:1rem">আপনার স্তর বেছে নিন — Choose your level</h3>
                         <div class="lvl-menu" id="quizLevelMenu"></div>
             <div id="quizSubjectWrap" hidden>
@@ -1058,7 +1062,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v5.9</p>
+          <p class="muted small">Version v6.0</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1215,6 +1219,7 @@
           <h2 style="font-size:1.3rem">প্রশ্ন করো — উত্তর খোঁজো</h2>
           <p class="muted" style="margin-top:4px">যেকোনো প্রশ্ন লিখুন — বাংলা, English বা Banglish-এ।</p>
           <p class="muted small" style="margin-top:2px">ব্যক্তিগত তথ্য লিখবেন না।</p>
+          <button type="button" class="btn" data-goto="notes" style="margin-top:12px;padding:8px 16px;min-height:2.5rem">✎ আমার নোট খুলুন</button>
           <form id="askForm" style="margin-top:14px">
             <div class="field">
               <label for="askInput">আপনার প্রশ্ন</label>
@@ -1231,48 +1236,44 @@
 
       <!-- ======================= FOOTER ======================= -->
       <footer class="footer">
+        <div class="footer-brand">
+          <span class="footer-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9.5 12 4 2 9.5l10 5.5 10-5.5Z"/><path d="M6 11.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.2"/><path d="M22 9.5V15"/></svg></span>
+          <span class="footer-brand-txt"><b>Lib<em>rix</em></b><small>Learn smarter, every day</small></span>
+        </div>
         <nav class="footer-links" aria-label="Footer">
           <button type="button" data-goto="about">About</button>
           <button type="button" data-goto="privacy">Privacy Policy</button>
           <button type="button" data-goto="terms">Terms of Use</button>
-          <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
+        <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p>Librix <strong>v5.9</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
-        <nav class="muted small" aria-label="স্তরভিত্তিক পেজ" style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:6px"><a href="ssc/">SSC নোট</a><a href="hsc/">HSC নোট</a><a href="honours/">Honours নোট</a><a href="masters/">Masters নোট</a><a href="degree/">Degree নোট</a><a href="bcs/">BCS প্রস্তুতি</a></nav>
-        <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
+        <nav class="footer-pills" aria-label="স্তরভিত্তিক পেজ"><a href="ssc/">SSC নোট</a><a href="hsc/">HSC নোট</a><a href="honours/">Honours নোট</a><a href="masters/">Masters নোট</a><a href="degree/">Degree নোট</a><a href="bcs/">BCS প্রস্তুতি</a></nav>
+        <p class="footer-ver">Librix <strong>v6.0</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
 
     <!-- ======================= TAB BAR ======================= -->
     <nav class="tabbar" aria-label="Main">
       <div class="tabbar-in">
-        <button type="button" class="tab on" data-goto="home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        <button type="button" class="tab on" data-goto="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
           হোম
         </button>
-        <button type="button" class="tab" data-goto="bcs">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
-          BCS
-        </button>
-        <button type="button" class="tab" data-goto="quiz">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
-          কুইজ
-        </button>
         <button type="button" class="tab" data-goto="library">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7"/></svg>
           লাইব্রেরি
         </button>
+        <button type="button" class="tab" data-goto="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
+          কুইজ
+        </button>
         <button type="button" class="tab" data-goto="ask">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
           প্রশ্ন
         </button>
-        <button type="button" class="tab" data-goto="notes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
-          নোট
-        </button>
         <button type="button" class="tab" data-goto="progress">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>
           অগ্রগতি
         </button>
       </div>
@@ -1704,6 +1705,75 @@
       .pref-seg button.on{ background:var(--brand-solid); color:var(--on-brand); }
       .pref-check{ display:inline-flex; align-items:center; gap:9px; font-weight:600; cursor:pointer; min-height:2.75rem; }
       .pref-check input{ width:20px; height:20px; accent-color:var(--brand-solid); }
+
+      /* ---- v6.0 UI polish: header, 5-tab nav, unified cards, footer ---- */
+      .appbar-in{ gap:8px; padding:9px 12px; }
+      .brand{ gap:8px; flex:1 1 auto; }
+      .brand-sub{ font-size:11px; white-space:nowrap; line-height:1.25; }
+      .appbar-right{ gap:6px; flex:none; }
+      .bcs-head-btn{ padding:7px 12px; min-height:2.45rem; font-size:.92rem; white-space:nowrap; }
+      .share-head-btn,.theme-btn{ min-height:2.45rem; }
+      @media (max-width:520px){
+        .brand-mark{ width:36px; height:36px; border-radius:10px; }
+        .brand-name{ font-size:1.18rem; }
+        .brand-sub{ font-size:10.5px; display:block; }
+        .bcs-head-btn{ padding:7px 10px; font-size:.88rem; }
+      }
+      .greet{ font-size:24px; font-weight:700; line-height:1.3; }
+      .greet-sub,.card p,.qa button small,.level-card .level-sub,.stat span{ line-height:1.6; }
+      .tabbar-in{ grid-template-columns:repeat(5,1fr); max-width:640px; }
+      .tab{ font-size:.8rem; padding:8px 2px 6px; }
+      .quiz-bcs-entry{ display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+        margin-top:14px; padding:13px 14px; border:1.5px solid var(--accent); border-radius:14px;
+        background:var(--accent-soft); color:var(--ink); cursor:pointer; min-height:3.4rem; }
+      .quiz-bcs-entry b{ display:block; line-height:1.35; }
+      .quiz-bcs-entry small{ display:block; color:var(--muted); line-height:1.45; }
+      .quiz-bcs-entry .arr{ margin-left:auto; color:var(--accent); font-weight:800; }
+      .quiz-bcs-ic{ width:40px; height:40px; flex:none; display:grid; place-items:center;
+        border-radius:12px; background:var(--surface); color:var(--accent); }
+      .quiz-bcs-ic svg{ width:22px; height:22px; }
+      /* Unified card shade in every theme (dark = #1E293B via --surface);
+         colour lives in the icons only. Gradient heroes keep their accent. */
+      .card,.subject,.bcs-cat,.book,.level-card{ background:var(--surface); color:var(--ink); }
+      .level-card{ border:1px solid var(--line); }
+      .level-card .level-sub{ color:var(--muted); opacity:1; }
+      .level-opt{ background:var(--surface-2); border:1px solid var(--line); color:var(--ink); }
+      .level-opt:hover{ background:var(--brand-soft); border-color:var(--brand); }
+      .level-opt small{ color:var(--muted); opacity:1; }
+      .level-opt svg{ width:36px; height:36px; padding:7px; border-radius:11px; margin-bottom:6px;
+        background:var(--brand-soft); color:var(--brand-strong); }
+      .level-opt:nth-child(2) svg{ background:var(--green-soft); color:var(--green); }
+      .level-opt:nth-child(3) svg{ background:var(--accent-soft); color:var(--accent); }
+      .level-opt:nth-child(4) svg{ background:color-mix(in srgb, var(--violet) 16%, var(--surface)); color:var(--violet); }
+      .level-opt:nth-child(5) svg{ background:color-mix(in srgb, var(--teal) 16%, var(--surface)); color:var(--teal); }
+      .level-opt:nth-child(6) svg{ background:var(--red-soft); color:var(--red); }
+      .card.bcs-hero{ background:linear-gradient(130deg,#1A1207 0%,#3B2408 45%,#92400E 110%); color:#FFF7EA; }
+      .card.goal-card{ background:linear-gradient(130deg,#16294F 0%,#1E3A8A 55%,#0E7490 130%); color:#fff; }
+      /* Professional footer */
+      .footer{ margin-top:32px; padding:26px 16px 14px; border:1px solid var(--line);
+        border-radius:20px; background:var(--surface); box-shadow:var(--shadow); }
+      .footer-brand{ display:flex; align-items:center; justify-content:center; gap:11px; }
+      .footer-mark{ width:42px; height:42px; border-radius:12px; flex:none; display:grid; place-items:center;
+        background:linear-gradient(135deg,#1E3A8A,#0E7490); }
+      .footer-mark svg{ width:25px; height:25px; }
+      .footer-brand-txt{ text-align:left; line-height:1.2; }
+      .footer-brand-txt b{ font-family:"Galada","Anek Bangla","Inter",cursive; font-weight:400;
+        font-size:1.45rem; color:var(--ink); display:block; }
+      .footer-brand-txt b em{ font-style:normal; color:var(--brand); }
+      .footer-brand-txt small{ color:var(--muted); font-size:.78rem; }
+      .footer-links{ margin:16px 0 2px; gap:4px 10px; }
+      .footer-links button{ padding:8px 12px; border-radius:999px; }
+      .footer-links button:hover{ background:var(--brand-soft); color:var(--brand-strong); }
+      .footer-contact{ margin:4px 0 12px; }
+      .footer-contact a{ color:var(--brand-strong); font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
+      .footer-contact a:hover{ text-decoration:underline; }
+      .footer-pills{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:4px 0 14px; }
+      .footer-pills a{ display:inline-flex; align-items:center; min-height:2.4rem; padding:7px 15px;
+        border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
+        color:var(--brand-strong); font-weight:700; font-size:.86rem; text-decoration:none; }
+      .footer-pills a:hover{ border-color:var(--brand); background:var(--brand-soft); }
+      .footer-ver{ color:var(--ink); }
+      .footer-copy{ margin-top:6px; font-size:.82rem; line-height:1.6; }
 </style>
 
     
@@ -1852,7 +1922,12 @@
       var views = document.querySelectorAll(".view");
       for (var i=0;i<views.length;i++) views[i].classList.toggle("active", views[i].id === "view-"+view);
       var tabs = document.querySelectorAll(".tab");
-      for (var j=0;j<tabs.length;j++) tabs[j].classList.toggle("on", tabs[j].getAttribute("data-goto") === view);
+      var tabView = view === "bcs" ? "quiz" : (view === "notes" ? "ask" : view);
+      for (var j=0;j<tabs.length;j++){
+        var tabOn = tabs[j].getAttribute("data-goto") === tabView;
+        tabs[j].classList.toggle("on", tabOn);
+        if (tabOn) tabs[j].setAttribute("aria-current", "page"); else tabs[j].removeAttribute("aria-current");
+      }
       window.scrollTo(0, 0); /* instant: smooth-scrolling a tall page janks on low-end phones */
       /* Each view renders lazily on entry; nothing heavy is built at startup. */
       if (view === "home") renderDashboard();
@@ -4612,7 +4687,6 @@ function levelBn(lv){
         '<span class="lvl-chev" aria-hidden="true">›</span></button>';
     return html;
   }
-  var homeMenu = $("homeLevelMenu"); if (homeMenu) homeMenu.innerHTML = menuHTML("data-level", "books");
   var libMenu = $("libLevelMenu"); if (libMenu) libMenu.innerHTML = menuHTML("data-level", "books");
   var quizMenu = $("quizLevelMenu"); if (quizMenu) quizMenu.innerHTML = menuHTML("data-quiz-level", "quiz");
   document.addEventListener("click", function(e){
