@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "6.5",
+      "softwareVersion": "6.6",
       "inLanguage": [
         "bn",
         "en"
@@ -1017,6 +1017,16 @@
 
       <!-- ======================= PROGRESS ======================= -->
       <section class="view" id="view-progress">
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><h2>আজকের চ্যালেঞ্জ ও ব্যাজ</h2><span class="muted small">Daily challenge</span></div>
+          <p id="challengeLine" style="font-weight:700;margin-top:6px"></p>
+          <div class="qbar" style="margin-top:10px"><i id="challengeBarFill" style="width:0%"></i></div>
+          <div class="badge-grid" id="badgeGrid"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="btn primary" data-goto="focus" style="padding:8px 16px;min-height:2.5rem">Focus Timer — 25/5 Pomodoro</button>
+            <button type="button" class="btn" data-goto="quiz" style="padding:8px 16px;min-height:2.5rem">চ্যালেঞ্জের কুইজ খেলুন</button>
+          </div>
+        </div>
         <div class="card">
           <div class="card-head"><h2>This week's study</h2><span class="muted small">Minutes per day</span></div>
           <div id="weekChart"></div>
@@ -1051,14 +1061,42 @@
         </div>
       </section>
 
+      <!-- ======================= FOCUS (Pomodoro) ======================= -->
+      <section class="view" id="view-focus">
+        <div class="card">
+          <p class="founder-role">Focus</p>
+          <h2 style="font-size:1.25rem;margin-top:4px">Pomodoro — 25 মিনিট পড়া, 5 মিনিট বিরতি</h2>
+          <p class="muted small" style="margin-top:3px">একটানা মনোযোগের জন্য। টাইমার চললেও অ্যাপের অন্য অংশে যাওয়া যাবে; শেষ হলে শব্দ বাজবে (শব্দ চালু থাকলে)।</p>
+          <p class="focus-phase" id="focusPhase">পড়ার সময় — 25 মিনিট</p>
+          <p class="focus-time" id="focusTime">25:00</p>
+          <div class="qbar" style="margin-top:8px"><i id="focusBarFill" style="width:0%"></i></div>
+          <p class="muted small" id="focusStats" style="margin-top:8px;text-align:center"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+            <button type="button" class="btn primary" id="btnFocusToggle" style="padding:8px 20px;min-height:2.75rem">শুরু করুন</button>
+            <button type="button" class="btn" id="btnFocusSkip" style="padding:8px 16px;min-height:2.75rem">পরের ধাপ</button>
+            <button type="button" class="btn" id="btnFocusReset" style="padding:8px 16px;min-height:2.75rem">রিসেট</button>
+          </div>
+          <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-weight:700">
+            <input type="checkbox" id="focusSound" /> শেষ হলে শব্দ বাজুক
+          </label>
+        </div>
+      </section>
+
       <!-- ======================= UNIVERSITY LIBRARY ======================= -->
       <section class="view" id="view-library">
         <div class="card">
           <h2 style="font-size:1.3rem">Library — স্তর অনুযায়ী বই ও অধ্যায়ভিত্তিক নোট</h2>
           <p class="muted" style="margin-top:4px">স্তর বেছে নিন, অথবা বই খুঁজুন।</p>
                     <div class="field lib-search" style="margin-top:16px">
-            <label for="libSearch">বই খুঁজুন — Search any book</label>
-            <input id="libSearch" type="search" placeholder="বইয়ের নাম, বিভাগ, SSC গণিত, Masters বাংলা, ৩য় বর্ষ…" autocomplete="off" />
+            <label for="libSearch">সবকিছু খুঁজুন — বই, বিভাগ, অধ্যায়, নিজের নোট</label>
+            <input id="libSearch" type="search" placeholder="বইয়ের নাম, অধ্যায়ের শিরোনাম, বিভাগ, SSC গণিত, 3য় বর্ষ…" autocomplete="off" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" role="group" aria-label="খোঁজার ধরন">
+              <button type="button" class="btn gs-filter on" data-gs-filter="all" style="padding:6px 14px;min-height:2.25rem">সব</button>
+              <button type="button" class="btn gs-filter" data-gs-filter="books" style="padding:6px 14px;min-height:2.25rem">বই</button>
+              <button type="button" class="btn gs-filter" data-gs-filter="chapters" style="padding:6px 14px;min-height:2.25rem">অধ্যায়</button>
+              <button type="button" class="btn gs-filter" data-gs-filter="notes" style="padding:6px 14px;min-height:2.25rem">আমার নোট ও হাইলাইট</button>
+            </div>
+            <div id="globalResults" hidden style="margin-top:6px"></div>
           </div>
           <h3 style="margin:20px 0 4px;font-size:1rem">আপনার স্তর বেছে নিন — Choose your level</h3>
           <div class="lvl-menu" id="libLevelMenu"></div>
@@ -1111,7 +1149,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v6.5</p>
+          <p class="muted small">Version v6.6</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1296,7 +1334,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p class="footer-ver">Librix <strong>v6.5</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v6.6</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1327,6 +1365,13 @@
       </div>
     </nav>
 
+    <div class="hl-bar" id="hlBar" hidden role="toolbar" aria-label="হাইলাইট">
+      <button type="button" class="hl-sw-y" id="hlYellow">হলুদ হাইলাইট</button>
+      <button type="button" class="hl-sw-g" id="hlGreen">সবুজ হাইলাইট</button>
+      <input id="hlNoteInput" type="text" maxlength="300" placeholder="পাশে ছোট নোট (ঐচ্ছিক)…" aria-label="মার্জিন নোট" />
+      <button type="button" id="hlDelete" hidden>মুছুন</button>
+      <button type="button" id="hlClose" aria-label="বন্ধ করুন">✕</button>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="read-progress" id="readProgress" aria-hidden="true"><i id="readProgressBar"></i><span id="readProgressPct">0%</span></div>
 <button type="button" class="toc-fab" id="tocFab" aria-label="সূচিপত্র খুলুন">সূচিপত্র</button>
@@ -1893,6 +1938,33 @@
       #printArea .ch-tools, #printArea .lx-explain{ display:none !important; }
       #printArea .chapter{ page-break-inside:auto; }
     }
+
+      /* v6.6: highlights, badges, focus timer, global search */
+      mark.hl-y{ background:rgba(250,204,21,.5); color:inherit; border-radius:3px; padding:0 1px; cursor:pointer; }
+      mark.hl-g{ background:rgba(16,185,129,.45); color:inherit; border-radius:3px; padding:0 1px; cursor:pointer; }
+      .hl-note{ display:block; margin:6px 0 10px; padding:8px 12px; border-left:3px solid var(--accent,#10B981);
+        background:var(--surface-2); border-radius:0 10px 10px 0; font-size:.92rem; }
+      .hl-bar{ position:fixed; left:50%; transform:translateX(-50%); bottom:86px; z-index:60;
+        display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center;
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        padding:10px 12px; box-shadow:0 8px 28px rgba(0,0,0,.28); max-width:min(94vw,560px); }
+      .hl-bar[hidden]{ display:none; }
+      .hl-bar button{ min-height:2.5rem; padding:7px 13px; border-radius:10px; border:1px solid var(--line);
+        background:var(--surface-2); color:var(--ink); font-weight:700; cursor:pointer; }
+      .hl-bar .hl-sw-y{ background:rgba(250,204,21,.55); } .hl-bar .hl-sw-g{ background:rgba(16,185,129,.5); }
+      .hl-bar input{ flex:1 1 180px; min-height:2.5rem; padding:8px 12px; border-radius:10px;
+        border:1px solid var(--line); background:var(--surface-2); color:var(--ink); }
+      .badge-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:12px; }
+      .badge-cell{ border:1px solid var(--line); border-radius:14px; padding:12px; background:var(--surface-2); opacity:.55; }
+      .badge-cell.earned{ opacity:1; border-color:var(--accent,#10B981); }
+      .badge-cell b{ display:block; font-size:.95rem; } .badge-cell small{ color:var(--muted); }
+      .focus-time{ font-size:3.4rem; font-weight:800; text-align:center; letter-spacing:.02em;
+        font-variant-numeric:tabular-nums; margin:10px 0 2px; }
+      .focus-phase{ text-align:center; font-weight:800; color:var(--brand); }
+      .gs-row{ display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface-2);
+        color:var(--ink); border-radius:12px; padding:10px 14px; margin-top:8px; cursor:pointer; }
+      .gs-row small{ display:block; color:var(--muted); margin-top:2px; }
+      .gs-kind{ font-size:.72rem; font-weight:800; letter-spacing:.06em; color:var(--brand); text-transform:uppercase; }
 </style>
 
     
@@ -1926,6 +1998,9 @@
       flash: { prog:{} },   // cardId -> {s:"k"|"u",last}
       savedQ: [],           // starred quiz questions for revision
       activity: { lastDay:"", streak:0, todayDay:"", todayCount:0 },
+      highlights: [],       // {id,k,title,dept,ch,text,color,note,when}
+      badges: { earned:{} },// badgeId -> date earned
+      focus: { sessions:0, minutes:0, sound:true },
       prefs: { theme:"auto", sound:false }   // theme: auto|light|dark|sepia
     };
 
@@ -2054,6 +2129,7 @@
       notes:   ["আমার নোট | Librix", "আপনার নিজের নোট এই ডিভাইসেই সেভ থাকে — Librix।"],
       progress:["আমার অগ্রগতি | Librix", "কুইজ স্কোর, স্ট্রিক ও রিভিশনের অগ্রগতি — Librix।"],
       flashcards:["ফ্ল্যাশকার্ড | Librix", "বইয়ের মূল তথ্য, পরিভাষা ও সাল ফ্ল্যাশকার্ডে ঝালিয়ে নিন — Librix।"],
+      focus:   ["Focus Timer | Librix", "25 মিনিট পড়া ও 5 মিনিট বিরতির Pomodoro টাইমার — Librix।"],
       about:   ["About | Librix", "Librix — SSC থেকে BCS পর্যন্ত ফ্রি অধ্যায়ভিত্তিক নোট ও কুইজের স্টাডি অ্যাপ।"],
       privacy: ["Privacy Policy | Librix", "Librix Privacy Policy — আপনার পড়ার ডেটা আপনার ডিভাইসেই থাকে।"],
       terms:   ["Terms of Use | Librix", "Librix Terms of Use।"]
@@ -2116,7 +2192,7 @@
       var views = document.querySelectorAll(".view");
       for (var i=0;i<views.length;i++) views[i].classList.toggle("active", views[i].id === "view-"+view);
       var tabs = document.querySelectorAll(".tab");
-      var tabView = view === "bcs" ? "quiz" : (view === "notes" ? "ask" : view);
+      var tabView = view === "bcs" ? "quiz" : (view === "notes" ? "ask" : (view === "focus" ? "progress" : view));
       for (var j=0;j<tabs.length;j++){
         var tabOn = tabs[j].getAttribute("data-goto") === tabView;
         tabs[j].classList.toggle("on", tabOn);
@@ -2131,6 +2207,7 @@
       /* Each view renders lazily on entry; nothing heavy is built at startup. */
       if (view === "home") renderDashboard();
       else if (view === "progress") renderProgress();
+      else if (view === "focus") renderFocus();
       else if (view === "quiz"){
         /* Generic entry (tab / quick start) opens the level menu first;
            startQuiz sets quizPendingNav so a running round is untouched. */
@@ -2254,6 +2331,7 @@
         act.streak = (act.lastDay === dayKey(y)) ? (act.streak || 0) + 1 : 1;
         act.lastDay = today;
       }
+      if (typeof checkBadges === "function") checkBadges();
     }
     function currentStreak(){
       var act = state.activity; if (!act || !act.lastDay) return 0;
@@ -2754,6 +2832,7 @@
                     subjectQuiz:{}, week:[0,0,0,0,0,0,0], weekStart:weekStartKey(), notes:[],
                     topicQuiz:{}, readerFont:100, bookmarks:[], lastRead:null, readPos:null,
                     rev:{}, retryQ:[], srs:{}, flash:{ prog:{} }, savedQ:[],
+                    highlights:[], badges:{ earned:{} }, focus:{ sessions:0, minutes:0, sound:true },
                     activity:{ lastDay:"", streak:0, todayDay:"", todayCount:0 },
                      prefs:{ theme:"auto", sound:false } },
                   userQuestions:[], reports:[], seen:null,
@@ -2858,6 +2937,27 @@
             q:text, opts:opts, a:a, ex:strCap(q.ex, 600), gen:!!q.gen, when:strCap(q.when, 40) });
         });
       }
+      if (Array.isArray(st.highlights)){
+        st.highlights.slice(0, 1000).forEach(function(h){
+          if (!h || typeof h !== "object") return;
+          var text = strCap(h.text, 600).trim(); if (!text) return;
+          out.state.highlights.push({ id:strCap(h.id, 40) || ("h" + out.state.highlights.length),
+            k:strCap(h.k, 40), title:strCap(h.title, 160), dept:strCap(h.dept, 120),
+            ch:numCap(h.ch, 60), text:text, color:(h.color === "g" ? "g" : "y"),
+            note:strCap(h.note, 300), when:strCap(h.when, 40) });
+        });
+      }
+      if (st.badges && typeof st.badges === "object" && !Array.isArray(st.badges) &&
+          st.badges.earned && typeof st.badges.earned === "object" && !Array.isArray(st.badges.earned)){
+        Object.keys(st.badges.earned).slice(0, 50).forEach(function(k){
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+          out.state.badges.earned[String(k).slice(0, 40)] = strCap(st.badges.earned[k], 12);
+        });
+      }
+      if (st.focus && typeof st.focus === "object" && !Array.isArray(st.focus)){
+        out.state.focus = { sessions:numCap(st.focus.sessions, 100000),
+          minutes:numCap(st.focus.minutes, 1000000), sound:st.focus.sound !== false };
+      }
       if (st.activity && typeof st.activity === "object" && !Array.isArray(st.activity)){
         out.state.activity = { lastDay:strCap(st.activity.lastDay, 12),
           streak:numCap(st.activity.streak, 100000),
@@ -2916,6 +3016,9 @@
       state.srs = norm.state.srs || {};
       state.flash = norm.state.flash || { prog:{} };
       state.savedQ = norm.state.savedQ || [];
+      state.highlights = norm.state.highlights || [];
+      state.badges = norm.state.badges || { earned:{} };
+      state.focus = norm.state.focus || { sessions:0, minutes:0, sound:true };
       srsMigrateRetry();
       state.activity = norm.state.activity || { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.prefs = norm.state.prefs || { theme:"auto", sound:false };
@@ -2941,6 +3044,7 @@
                        notes:state.notes, topicQuiz:state.topicQuiz, readerFont:state.readerFont,
                        bookmarks:state.bookmarks, lastRead:state.lastRead, readPos:state.readPos, rev:state.rev,
                        retryQ:state.retryQ, srs:state.srs, flash:state.flash, savedQ:state.savedQ,
+                       highlights:state.highlights, badges:state.badges, focus:state.focus,
                        activity:state.activity, prefs:state.prefs },
                userQuestions:userQuestions, reports:savedReports,
                seen:(typeof seenIds !== "undefined" && Array.isArray(seenIds)) ? seenIds.slice(-2000) : [],
@@ -4929,6 +5033,7 @@
     }
     function renderProgress(){
       ensureWeek();
+      renderBadges();
       renderWeakList();
       var days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
       var max = Math.max.apply(null, state.week.concat([30]));
@@ -5484,6 +5589,7 @@ function librixCountUp(el, to, fmt){
       var search = $("libSearch"); if (search) search.value = "";
       libFoundCache = []; libShownCount = 0; libLastGroup = null;
       $("libGrid").innerHTML = "";
+      var gr = $("globalResults"); if (gr){ gr.hidden = true; gr.innerHTML = ""; }
       $("libEmpty").hidden = true;
       $("libMaterialsCard").hidden = true;
       updateLibMore();
@@ -5784,6 +5890,7 @@ function librixCountUp(el, to, fmt){
       libRendered = true;
       updateLibMore();
       updateLibChrome(found.length);
+      renderGlobalSearch();
     }
     function renderMoreBooks(){
       var next = libFoundCache.slice(libShownCount, libShownCount + LIB_PAGE);
@@ -5822,6 +5929,7 @@ function librixCountUp(el, to, fmt){
       loadBookNotes(b, fresh).then(function(n){
         if (panel._lxToken !== token || !panel.classList.contains("open")) return;
         panel.innerHTML = notesHTML(n, b.mins, b.t, bookSourceLine(b), b);
+        applyHighlights(panel, b.di + "-" + b.idx);
         panel.style.setProperty("--reader-scale", (state.readerFont || 100) / 100);
         restoreReadPos(panel, b.di + "-" + b.idx);
         updateReadingChrome();
@@ -6349,6 +6457,7 @@ function librixCountUp(el, to, fmt){
       state.topicQuiz = {}; state.readerFont = 100; state.bookmarks = [];
       state.lastRead = null; state.readPos = null;
       state.rev = {}; state.retryQ = []; state.srs = {}; state.flash = { prog:{} }; state.savedQ = [];
+      state.highlights = []; state.badges = { earned:{} }; state.focus = { sessions:0, minutes:0, sound:true };
       state.activity = { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.prefs = { theme:"auto", sound:false }; applyPrefs();
       userQuestions = []; savedReports = []; deckBankCache = {};
@@ -6365,6 +6474,351 @@ function librixCountUp(el, to, fmt){
       toast("All your study data has been deleted from this browser.");
     });
 
+
+
+    /* ---- v6.6: highlights + margin notes, daily challenge/badges,
+       Pomodoro focus timer, global smart search ---- */
+    function hlId(){ return "h" + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36); }
+    function applyHighlights(panel, bookKey){
+      if (!panel || !bookKey) return;
+      (state.highlights || []).filter(function(h){ return h.k === bookKey; }).forEach(function(h){
+        if (panel.querySelector('mark[data-hl-id="' + h.id + '"]')) return;
+        var chs = panel.querySelectorAll(".chapter");
+        var scope = chs[h.ch] || panel;
+        var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node){
+            if (!node.nodeValue || node.nodeValue.indexOf(h.text) === -1) return NodeFilter.FILTER_REJECT;
+            var par = node.parentElement;
+            if (!par || par.closest(".reader-tools,.ch-head,.ch-tools,script,mark")) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var node = walker.nextNode(); if (!node) return;
+        var at = node.nodeValue.indexOf(h.text);
+        var frag = document.createDocumentFragment();
+        if (at) frag.appendChild(document.createTextNode(node.nodeValue.slice(0, at)));
+        var mark = document.createElement("mark");
+        mark.className = h.color === "g" ? "hl-g" : "hl-y";
+        mark.setAttribute("data-hl-id", h.id);
+        mark.textContent = h.text;
+        frag.appendChild(mark);
+        var rest = node.nodeValue.slice(at + h.text.length);
+        if (rest) frag.appendChild(document.createTextNode(rest));
+        node.replaceWith(frag);
+        if (h.note){
+          var noteEl = document.createElement("span");
+          noteEl.className = "hl-note"; noteEl.setAttribute("data-hl-note", h.id);
+          noteEl.textContent = "নোট: " + h.note;
+          var host = mark.closest("p,li") || mark.parentElement;
+          if (host && host.parentElement) host.parentElement.insertBefore(noteEl, host.nextSibling);
+        }
+      });
+    }
+    var hlPending = null, hlEditId = null;
+    function hlShowBar(){
+      var bar = $("hlBar"); if (!bar) return;
+      bar.hidden = false;
+      $("hlDelete").hidden = !hlEditId;
+      var cur = hlEditId ? (state.highlights || []).filter(function(h){ return h.id === hlEditId; })[0] : null;
+      $("hlNoteInput").value = cur ? (cur.note || "") : "";
+    }
+    function hlHideBar(){ var bar = $("hlBar"); if (bar) bar.hidden = true; hlPending = null; hlEditId = null; }
+    function hlFromSelection(){
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      var text = String(sel.toString() || "").replace(/\s+/g, " ").trim();
+      if (text.length < 3 || text.length > 600) return;
+      var node = sel.anchorNode;
+      var el = node && node.nodeType === 1 ? node : (node ? node.parentElement : null);
+      if (!el || !el.closest) return;
+      var panel = el.closest(".notes-panel.open"), chapter = el.closest(".chapter");
+      if (!panel || !chapter || el.closest(".reader-tools,.ch-tools")) return;
+      var card = el.closest(".book");
+      var chs = Array.prototype.slice.call(panel.querySelectorAll(".chapter"));
+      hlPending = { text:text, ch:Math.max(0, chs.indexOf(chapter)),
+        k:card ? card.getAttribute("data-book-key") : "",
+        title:"", dept:card ? card.getAttribute("data-dept") : "" };
+      if (card){
+        var b = (BOOKS_BY_DEPT[hlPending.dept] || [])[+card.getAttribute("data-idx")];
+        if (b) hlPending.title = b.t;
+      }
+      if (!hlPending.k) return;
+      hlEditId = null;
+      hlShowBar();
+    }
+    var hlSelTimer = null;
+    document.addEventListener("selectionchange", function(){
+      clearTimeout(hlSelTimer); hlSelTimer = setTimeout(hlFromSelection, 350);
+    });
+    document.addEventListener("click", function(e){
+      var mark = e.target.closest ? e.target.closest("mark[data-hl-id]") : null;
+      if (mark){ hlEditId = mark.getAttribute("data-hl-id"); hlPending = null; hlShowBar(); }
+    });
+    function hlSave(color){
+      var note = $("hlNoteInput").value.trim().slice(0, 300);
+      if (hlEditId){
+        var cur = (state.highlights || []).filter(function(h){ return h.id === hlEditId; })[0];
+        if (cur){ cur.color = color; cur.note = note; }
+      } else if (hlPending){
+        state.highlights = state.highlights || [];
+        state.highlights.push({ id:hlId(), k:hlPending.k, title:hlPending.title,
+          dept:hlPending.dept, ch:hlPending.ch, text:hlPending.text, color:color,
+          note:note, when:dayKey() });
+        if (state.highlights.length > 1000) state.highlights = state.highlights.slice(-1000);
+      } else return;
+      scheduleSave();
+      var panel = document.querySelector(".notes-panel.open");
+      if (panel){
+        panel.querySelectorAll("mark[data-hl-id]").forEach(function(m){
+          m.replaceWith(document.createTextNode(m.textContent));
+        });
+        panel.querySelectorAll("[data-hl-note]").forEach(function(n){ n.remove(); });
+        panel.normalize();
+        var card = panel.closest(".book");
+        applyHighlights(panel, card ? card.getAttribute("data-book-key") : "");
+      }
+      hlHideBar();
+      if (window.getSelection) window.getSelection().removeAllRanges();
+      toast("হাইলাইট সেভ হয়েছে।");
+      checkBadges();
+    }
+    (function bindHighlightBar(){
+      var y = $("hlYellow"), g = $("hlGreen"), del = $("hlDelete"), close = $("hlClose");
+      if (y) y.addEventListener("click", function(){ hlSave("y"); });
+      if (g) g.addEventListener("click", function(){ hlSave("g"); });
+      if (close) close.addEventListener("click", hlHideBar);
+      if (del) del.addEventListener("click", function(){
+        state.highlights = (state.highlights || []).filter(function(h){ return h.id !== hlEditId; });
+        scheduleSave();
+        document.querySelectorAll('mark[data-hl-id="' + hlEditId + '"]').forEach(function(m){
+          m.replaceWith(document.createTextNode(m.textContent));
+        });
+        document.querySelectorAll('[data-hl-note="' + hlEditId + '"]').forEach(function(n){ n.remove(); });
+        hlHideBar(); toast("হাইলাইট মুছে গেছে।");
+      });
+    })();
+
+    var BADGE_DEFS = [
+      { id:"streak3", name:"3 দিনের স্ট্রিক", desc:"টানা 3 দিন পড়া", test:function(){ return currentStreak() >= 3; } },
+      { id:"streak7", name:"7 দিনের স্ট্রিক মাস্টার", desc:"টানা 7 দিন পড়া", test:function(){ return currentStreak() >= 7; } },
+      { id:"streak14", name:"14 দিনের স্ট্রিক", desc:"টানা 14 দিন পড়া", test:function(){ return currentStreak() >= 14; } },
+      { id:"streak30", name:"30 দিনের স্ট্রিক লেজেন্ড", desc:"টানা 30 দিন পড়া", test:function(){ return currentStreak() >= 30; } },
+      { id:"challenge1", name:"দৈনিক চ্যালেঞ্জ জয়ী", desc:"একদিনে 10টি প্রশ্নের উত্তর", test:function(){ return todayAnswered() >= DAILY_GOAL; } },
+      { id:"bcs50", name:"BCS ওয়ারিয়র", desc:"BCS-এর 50টি প্রশ্নের উত্তর", test:function(){ return bcsAnswered() >= 50; } },
+      { id:"bcs200", name:"BCS ওয়ারিয়র প্রো", desc:"BCS-এর 200টি প্রশ্নের উত্তর", test:function(){ return bcsAnswered() >= 200; } },
+      { id:"quiz10", name:"কুইজ যোদ্ধা", desc:"10টি কুইজ রাউন্ড শেষ", test:function(){ return state.quizzes >= 10; } },
+      { id:"quiz50", name:"কুইজ মাস্টার", desc:"50টি কুইজ রাউন্ড শেষ", test:function(){ return state.quizzes >= 50; } },
+      { id:"focus5", name:"Focus সাধক", desc:"5টি Pomodoro সেশন শেষ", test:function(){ return (state.focus || {}).sessions >= 5; } },
+      { id:"hl10", name:"হাইলাইটার", desc:"10টি লাইন হাইলাইট", test:function(){ return (state.highlights || []).length >= 10; } },
+      { id:"notes5", name:"নোট লেখক", desc:"5টি নিজের নোট", test:function(){ return (state.notes || []).length >= 5; } }
+    ];
+    function todayAnswered(){
+      var act = state.activity || {};
+      return act.todayDay === dayKey() ? (act.todayCount || 0) : 0;
+    }
+    function bcsAnswered(){
+      var total = 0;
+      Object.keys(state.subjectQuiz || {}).forEach(function(k){
+        if (k.indexOf("BCS") === 0) total += state.subjectQuiz[k].a || 0;
+      });
+      return total;
+    }
+    function checkBadges(){
+      if (!state.badges) state.badges = { earned:{} };
+      var fresh = [];
+      BADGE_DEFS.forEach(function(b){
+        if (!state.badges.earned[b.id] && b.test()){
+          state.badges.earned[b.id] = dayKey(); fresh.push(b.name);
+        }
+      });
+      if (fresh.length){ scheduleSave(); toast("নতুন ব্যাজ: " + fresh.join(", ")); }
+      return fresh;
+    }
+    function renderBadges(){
+      checkBadges();
+      var line = $("challengeLine"), fill = $("challengeBarFill"), grid = $("badgeGrid");
+      if (!line || !grid) return;
+      var done = todayAnswered();
+      line.textContent = done >= DAILY_GOAL
+        ? "আজকের চ্যালেঞ্জ পূরণ হয়েছে — " + done + "টি প্রশ্নের উত্তর দিয়েছেন।"
+        : "আজকের চ্যালেঞ্জ: " + DAILY_GOAL + "টি প্রশ্নের উত্তর — এখন পর্যন্ত " + done + "টি। স্ট্রিক: " + currentStreak() + " দিন।";
+      if (fill) fill.style.width = Math.min(100, done / DAILY_GOAL * 100) + "%";
+      grid.innerHTML = BADGE_DEFS.map(function(b){
+        var when = state.badges.earned[b.id];
+        return '<div class="badge-cell' + (when ? " earned" : "") + '"><b>' + esc(b.name) + "</b><small>" +
+          esc(b.desc) + (when ? " · অর্জিত " + esc(when) : " · এখনো বাকি") + "</small></div>";
+      }).join("");
+    }
+
+    /* Pomodoro: 25 min study / 5 min break, separate Focus view. */
+    var focusTimer = { phase:"work", left:25*60, total:25*60, running:false, endAt:0, iv:null };
+    function focusFmt(sec){
+      var m = Math.floor(sec/60), s2 = sec % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (s2 < 10 ? "0" : "") + s2;
+    }
+    function renderFocus(){
+      var t = $("focusTime"); if (!t) return;
+      t.textContent = focusFmt(Math.max(0, focusTimer.left));
+      $("focusPhase").textContent = focusTimer.phase === "work"
+        ? "পড়ার সময় — 25 মিনিট" : "বিরতি — 5 মিনিট, চোখকে বিশ্রাম দিন";
+      $("focusBarFill").style.width = Math.round((1 - focusTimer.left / focusTimer.total) * 100) + "%";
+      $("btnFocusToggle").textContent = focusTimer.running ? "থামান" : (focusTimer.left < focusTimer.total ? "আবার শুরু" : "শুরু করুন");
+      var f = state.focus || { sessions:0, minutes:0 };
+      $("focusStats").textContent = "শেষ করা সেশন: " + (f.sessions || 0) + "টি · মোট Focus পড়া: " + (f.minutes || 0) + " মিনিট";
+      var snd = $("focusSound"); if (snd) snd.checked = !state.focus || state.focus.sound !== false;
+    }
+    function focusBeep(){
+      if (state.focus && state.focus.sound === false) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        if (!lxAudioCtx) lxAudioCtx = new AC();
+        if (lxAudioCtx.state === "suspended") lxAudioCtx.resume();
+        playTone(784, 0, 0.25); playTone(988, 0.18, 0.3); playTone(784, 0.4, 0.35);
+      } catch(e){}
+    }
+    function focusPhaseDone(){
+      focusBeep();
+      if (focusTimer.phase === "work"){
+        if (!state.focus) state.focus = { sessions:0, minutes:0, sound:true };
+        state.focus.sessions = (state.focus.sessions || 0) + 1;
+        state.focus.minutes = (state.focus.minutes || 0) + 25;
+        scheduleSave(); checkBadges();
+        toast("25 মিনিট শেষ — এবার 5 মিনিট বিরতি।");
+        focusTimer.phase = "break"; focusTimer.total = focusTimer.left = 5*60;
+      } else {
+        toast("বিরতি শেষ — আবার 25 মিনিট পড়া।");
+        focusTimer.phase = "work"; focusTimer.total = focusTimer.left = 25*60;
+      }
+      focusTimer.endAt = Date.now() + focusTimer.left * 1000;
+      renderFocus();
+    }
+    function focusTick(){
+      focusTimer.left = Math.max(0, Math.round((focusTimer.endAt - Date.now()) / 1000));
+      if (focusTimer.left <= 0){ focusPhaseDone(); return; }
+      if (currentView === "focus") renderFocus();
+    }
+    (function bindFocus(){
+      var tog = $("btnFocusToggle"); if (!tog) return;
+      tog.addEventListener("click", function(){
+        focusTimer.running = !focusTimer.running;
+        if (focusTimer.running){
+          focusTimer.endAt = Date.now() + focusTimer.left * 1000;
+          clearInterval(focusTimer.iv); focusTimer.iv = setInterval(focusTick, 500);
+        } else clearInterval(focusTimer.iv);
+        renderFocus();
+      });
+      $("btnFocusSkip").addEventListener("click", function(){
+        focusTimer.left = 0; focusPhaseDone();
+        if (focusTimer.running) focusTimer.endAt = Date.now() + focusTimer.left * 1000;
+      });
+      $("btnFocusReset").addEventListener("click", function(){
+        focusTimer.running = false; clearInterval(focusTimer.iv);
+        focusTimer.phase = "work"; focusTimer.total = focusTimer.left = 25*60;
+        renderFocus();
+      });
+      $("focusSound").addEventListener("change", function(){
+        if (!state.focus) state.focus = { sessions:0, minutes:0, sound:true };
+        state.focus.sound = this.checked === true; scheduleSave();
+      });
+    })();
+
+    /* Global smart search: books from the light meta index (already
+       loaded), chapter titles from one lazy index file fetched only
+       on the first chapter search, plus the student's own notes and
+       highlights. Book bodies are never bulk-loaded. */
+    var gsFilter = "all", chapterIndex = null, chapterIndexPromise = null, bookByKey = null;
+    function loadChapterIndex(){
+      if (chapterIndex) return Promise.resolve(chapterIndex);
+      if (!chapterIndexPromise){
+        chapterIndexPromise = fetch("assets/data/lx-chapter-index.json")
+          .then(function(r){ if (!r.ok) throw new Error("index"); return r.json(); })
+          .then(function(d){ chapterIndex = d; return d; })
+          .catch(function(){ chapterIndexPromise = null; return null; });
+      }
+      return chapterIndexPromise;
+    }
+    function ensureBookByKey(){
+      if (bookByKey) return bookByKey;
+      bookByKey = {};
+      ALL_DEPTS.forEach(function(dept){
+        (BOOKS_BY_DEPT[dept] || []).forEach(function(b){
+          bookByKey[b.di + "-" + b.idx] = { dept:dept, b:b };
+        });
+      });
+      return bookByKey;
+    }
+    function renderGlobalSearch(){
+      var box = $("globalResults"); if (!box) return;
+      var q = ($("libSearch").value || "").trim();
+      var grid = $("libGrid"), more = $("libMoreBtn");
+      var showBooks = gsFilter === "all" || gsFilter === "books";
+      if (grid) grid.style.display = showBooks ? "" : "none";
+      if (more && !showBooks) more.hidden = true;
+      if (!q || q.length < 2 || gsFilter === "books"){ box.hidden = true; box.innerHTML = ""; return; }
+      var toks = normQ(q).split(/\s+/).filter(Boolean);
+      var match = function(text){
+        var hay = normQ(text);
+        return toks.every(function(t){ return hay.indexOf(t) !== -1; });
+      };
+      var html = "";
+      if (gsFilter === "all" || gsFilter === "notes"){
+        (state.notes || []).filter(function(n){ return match(n.title + " " + n.body); })
+          .slice(0, 10).forEach(function(n){
+            html += '<button type="button" class="gs-row" data-gs-note="1"><span class="gs-kind">আমার নোট</span><b>' +
+              esc(n.title) + "</b><small>" + esc(String(n.body).slice(0, 120)) + "</small></button>";
+          });
+        (state.highlights || []).filter(function(h){ return match(h.text + " " + (h.note || "") + " " + h.title); })
+          .slice(0, 10).forEach(function(h){
+            html += '<button type="button" class="gs-row" data-gs-book="' + esc(h.k) + '" data-gs-ch="' + h.ch +
+              '"><span class="gs-kind">হাইলাইট</span><b>' + esc(h.text.slice(0, 120)) + "</b><small>" +
+              esc(h.title) + (h.note ? " · নোট: " + esc(h.note) : "") + "</small></button>";
+          });
+      }
+      var paint = function(chapterHtml){
+        box.innerHTML = html + chapterHtml;
+        box.hidden = !(html || chapterHtml);
+      };
+      if (gsFilter === "notes"){ paint(""); return; }
+      box.hidden = false;
+      box.innerHTML = html + '<p class="muted small" style="margin-top:8px">অধ্যায়ের শিরোনামে খোঁজা হচ্ছে…</p>';
+      loadChapterIndex().then(function(index){
+        if (($("libSearch").value || "").trim() !== q) return;
+        if (!index){ paint(""); return; }
+        var byKey = ensureBookByKey(), rows = [], count = 0;
+        Object.keys(index).forEach(function(key){
+          if (count >= 30) return;
+          var titles = index[key] || [];
+          for (var i = 0; i < titles.length && count < 30; i++){
+            if (!match(titles[i])) continue;
+            var ref = byKey[key]; if (!ref) continue;
+            count++;
+            rows.push('<button type="button" class="gs-row" data-gs-book="' + key + '" data-gs-ch="' + i +
+              '"><span class="gs-kind">অধ্যায় ' + (i + 1) + "</span><b>" + esc(titles[i]) +
+              "</b><small>" + esc(ref.b.t) + " · " + esc(ref.dept) + "</small></button>");
+          }
+        });
+        paint(rows.length
+          ? '<p class="muted small" style="margin-top:10px">অধ্যায়ের শিরোনামে পাওয়া গেছে (' + count + 'টি' + (count >= 30 ? "+, প্রথম 30টি" : "") + "):</p>" + rows.join("")
+          : "");
+      });
+    }
+    document.addEventListener("click", function(e){
+      var f = e.target.closest ? e.target.closest("[data-gs-filter]") : null;
+      if (f){
+        gsFilter = f.getAttribute("data-gs-filter");
+        document.querySelectorAll("[data-gs-filter]").forEach(function(b){
+          b.classList.toggle("on", b === f);
+        });
+        renderGlobalSearch();
+        return;
+      }
+      var row = e.target.closest ? e.target.closest("[data-gs-book],[data-gs-note]") : null;
+      if (!row) return;
+      if (row.hasAttribute("data-gs-note")){ go("notes"); return; }
+      var ref = ensureBookByKey()[row.getAttribute("data-gs-book")];
+      if (ref) openBookInLibrary(ref.b.t, parseInt(row.getAttribute("data-gs-ch"), 10) || 0,
+        row.getAttribute("data-gs-book"));
+    });
 
     /* ---- Reading UX: progress %, floating TOC, auto-resume,
        listen (Web Speech), chapter print/PDF ---- */
