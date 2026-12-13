@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "6.0",
+      "softwareVersion": "6.1",
       "inLanguage": [
         "bn",
         "en"
@@ -127,8 +127,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://gc.zgo.at" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root{
         --bg:#F3F5FA; --surface:#FFFFFF; --surface-2:#EBEEF6; --ink:#131A2C; --muted:#5A6579;
@@ -419,7 +419,7 @@
       :root{ --bg:#F4F6FA; --surface:#FFFFFF; --surface-2:#EDF1F7; --ink:#0E1B33; --muted:#5B6B84; --line:#DCE3EE; --brand:#1D4ED8; --brand-strong:#1E3A8A; --brand-soft:#E3EBFD; --accent:#92400E; --accent-soft:#FDF0DC; --radius:16px; --brand-solid:#1D4ED8; --brand-solid-hover:#1E40AF; --on-brand:#FFFFFF; --green:#067647; --green-soft:#DFF5EA; --red:#B42318; --red-soft:#FDECEA; --shadow:0 1px 2px rgba(14,27,51,.05),0 10px 28px -14px rgba(14,27,51,.16); }
       @media (prefers-color-scheme: dark){ :root{ --bg:#081120; --surface:#101D33; --surface-2:#16263F; --ink:#EDF2FB; --muted:#9FB0C9; --line:#223453; --brand:#5B8DEF; --brand-strong:#93B8F5; --brand-soft:#1A2C4E; --accent:#F5A623; --accent-soft:#33270F; --green:#2FBF8F; --green-soft:#0E2E24; --red:#F26D5B; --red-soft:#3A1712; --teal:#38BDF8; --violet:#A78BFA; --pink:#F472B6; --brand-solid:#1D4ED8; --brand-solid-hover:#2563EB; --on-brand:#FFFFFF; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.55); } }
       body{ letter-spacing:.1px; }
-      .appbar{ background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(10px); }
+      .appbar{ background:var(--surface); }
       .brand-mark{ background:linear-gradient(135deg,#1E3A8A,#0E7490); border-radius:11px; box-shadow:0 6px 16px -6px rgba(30,58,138,.55); }
       .brand-name{ letter-spacing:-.2px; }
       .bcs-head-btn{ border:none; background:linear-gradient(135deg,#92400E,#B45309); color:#fff; font-weight:800; border-radius:999px; padding:9px 16px; min-height:2.6rem; box-shadow:0 6px 16px -8px rgba(180,83,9,.8); }
@@ -575,7 +575,7 @@
         </div>
 
         <div class="install-banner" id="installBanner" hidden>
-          <img src="assets/icon-192.png" alt="" width="52" height="52" />
+          <img src="assets/icon-192.png" alt="" width="52" height="52" decoding="async" />
           <div class="ib-txt">
             <b>Librix অ্যাপ ইনস্টল করো</b>
             <small id="installHint">ফোনের হোম স্ক্রিনে রাখুন — এক ট্যাপে খুলবে, অফলাইনেও শেল চলবে।</small>
@@ -1062,7 +1062,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v6.0</p>
+          <p class="muted small">Version v6.1</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1248,7 +1248,7 @@
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
         <nav class="footer-pills" aria-label="স্তরভিত্তিক পেজ"><a href="ssc/">SSC নোট</a><a href="hsc/">HSC নোট</a><a href="honours/">Honours নোট</a><a href="masters/">Masters নোট</a><a href="degree/">Degree নোট</a><a href="bcs/">BCS প্রস্তুতি</a></nav>
-        <p class="footer-ver">Librix <strong>v6.0</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v6.1</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1671,12 +1671,10 @@
         border-radius:16px; box-shadow:var(--shadow);
       }
       .appbar{
-        background:color-mix(in srgb, var(--surface) 86%, transparent);
-        -webkit-backdrop-filter:blur(12px) saturate(1.2); backdrop-filter:blur(12px) saturate(1.2);
+        background:var(--surface);
       }
       .tabbar{
-        background:color-mix(in srgb, var(--surface) 90%, transparent);
-        -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+        background:var(--surface);
       }
       @supports not (backdrop-filter:blur(1px)){
         .appbar,.tabbar{ background:var(--surface); }
@@ -1774,7 +1772,42 @@
       .footer-pills a:hover{ border-color:var(--brand); background:var(--brand-soft); }
       .footer-ver{ color:var(--ink); }
       .footer-copy{ margin-top:6px; font-size:.82rem; line-height:1.6; }
-</style>
+
+      /* ---- v6.1 performance + clear numbers (low-end phones first) ---- */
+      /* No backdrop blur anywhere: it repaints the whole screen on
+         every scroll frame on phones like the Redmi 9. Solid bars. */
+      .appbar,.tabbar{ background:var(--surface);
+        -webkit-backdrop-filter:none; backdrop-filter:none; }
+      .num{ font-family:"Inter","Hind Siliguri","Noto Sans Bengali",sans-serif;
+        font-size:max(15px,1em); font-weight:700; font-variant-numeric:tabular-nums; }
+      .muted .num{ color:var(--ink); }
+      .card.bcs-hero .num,.goal-card .num{ color:#fff; }
+      /* Level counts ("১৮টি বই") big, bold, main colour — never faint. */
+      .lvl-txt small,.level-opt small,[data-level-count]{
+        font-family:"Inter","Hind Siliguri","Noto Sans Bengali",sans-serif;
+        font-size:15px; font-weight:700; color:var(--ink); opacity:1; line-height:1.45; }
+      .stat span,.qa button small,.subject span{ font-size:15px; }
+      .muted.small{ font-size:15px; }
+      .bcs-stat{ font-size:15px; font-weight:700; }
+      .read-time-sm,.rt-count{ font-size:15px; font-weight:700; }
+      @media (max-width:899px){
+        /* Flat cards on phones: borders carry the design, big soft
+           shadows cost a repaint for every card on screen. */
+        .card,.subject,.book,.bcs-cat,.stat,.qa button,.footer,.flash-face,
+        .level-card,.goal-card,.bcs-hero,.tabbar,.brand-mark,.bcs-head-btn,
+        .share-sheet,.ask-ans.card{ box-shadow:none; }
+        /* No entrance animations while scrolling/tapping on phones. */
+        .view,.view.active,.rise,.explain.show,.notes-panel.open,.pulse{ animation:none; }
+        .opt.correct{ animation:popIn .18s ease both; }
+        .opt.wrong{ animation:none; }
+        .flash-inner{ transition:transform .3s ease; }
+      }
+      @media (hover:none){
+        .btn,.qa button,.subject,.lvl-row,.level-opt,.book,.tab,.bcs-cat,.opt{
+          transition:none; }
+        .lvl-row:active,.level-opt:active{ transform:none; }
+      }
+    </style>
 
     
     <script>
@@ -1927,6 +1960,11 @@
         var tabOn = tabs[j].getAttribute("data-goto") === tabView;
         tabs[j].classList.toggle("on", tabOn);
         if (tabOn) tabs[j].setAttribute("aria-current", "page"); else tabs[j].removeAttribute("aria-current");
+      }
+      if (currentView === "library" && view !== "library" &&
+          !document.querySelector(".notes-panel.open")){
+        var lg = $("libGrid"); if (lg) lg.innerHTML = "";
+        libFoundCache = []; libShownCount = 0; libLastGroup = null;
       }
       window.scrollTo(0, 0); /* instant: smooth-scrolling a tall page janks on low-end phones */
       /* Each view renders lazily on entry; nothing heavy is built at startup. */
@@ -4714,7 +4752,7 @@ function librixConfetti(n){
   cv.width = window.innerWidth; cv.height = window.innerHeight;
   var colors = ["#0e7c66","#f2b705","#e4572e","#2a9d8f","#7b5ea7","#ef476f"];
   var parts = [];
-  for (var i = 0; i < (n || 80); i++){
+  for (var i = 0; i < Math.min(n || 36, 36); i++){
     parts.push({ x: Math.random()*cv.width, y: -20 - Math.random()*cv.height*0.35,
       w: 6 + Math.random()*6, h: 8 + Math.random()*8,
       vy: 2.2 + Math.random()*3.2, vx: -1.6 + Math.random()*3.2,
@@ -4729,11 +4767,11 @@ function librixConfetti(n){
     parts.forEach(function(p){
       p.x += p.vx; p.y += p.vy; p.rot += p.vr;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.globalAlpha = Math.max(0, 1 - t/2600);
+      ctx.globalAlpha = Math.max(0, 1 - t/1600);
       ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
       ctx.restore();
     });
-    if (t < 2600) requestAnimationFrame(frame);
+    if (t < 1600) requestAnimationFrame(frame);
     else ctx.clearRect(0, 0, cv.width, cv.height);
   }
   requestAnimationFrame(frame);
@@ -4746,7 +4784,7 @@ function librixCountUp(el, to, fmt){
   if (!el) return;
   if (librixReduced || !window.requestAnimationFrame){ el.textContent = fmt(to); return; }
   el.textContent = fmt(0);
-  var start = null, dur = 900;
+  var start = null, dur = 500;
   function step(ts){
     if (!start) start = ts;
     var p = Math.min(1, (ts - start)/dur);
@@ -5393,7 +5431,7 @@ function librixCountUp(el, to, fmt){
       var more = $("libMoreBtn");
       if (!more) return;
       more.hidden = libShownCount >= libFoundCache.length;
-      more.textContent = "আরও বই দেখুন — Show more (" + (libFoundCache.length - libShownCount) + " remaining)";
+      more.textContent = "আরও বই দেখুন — আরও " + bnNum(libFoundCache.length - libShownCount) + "টি বই বাকি";
     }
     function renderLibrary(){
       clearTimeout(libSearchTimer);
@@ -5440,12 +5478,13 @@ function librixCountUp(el, to, fmt){
         return x.seq - y.seq;
       });
       libFoundCache = found;
-      /* Inside a level menu every book shows together on one screen
-         (max 104 meta-only cards, off-screen ones skipped by
-         content-visibility); only global search pages 24 at a time. */
-      libShownCount = libMode === "level" ? found.length : Math.min(LIB_PAGE, found.length);
+      /* Every list pages 24 cards at a time. Rendering a whole level
+         at once (Honours alone is 282 cards) froze low-end phones;
+         "আরও বই দেখুন" appends the next page, and opening a specific
+         book pages forward until its card exists. */
+      libShownCount = Math.min(LIB_PAGE, found.length);
       libLastGroup = null;
-      $("libGrid").innerHTML = libSliceHTML(found.slice(0, libShownCount), uniName, true);
+      $("libGrid").innerHTML = libSliceHTML(found.slice(0, libShownCount), uniName, false);
       $("libEmpty").hidden = found.length !== 0;
       libRendered = true;
       updateLibMore();
