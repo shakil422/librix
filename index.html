@@ -1150,7 +1150,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v9.8</p>
+          <p class="muted small">Version v9.9</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1335,7 +1335,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p class="footer-ver">Librix <strong>v9.8</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v9.9</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1377,7 +1377,7 @@
 <div class="read-progress" id="readProgress" aria-hidden="true"><i id="readProgressBar"></i><span id="readProgressPct">0%</span></div>
 <button type="button" class="toc-fab" id="tocFab" aria-label="সূচিপত্র খুলুন">সূচিপত্র</button>
 <div class="toc-panel" id="tocPanel" role="dialog" aria-label="সূচিপত্র"></div>
-<div class="tts-bar" id="ttsBar"><span class="tts-title" id="ttsTitle"></span><button type="button" id="ttsPause">থামুন</button><button type="button" class="ghost" id="ttsStop">বন্ধ</button></div>
+<div class="tts-bar" id="ttsBar"><span class="tts-title" id="ttsTitle"></span><span class="tts-speed" role="group" aria-label="পড়ার গতি"><button type="button" class="ghost" data-tts-rate="0.7">ধীর</button><button type="button" class="ghost" data-tts-rate="0.85">স্বাভাবিক</button><button type="button" class="ghost" data-tts-rate="1">দ্রুত</button></span><button type="button" id="ttsPause">থামুন</button><button type="button" class="ghost" id="ttsStop">বন্ধ</button></div>
 <div id="printArea"></div>
 
 
@@ -1937,6 +1937,12 @@
     .tts-bar button{ min-height:2.5rem; padding:7px 14px; border-radius:10px; cursor:pointer;
       border:1px solid var(--border,#ddd); background:var(--brand,#2563EB); color:#fff; font-weight:700; }
     .tts-bar button.ghost{ background:none; color:inherit; }
+    .tts-bar{ flex-wrap:wrap; }
+    .tts-speed{ display:inline-flex; gap:4px; }
+    .tts-speed button{ min-height:2.2rem; padding:5px 10px; font-size:13px; opacity:.75; }
+    .tts-speed button.on{ background:var(--brand,#2563EB); color:#fff; opacity:1; }
+    .tts-sent{ border-radius:4px; transition:background .25s; }
+    .tts-sent.tts-now{ background:rgba(37,99,235,.18); box-shadow:0 0 0 2px rgba(37,99,235,.18); }
     #printArea{ display:none; }
     @media print{
       body > *{ display:none !important; }
@@ -2017,9 +2023,9 @@
        digits render faint/unclear on phones, incl. inside books. */
     function clearDigits(s){ return String(s).replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); }); }
     function esc(s){ return clearDigits(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-    function toast(msg){
+    function toast(msg, ms){
       var t = $("toast"); t.textContent = msg; t.classList.add("show");
-      clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+      clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, ms || 2600);
     }
 
     /* ---------------- Theme & sound preferences ----------------
@@ -6932,55 +6938,321 @@ function librixCountUp(el, to, fmt){
       box.innerHTML = html;
       box.classList.add("on");
     }
-    /* Listen: chapter text in small chunks so long chapters keep
-       playing; Bengali voice when the phone has one. */
-    var ttsChunks = [], ttsIdx = 0, ttsPaused = false, ttsWarned = false;
+    /* Professor-lecture listening: clear Bangla voice chosen by
+       quality score, slow natural pace, sentence-by-sentence with
+       pauses, numbers/abbreviations spoken in words, current
+       sentence highlighted and scrolled into view, chapters play
+       continuously. Device Web Speech only — no paid service. */
+    var ttsQueue = [], ttsIdx = 0, ttsPaused = false, ttsWarned = false;
+    var ttsGen = 0, ttsRate = 0.82, ttsKeepAlive = null, ttsChapterTitle = "";
+    try {
+      var savedRate = parseFloat(window.localStorage.getItem("librix_tts_rate"));
+      if (savedRate >= 0.6 && savedRate <= 1.2) ttsRate = savedRate;
+    } catch(e){}
+    function ttsSyncSpeedUI(){
+      document.querySelectorAll("[data-tts-rate]").forEach(function(b){
+        b.classList.toggle("on", Math.abs(parseFloat(b.getAttribute("data-tts-rate")) - ttsRate) < 0.04);
+      });
+    }
+    /* ---- voice choice: bn-BD first, natural/neural/Google preferred ---- */
+    function ttsVoiceScore(v, bn){
+      var lang = (v.lang || "").toLowerCase().replace("_", "-");
+      var name = (v.name || "").toLowerCase();
+      var score = 0;
+      if (bn){
+        if (lang === "bn-bd") score += 100;
+        else if (lang.indexOf("bn") === 0) score += 80;
+        else return -1;
+      } else {
+        if (lang === "en-us" || lang === "en-gb") score += 80;
+        else if (lang.indexOf("en") === 0) score += 60;
+        else return -1;
+      }
+      if (/natural|neural|wavenet|premium|enhanced/.test(name)) score += 40;
+      if (/google/.test(name)) score += 30;
+      if (/microsoft/.test(name)) score += 15;
+      if (v.localService) score += 5;
+      if (/compact|espeak|festival|robot/.test(name)) score -= 40;
+      return score;
+    }
+    function ttsPickVoice(bn){
+      var voices = [];
+      try { voices = speechSynthesis.getVoices() || []; } catch(e){}
+      var best = null, bestScore = -1;
+      voices.forEach(function(v){
+        var sc = ttsVoiceScore(v, bn);
+        if (sc > bestScore){ bestScore = sc; best = v; }
+      });
+      return bestScore >= 0 ? best : null;
+    }
+    if (window.speechSynthesis && speechSynthesis.addEventListener){
+      try { speechSynthesis.addEventListener("voiceschanged", function(){
+        try { speechSynthesis.getVoices(); } catch(e){}
+      }); } catch(e){}
+    }
+    /* ---- spoken-number words (Bangla) ---- */
+    var BN_ONES = ["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ",
+      "এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ","বিশ",
+      "একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ","সাতাশ","আটাশ","ঊনত্রিশ","ত্রিশ",
+      "একত্রিশ","বত্রিশ","তেত্রিশ","চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","ঊনচল্লিশ","চল্লিশ",
+      "একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ","পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","ঊনপঞ্চাশ","পঞ্চাশ",
+      "একান্ন","বাহান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন","ছাপ্পান্ন","সাতান্ন","আটান্ন","ঊনষাট","ষাট",
+      "একষট্টি","বাষট্টি","তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি","ঊনসত্তর","সত্তর",
+      "একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর","পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","ঊনআশি","আশি",
+      "একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি","আটাশি","ঊননব্বই","নব্বই",
+      "একানব্বই","বিরানব্বই","তিরানব্বই","চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"];
+    function bnNumWords(n){
+      n = Math.floor(Math.abs(n));
+      if (n < 100) return BN_ONES[n];
+      if (n < 1000) return BN_ONES[Math.floor(n / 100)] + "শো" + (n % 100 ? " " + BN_ONES[n % 100] : "");
+      if (n < 100000) return bnNumWords(Math.floor(n / 1000)) + " হাজার" + (n % 1000 ? " " + bnNumWords(n % 1000) : "");
+      if (n < 10000000) return bnNumWords(Math.floor(n / 100000)) + " লক্ষ" + (n % 100000 ? " " + bnNumWords(n % 100000) : "");
+      return bnNumWords(Math.floor(n / 10000000)) + " কোটি" + (n % 10000000 ? " " + bnNumWords(n % 10000000) : "");
+    }
+    function bnYearWords(y){
+      if (y >= 2000 && y <= 2099) return "দুই হাজার" + (y % 100 ? " " + BN_ONES[y % 100] : "");
+      if (y >= 1000 && y <= 1999)
+        return BN_ONES[Math.floor(y / 100)] + "শো" + (y % 100 ? " " + BN_ONES[y % 100] : "");
+      return bnNumWords(y);
+    }
+    var TTS_ABBR = [
+      [/\bBCS\b/g, "বি সি এস"], [/\bSSC\b/g, "এস এস সি"], [/\bHSC\b/g, "এইচ এস সি"],
+      [/\bICT\b/g, "আই সি টি"], [/\bNU\b/g, "জাতীয় বিশ্ববিদ্যালয়"],
+      [/\bGDP\b/g, "জি ডি পি"], [/\bUN\b/g, "জাতিসংঘ"], [/\bWHO\b/g, "বিশ্ব স্বাস্থ্য সংস্থা"],
+      [/\betc\.?/gi, "ইত্যাদি"], [/খ্রি\.?পূ\.?/g, "খ্রিস্টপূর্ব"], [/খ্রি\./g, "খ্রিস্টাব্দ"],
+      [/ড\./g, "ডক্টর"], [/মো\./g, "মোহাম্মদ"], [/প্রা\./g, "প্রাথমিক"]
+    ];
+    function ttsNormalize(text){
+      var t = " " + String(text || "") + " ";
+      t = t.replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); });
+      TTS_ABBR.forEach(function(pair){ t = t.replace(pair[0], pair[1]); });
+      /* dates d/m/yyyy spoken clearly */
+      t = t.replace(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/g, function(m, d, mo, y){
+        return bnNumWords(+d) + " তারিখ, " + bnNumWords(+mo) + " মাস, " + bnYearWords(+y) + " সাল";
+      });
+      /* ranges */
+      t = t.replace(/(\d[\d,]*)\s*[–—-]\s*(\d[\d,]*)/g, "$1 থেকে $2");
+      /* decimals and percent */
+      t = t.replace(/(\d+)\.(\d+)\s*%/g, function(m, a, b){
+        return bnNumWords(+a) + " দশমিক " + b.split("").map(function(d){ return BN_ONES[+d]; }).join(" ") + " শতাংশ";
+      });
+      t = t.replace(/(\d+)\.(\d+)/g, function(m, a, b){
+        return bnNumWords(+a) + " দশমিক " + b.split("").map(function(d){ return BN_ONES[+d]; }).join(" ");
+      });
+      t = t.replace(/(\d[\d,]*)\s*%/g, function(m, a){ return bnNumWords(+a.replace(/,/g, "")) + " শতাংশ"; });
+      /* ordinals */
+      var ORD = {1:"প্রথম",2:"দ্বিতীয়",3:"তৃতীয়",4:"চতুর্থ",5:"পঞ্চম",6:"ষষ্ঠ",7:"সপ্তম",8:"অষ্টম",9:"নবম",10:"দশম"};
+      t = t.replace(/(\d+)(ম|য়|র্থ|ষ্ঠ|তম)(?![া-ৌ])/g, function(m, a){
+        return ORD[+a] || (bnNumWords(+a) + "তম");
+      });
+      /* years, then plain numbers */
+      t = t.replace(/\b(1[0-9]{3}|20[0-9]{2})\b/g, function(m){ return bnYearWords(+m); });
+      t = t.replace(/\d[\d,]*/g, function(m){ return bnNumWords(+m.replace(/,/g, "")); });
+      /* symbols a professor would not read aloud */
+      t = t.replace(/[★•#*_`~<>|\\\/^=+]/g, " ")
+           .replace(/\(([^)]*)\)/g, ", $1,")
+           .replace(/\s*—\s*/g, ", ")
+           .replace(/\s+/g, " ").trim();
+      return t;
+    }
+    /* ---- sentence split (decimal/abbreviation safe) ---- */
+    function ttsSentences(text){
+      var t = String(text || "").replace(/\s+/g, " ").trim();
+      if (!t) return [];
+      var guarded = t.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+      var parts = guarded.match(/[^।.!?]+[।.!?]+["'”)]*|[^।.!?]+$/g) || [guarded];
+      var out = [];
+      parts.forEach(function(p){
+        p = p.replace(/\u0001/g, ".").trim();
+        if (!p) return;
+        /* very long sentence: break at commas, professor breaths */
+        while (p.length > 170){
+          var cut = p.lastIndexOf(",", 170);
+          if (cut < 60) cut = p.lastIndexOf(" ", 170);
+          if (cut < 40) break;
+          out.push(p.slice(0, cut + 1).trim());
+          p = p.slice(cut + 1).trim();
+        }
+        if (p) out.push(p);
+      });
+      return out;
+    }
+    /* ---- wrap sentences in spans for highlight ---- */
+    function ttsUnwrap(){
+      document.querySelectorAll(".tts-sent").forEach(function(sp){
+        var parent = sp.parentNode;
+        if (!parent) return;
+        parent.replaceChild(document.createTextNode(sp.textContent), sp);
+        parent.normalize();
+      });
+    }
+    function ttsWrapElement(el, kind, chapterTitle){
+      /* collapse whitespace in text nodes so sentence offsets line up */
+      var pre = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      var pn;
+      while ((pn = pre.nextNode())) pn.nodeValue = pn.nodeValue.replace(/\s+/g, " ");
+      var full = el.textContent || "";
+      var sentences = ttsSentences(full);
+      if (!sentences.length) return [];
+      /* sentence ranges in full text */
+      var ranges = [], pos = 0;
+      sentences.forEach(function(sent){
+        var at = full.indexOf(sent.slice(0, 24), pos);
+        if (at < 0) at = pos;
+        ranges.push([at, Math.min(full.length, at + sent.length)]);
+        pos = at + sent.length;
+      });
+      /* collect text nodes with offsets */
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      var nodes = [], offset = 0, node;
+      while ((node = walker.nextNode())){
+        nodes.push({ node: node, start: offset, end: offset + node.nodeValue.length });
+        offset += node.nodeValue.length;
+      }
+      var items = sentences.map(function(sent, i){
+        return { text: ttsNormalize(sent), raw: sent, els: [], kind: kind,
+                 chapter: chapterTitle,
+                 pause: kind === "heading" ? 750 : kind === "sub" ? 550 : 320 };
+      });
+      /* rebuild each text node into sentence spans (keeps <b> parents) */
+      nodes.slice().reverse().forEach(function(rec){
+        var frag = document.createDocumentFragment();
+        var text = rec.node.nodeValue, local = 0, changed = false;
+        ranges.forEach(function(r, i){
+          var a = Math.max(r[0], rec.start) - rec.start;
+          var b = Math.min(r[1], rec.end) - rec.start;
+          if (b <= a) return;
+          if (a > local) frag.appendChild(document.createTextNode(text.slice(local, a)));
+          var sp = document.createElement("span");
+          sp.className = "tts-sent";
+          sp.textContent = text.slice(a, b);
+          frag.appendChild(sp);
+          items[i].els.unshift(sp);
+          local = b; changed = true;
+        });
+        if (!changed) return;
+        if (local < text.length) frag.appendChild(document.createTextNode(text.slice(local)));
+        rec.node.parentNode.replaceChild(frag, rec.node);
+      });
+      return items.filter(function(it){ return it.text; });
+    }
+    function ttsBuildQueue(chapters){
+      var queue = [];
+      chapters.forEach(function(chEl){
+        var h = chEl.querySelector(".ch-head h4");
+        var badge = chEl.querySelector(".ch-badge");
+        var title = ((badge ? badge.textContent + ": " : "") + (h ? h.textContent : "বই")).trim();
+        if (h) queue = queue.concat(ttsWrapElement(h, "heading", title));
+        chEl.querySelectorAll("h5.ch-sub, p:not(.ch-meta), li").forEach(function(el){
+          if (el.closest(".ch-tools,.lx-explain,.reader-tools,.ch-index")) return;
+          var kind = el.tagName === "H5" ? "sub" : "body";
+          queue = queue.concat(ttsWrapElement(el, kind, title));
+        });
+      });
+      return queue;
+    }
+    function ttsHighlight(item){
+      document.querySelectorAll(".tts-sent.tts-now").forEach(function(sp){
+        sp.classList.remove("tts-now");
+      });
+      if (!item || !item.els.length) return;
+      item.els.forEach(function(sp){ sp.classList.add("tts-now"); });
+      var r = item.els[0].getBoundingClientRect();
+      if (r.top < 110 || r.bottom > window.innerHeight - 170){
+        window.scrollTo({ top: window.scrollY + r.top - 150, behavior: "smooth" });
+      }
+    }
     function stopTTS(){
-      ttsChunks = []; ttsIdx = 0; ttsPaused = false;
+      ttsGen++;
+      ttsQueue = []; ttsIdx = 0; ttsPaused = false;
+      if (ttsKeepAlive){ clearInterval(ttsKeepAlive); ttsKeepAlive = null; }
       try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+      ttsHighlight(null);
+      ttsUnwrap();
       var bar = $("ttsBar"); if (bar) bar.classList.remove("on");
     }
-    function ttsSpeakNext(){
-      if (ttsIdx >= ttsChunks.length){ stopTTS(); return; }
-      var text = ttsChunks[ttsIdx];
-      var u = new SpeechSynthesisUtterance(text);
-      var bn = /[\u0980-\u09FF]/.test(text);
+    function ttsSpeakCurrent(){
+      if (ttsIdx >= ttsQueue.length){
+        toast("পড়া শেষ হয়েছে।");
+        stopTTS(); return;
+      }
+      var gen = ttsGen;
+      var item = ttsQueue[ttsIdx];
+      ttsHighlight(item);
+      if (item.chapter !== ttsChapterTitle){
+        ttsChapterTitle = item.chapter;
+      }
+      $("ttsTitle").textContent = "শোনা হচ্ছে: " + item.chapter +
+        " · বাক্য " + (ttsIdx + 1) + "/" + ttsQueue.length;
+      var bn = /[\u0980-\u09FF]/.test(item.text);
+      var u = new SpeechSynthesisUtterance(item.text);
       u.lang = bn ? "bn-BD" : "en-US";
-      try {
-        var voices = speechSynthesis.getVoices() || [];
-        var v = voices.filter(function(x){ return bn ? /^bn/i.test(x.lang) : /^en/i.test(x.lang); })[0];
-        if (v) u.voice = v;
-        else if (bn && voices.length && !ttsWarned){ ttsWarned = true;
-          toast("ফোনে বাংলা ভয়েস পাওয়া যায়নি — ফোনের ভয়েসেই পড়া হচ্ছে।"); }
-      } catch(e){}
-      u.rate = 0.95;
-      u.onend = function(){ if (!ttsPaused){ ttsIdx++; ttsSpeakNext(); } };
-      u.onerror = function(){ if (!ttsPaused){ ttsIdx++; ttsSpeakNext(); } };
+      var voice = ttsPickVoice(bn);
+      if (voice) u.voice = voice;
+      else if (bn && !ttsWarned){
+        ttsWarned = true;
+        toast("ফোনে বাংলা ভয়েস পাওয়া যায়নি। ফোনের Settings থেকে Text-to-speech-এ বাংলা (বাংলাদেশ) ভয়েস ডাউনলোড করলে স্পষ্ট প্রফেসর-লেকচারের মতো শোনা যাবে। আপাতত ফোনের ভয়েসেই পড়া হচ্ছে।", 7000);
+      }
+      u.rate = item.kind === "heading" ? ttsRate * 0.85
+             : item.kind === "sub" ? ttsRate * 0.92 : ttsRate;
+      u.pitch = 0.98;
+      u.volume = 1;
+      var advanced = false;
+      function advance(){
+        if (advanced || gen !== ttsGen || ttsPaused) return;
+        advanced = true;
+        ttsIdx++;
+        setTimeout(function(){ if (gen === ttsGen && !ttsPaused) ttsSpeakCurrent(); }, item.pause);
+      }
+      u.onend = advance;
+      u.onerror = function(ev){
+        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+        advance();
+      };
       speechSynthesis.speak(u);
+      /* Chrome can silently stall long sessions; nudge resume */
+      if (ttsKeepAlive) clearInterval(ttsKeepAlive);
+      ttsKeepAlive = setInterval(function(){
+        if (gen !== ttsGen || ttsPaused){ clearInterval(ttsKeepAlive); ttsKeepAlive = null; return; }
+        try { if (speechSynthesis.speaking && !speechSynthesis.paused) speechSynthesis.resume(); } catch(e){}
+      }, 8000);
     }
     function startTTS(chEl){
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance){
-        toast("এই ফোনে শোনার সুবিধা নেই।"); return;
+        toast("এই ফোনে শোনার সুবিধা নেই। অন্য ব্রাউজারে খুলে দেখুন।", 5000); return;
       }
       stopTTS();
-      try { speechSynthesis.getVoices(); } catch(e){}
-      var clone = chEl.cloneNode(true);
-      clone.querySelectorAll(".ch-tools,.lx-explain,.ch-meta,.reader-tools,.ch-index").forEach(function(x){ x.remove(); });
-      var text = (clone.textContent || "").replace(/\s+/g, " ").trim();
-      if (!text) return;
-      var parts = text.match(/[^।.!?]+[।.!?]+|[^।.!?]+$/g) || [text];
-      ttsChunks = [];
-      parts.forEach(function(p){
-        p = p.trim(); if (!p) return;
-        while (p.length > 220){ ttsChunks.push(p.slice(0, 220)); p = p.slice(220); }
-        if (p) ttsChunks.push(p);
-      });
-      ttsIdx = 0; ttsPaused = false;
-      var h = chEl.querySelector(".ch-head h4");
-      $("ttsTitle").textContent = "শোনা হচ্ছে: " + (h ? h.textContent : "বই");
+      /* continuous lecture: this chapter and every following chapter */
+      var chapters = [chEl];
+      var sib = chEl.nextElementSibling;
+      while (sib){
+        if (sib.classList && sib.classList.contains("chapter")) chapters.push(sib);
+        sib = sib.nextElementSibling;
+      }
+      ttsQueue = ttsBuildQueue(chapters);
+      if (!ttsQueue.length){ toast("শোনার মতো লেখা পাওয়া যায়নি।"); return; }
+      ttsIdx = 0; ttsPaused = false; ttsChapterTitle = "";
       $("ttsPause").textContent = "থামুন";
       $("ttsBar").classList.add("on");
-      ttsSpeakNext();
+      ttsSyncSpeedUI();
+      var gen = ttsGen;
+      var voices = [];
+      try { voices = speechSynthesis.getVoices() || []; } catch(e){}
+      if (!voices.length){
+        /* voices often load async on Android; wait briefly once */
+        var waited = 0;
+        var iv = setInterval(function(){
+          waited += 200;
+          var v = [];
+          try { v = speechSynthesis.getVoices() || []; } catch(e){}
+          if (v.length || waited >= 1200){
+            clearInterval(iv);
+            if (gen === ttsGen && !ttsPaused) ttsSpeakCurrent();
+          }
+        }, 200);
+      } else {
+        ttsSpeakCurrent();
+      }
     }
     function printChapter(btn){
       var chEl = btn.closest(".chapter"); if (!chEl) return;
@@ -7015,12 +7287,31 @@ function librixCountUp(el, to, fmt){
       var prBtn = t.closest("[data-print-ch]");
       if (prBtn){ printChapter(prBtn); return; }
       if (t.closest("#ttsStop")){ stopTTS(); return; }
+      var rateBtn = t.closest("[data-tts-rate]");
+      if (rateBtn){
+        ttsRate = parseFloat(rateBtn.getAttribute("data-tts-rate")) || 0.82;
+        try { window.localStorage.setItem("librix_tts_rate", String(ttsRate)); } catch(e){}
+        ttsSyncSpeedUI();
+        if (ttsQueue.length && !ttsPaused){
+          /* restart current sentence at the new pace */
+          ttsGen++;
+          try { speechSynthesis.cancel(); } catch(e){}
+          ttsSpeakCurrent();
+        }
+        return;
+      }
       if (t.closest("#ttsPause")){
         if (!window.speechSynthesis) return;
-        if (ttsPaused){ ttsPaused = false; speechSynthesis.resume();
-          $("ttsPause").textContent = "থামুন"; }
-        else { ttsPaused = true; speechSynthesis.pause();
-          $("ttsPause").textContent = "আবার শুনুন"; }
+        if (ttsPaused){
+          ttsPaused = false;
+          $("ttsPause").textContent = "থামুন";
+          if (speechSynthesis.paused) speechSynthesis.resume();
+          else if (!speechSynthesis.speaking && ttsQueue.length) ttsSpeakCurrent();
+        } else {
+          ttsPaused = true;
+          try { speechSynthesis.pause(); } catch(e){}
+          $("ttsPause").textContent = "আবার শুনুন";
+        }
         return;
       }
     });
