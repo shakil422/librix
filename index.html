@@ -591,6 +591,15 @@
           <div id="todayList" style="display:grid;gap:8px;margin-top:10px"></div>
         </div>
 
+        <div class="card" id="srsCard" hidden style="margin-bottom:16px;padding:16px 18px">
+          <p class="founder-role">আজকের রিভিশন<span class="srs-badge" id="srsBadge"></span></p>
+          <div id="srsList" style="margin-top:6px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" class="btn primary" id="btnSrsQuiz" style="padding:8px 16px;min-height:2.5rem">রিভিশন কুইজ শুরু</button>
+            <button type="button" class="btn" id="btnSrsFlash" style="padding:8px 16px;min-height:2.5rem">ফ্ল্যাশকার্ড</button>
+          </div>
+        </div>
+
         <div class="grid grid-2">
           <div class="level-card">
             <h2>আপনার স্তর বেছে নিন — Choose your level</h2>
@@ -898,6 +907,46 @@
         </div>
       </section>
 
+      <!-- ======================= FLASHCARDS ======================= -->
+      <section class="view" id="view-flashcards">
+        <div class="card flash-wrap">
+          <p class="founder-role">ফ্ল্যাশকার্ড</p>
+          <h2 id="flashTitle" style="font-size:1.2rem;margin-top:4px">বই বেছে নিন</h2>
+          <p class="muted small" id="flashSub" style="margin-top:3px">কার্ডে ট্যাপ করলে উত্তর উল্টে আসবে। ডানে সোয়াইপ = জানি, বামে সোয়াইপ = জানি না।</p>
+          <div class="field" style="margin-top:12px">
+            <label for="flashChapter">অধ্যায়</label>
+            <select id="flashChapter"></select>
+          </div>
+          <div class="qbar" style="margin-top:14px"><i id="flashBarFill" style="width:0%"></i></div>
+          <p class="muted small" id="flashProgress" style="margin-top:6px"></p>
+          <div class="flash-scene">
+            <button type="button" class="flash-card" id="flashCard" aria-label="ফ্ল্যাশকার্ড — ট্যাপ করে উল্টান">
+              <span class="flash-inner" id="flashInner">
+                <span class="flash-face front">
+                  <span class="flash-kind" id="flashKindFront"></span>
+                  <span class="flash-text" id="flashFront"></span>
+                  <span class="flash-hint">ট্যাপ করে উত্তর দেখুন</span>
+                </span>
+                <span class="flash-face back">
+                  <span class="flash-kind" id="flashKindBack"></span>
+                  <span class="flash-text" id="flashBack"></span>
+                  <span class="flash-hint">জানি / জানি না বেছে নিন</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="flash-actions">
+            <button type="button" class="btn flash-dont" id="btnFlashDont">জানি না</button>
+            <button type="button" class="btn flash-know" id="btnFlashKnow">জানি</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" class="btn" id="btnFlashPrev" style="padding:8px 16px;min-height:2.5rem">← আগের কার্ড</button>
+            <button type="button" class="btn" id="btnFlashShuffle" style="padding:8px 16px;min-height:2.5rem">এলোমেলো করুন</button>
+            <button type="button" class="btn" data-goto="library" style="padding:8px 16px;min-height:2.5rem">অন্য বই বেছে নিন</button>
+          </div>
+        </div>
+      </section>
+
       <!-- ======================= PROGRESS ======================= -->
       <section class="view" id="view-progress">
         <div class="card">
@@ -994,7 +1043,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v5.7</p>
+          <p class="muted small">Version v5.8</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1155,7 +1204,7 @@
           <a href="mailto:shakil422@gmail.com">Contact: shakil422@gmail.com</a>
         </nav>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p>Librix <strong>v5.7</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p>Librix <strong>v5.8</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <nav class="muted small" aria-label="স্তরভিত্তিক পেজ" style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:6px"><a href="ssc/">SSC নোট</a><a href="hsc/">HSC নোট</a><a href="honours/">Honours নোট</a><a href="masters/">Masters নোট</a><a href="degree/">Degree নোট</a><a href="bcs/">BCS প্রস্তুতি</a></nav>
         <p>© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
@@ -1519,6 +1568,29 @@
       .share-ic.cp{ background:var(--surface-2); color:var(--brand-strong); border:1px solid var(--line); }
       .share-ic.nt{ background:var(--brand-solid); }
       @media (prefers-reduced-motion: reduce){ .share-sheet{ animation:none !important; } }
+      /* ---- Spaced repetition + flashcards ---- */
+      .srs-badge{ display:inline-block; background:var(--accent-soft); color:var(--accent);
+        font-weight:800; font-size:.78rem; border-radius:999px; padding:2px 10px; margin-left:8px; vertical-align:middle; }
+      .srs-item{ padding:8px 0; border-top:1px solid var(--line); }
+      .srs-item:first-child{ border-top:0; }
+      .flash-wrap{ max-width:640px; margin:0 auto; }
+      .flash-scene{ perspective:1200px; margin:16px 0; }
+      .flash-card{ position:relative; width:100%; min-height:260px; border:0; padding:0; background:none;
+        cursor:pointer; font:inherit; color:var(--ink); text-align:center; -webkit-tap-highlight-color:transparent; }
+      .flash-inner{ position:relative; width:100%; min-height:260px; transition:transform .45s ease; transform-style:preserve-3d; }
+      .flash-card.flipped .flash-inner{ transform:rotateY(180deg); }
+      .flash-face{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:10px; padding:26px 22px; border:1px solid var(--line); border-radius:18px; background:var(--surface);
+        box-shadow:var(--shadow); backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:auto; }
+      .flash-face.back{ transform:rotateY(180deg); background:var(--brand-soft); }
+      .flash-kind{ font-size:.75rem; font-weight:800; letter-spacing:.04em; color:var(--brand-strong); text-transform:uppercase; }
+      .flash-text{ font-size:1.12rem; line-height:1.65; font-weight:600; white-space:pre-wrap; }
+      .flash-hint{ font-size:.8rem; color:var(--muted); }
+      .flash-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+      .flash-actions .btn{ flex:1 1 140px; min-height:3rem; font-weight:800; }
+      .flash-know{ background:var(--green-soft) !important; color:var(--green) !important; border-color:var(--green) !important; }
+      .flash-dont{ background:var(--red-soft) !important; color:var(--red) !important; border-color:var(--red) !important; }
+      @media (prefers-reduced-motion: reduce){ .flash-inner{ transition:none; } }
 </style>
 
     
@@ -1547,6 +1619,8 @@
       lastRead: null,       // {k,title,dept,ch,chTitle,when}
       rev: {},              // "bookKey:ch" -> {title,dept,ch,chTitle,last,iv}
       retryQ: [],           // question texts missed recently, re-served sooner
+      srs: {},              // hash -> {q,cat,due,iv,ease,lapses,reps,last}
+      flash: { prog:{} },   // cardId -> {s:"k"|"u",last}
       activity: { lastDay:"", streak:0, todayDay:"", todayCount:0 }
     };
 
@@ -1674,6 +1748,7 @@
       renderStreakCard();
       renderResumeCard();
       renderTodayCard();
+      renderSrsCard();
     }
     function dayKey(d){
       d = d || new Date();
@@ -1828,6 +1903,294 @@
 
     
 
+
+    /* ---- Spaced repetition (simple SM-2 style) + flashcards ----
+       A missed question gets a due date; answering it right pushes
+       the next review further out (1 -> 3 -> 7 -> 15 -> 30 -> 60
+       days, eased by how often it was missed), answering wrong
+       brings it back tomorrow. Old retryQ entries migrate in as
+       due today, so nothing already saved is lost. Flashcard
+       "জানি না" cards join the same revision queue. All of it
+       lives in state.srs / state.flash and saves through the
+       IndexedDB + localStorage dual-write path. */
+    function srsHash(text){
+      var h1 = 5381, h2 = 52711, t = String(text || "");
+      for (var i=0;i<t.length;i++){ var c = t.charCodeAt(i); h1 = ((h1<<5)+h1+c)>>>0; h2 = ((h2<<5)+h2^c)>>>0; }
+      return "s" + h1.toString(36) + "-" + h2.toString(36);
+    }
+    function addDaysKey(key, n){
+      var p = String(key).split("-");
+      var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2] + n));
+      var pad = function(x){ return (x < 10 ? "0" : "") + x; };
+      return d.getUTCFullYear() + "-" + pad(d.getUTCMonth()+1) + "-" + pad(d.getUTCDate());
+    }
+    function srsStore(){ return state.srs || (state.srs = {}); }
+    function srsMigrateRetry(){
+      var store = srsStore(), today = dayKey(), changed = false;
+      (state.retryQ || []).forEach(function(t){
+        var k = srsHash(t);
+        if (!store[k]){
+          store[k] = { q:String(t).slice(0, 600), cat:"", due:today, iv:0,
+                       ease:2.5, lapses:1, reps:0, last:"" };
+          changed = true;
+        }
+      });
+      return changed;
+    }
+    function srsPrune(){
+      var store = srsStore(), keys = Object.keys(store);
+      if (keys.length <= 500) return;
+      keys.sort(function(a, b){ return String(store[a].due).localeCompare(String(store[b].due)); });
+      keys.slice(0, keys.length - 500).forEach(function(k){ delete store[k]; });
+    }
+    function srsReview(item, correct){
+      if (!item || !item.q) return;
+      var store = srsStore(), k = srsHash(item.q), today = dayKey();
+      var rec = store[k];
+      if (!correct){
+        if (!rec) rec = store[k] = { q:String(item.q).slice(0, 600), cat:item.cat || "",
+                                     due:today, iv:0, ease:2.5, lapses:0, reps:0, last:"" };
+        rec.cat = item.cat || rec.cat;
+        rec.lapses = (rec.lapses || 0) + 1;
+        rec.ease = Math.max(1.3, (rec.ease || 2.5) - 0.2);
+        rec.iv = 1;
+        rec.due = addDaysKey(today, 1);
+        rec.last = today;
+      } else if (rec){
+        rec.reps = (rec.reps || 0) + 1;
+        rec.ease = Math.min(2.8, (rec.ease || 2.5) + 0.05);
+        var ladder = [1, 3, 7, 15, 30, 60], next = 60;
+        for (var i=0;i<ladder.length;i++){ if (ladder[i] > (rec.iv || 0)){ next = ladder[i]; break; } }
+        rec.iv = Math.min(60, Math.max(next, Math.round((rec.iv || 1) * rec.ease)));
+        rec.due = addDaysKey(today, rec.iv);
+        rec.last = today;
+      }
+      srsPrune();
+    }
+    function srsAddCard(front, cat){
+      var store = srsStore(), k = srsHash(front), today = dayKey();
+      var rec = store[k];
+      if (!rec) rec = store[k] = { q:String(front).slice(0, 600), cat:cat || "ফ্ল্যাশকার্ড",
+                                   due:today, iv:0, ease:2.5, lapses:0, reps:0, last:"" };
+      rec.lapses = (rec.lapses || 0) + 1;
+      rec.ease = Math.max(1.3, (rec.ease || 2.5) - 0.2);
+      rec.iv = 1; rec.due = today; rec.last = today;
+      srsPrune();
+    }
+    function srsDueList(){
+      srsMigrateRetry();
+      var today = dayKey(), store = srsStore();
+      return Object.keys(store).map(function(k){ return store[k]; })
+        .filter(function(r){ return r.due <= today; })
+        .sort(function(a, b){ return String(a.due).localeCompare(String(b.due)); });
+    }
+    function renderSrsCard(){
+      var card = $("srsCard"), list = $("srsList");
+      if (!card || !list) return;
+      var due = srsDueList(), total = Object.keys(srsStore()).length;
+      if (!due.length && !total){ card.hidden = true; return; }
+      card.hidden = false;
+      $("srsBadge").textContent = due.length ? bnNumHome(due.length) + "টি বাকি" : "আজ বাকি নেই";
+      if (due.length){
+        list.innerHTML = due.slice(0, 3).map(function(r){
+          return '<div class="srs-item"><p class="muted small">' + esc(r.q) + "</p></div>";
+        }).join("") + (due.length > 3
+          ? '<p class="muted small">আরও ' + bnNumHome(due.length - 3) + "টি প্রশ্ন রিভিশনের অপেক্ষায়।</p>" : "");
+      } else {
+        var next = Object.keys(srsStore()).map(function(k){ return srsStore()[k].due; }).sort()[0];
+        list.innerHTML = '<p class="muted small">আজকের রিভিশন শেষ। পরের রিভিশন ' +
+          esc(next || "") + " তারিখে — মোট " + bnNumHome(total) + "টি প্রশ্ন নজরে আছে।</p>";
+      }
+      $("btnSrsQuiz").disabled = !due.length;
+    }
+
+    /* ---- Flashcards: built on the fly from one book's own
+       kp / terms / dates / sq, so no extra data is downloaded
+       beyond the book the student already opened. ---- */
+    var flashSession = null;
+    function splitPair(text){
+      var t = String(text == null ? "" : text);
+      var at = t.indexOf(" — ");
+      if (at === -1) at = t.indexOf(" - ");
+      if (at === -1) return null;
+      return [t.slice(0, at).trim(), t.slice(at + 3).trim()];
+    }
+    function buildFlashCards(n, bookKey, chapterIdx){
+      var cards = [];
+      function push(kind, front, back){
+        front = String(front || "").trim(); back = String(back || "").trim();
+        if (!front || !back || front === back) return;
+        cards.push({ id:srsHash(bookKey + "|" + front + "|" + back), kind:kind,
+                     front:front.slice(0, 600), back:back.slice(0, 1200) });
+      }
+      var src = n;
+      if (chapterIdx != null && chapterIdx >= 0 && n.ch && n.ch[chapterIdx]){
+        var ctx = deepCtx(n);
+        src = { kp:ctx.kp[chapterIdx] || [], terms:ctx.terms[chapterIdx] || [],
+                dates:ctx.dates[chapterIdx] || [], sq:ctx.sq[chapterIdx] || [] };
+      }
+      (src.terms || []).forEach(function(t){
+        var pr = splitPair(t);
+        if (pr) push("পরিভাষা", pr[0], pr[1]); else push("পরিভাষা", "এই পরিভাষাটির অর্থ মনে করুন", t);
+      });
+      (src.dates || []).forEach(function(t){
+        var pr = splitPair(t);
+        if (pr) push("সাল-তারিখ", pr[1] + " — কোন সাল/তারিখ?", pr[0]);
+        else push("সাল-তারিখ", "এই তারিখটি মনে করুন", t);
+      });
+      (src.sq || []).forEach(function(x){ if (x && x.q && x.a) push("সংক্ষিপ্ত প্রশ্ন", x.q, x.a); });
+      (src.kp || []).forEach(function(t){ push("মূল তথ্য", "মূল তথ্যটি মনে করুন — তারপর উল্টে মিলিয়ে নিন", t); });
+      var seen = {}, uniq = [];
+      cards.forEach(function(c){ if (!seen[c.id]){ seen[c.id] = 1; uniq.push(c); } });
+      var prog = (state.flash && state.flash.prog) || {};
+      function rank(c){ var p = prog[c.id]; return !p ? 1 : (p.s === "u" ? 0 : 2); }
+      uniq = shuffle(uniq);
+      uniq.sort(function(a, b){ return rank(a) - rank(b); });
+      return uniq.slice(0, 120);
+    }
+    function flashBookByKey(key){
+      var parts = String(key || "").split("-");
+      var dept = ALL_DEPTS[+parts[0]];
+      return dept ? (BOOKS_BY_DEPT[dept] || [])[+parts[1]] : null;
+    }
+    function openFlashcards(book, chapterIdx){
+      if (!book){ go("library"); toast("আগে একটি বই বেছে নিন — বই খুললেই ফ্ল্যাশকার্ড বাটন পাবেন।"); return; }
+      toast("ফ্ল্যাশকার্ড তৈরি হচ্ছে…");
+      loadBookNotes(book).then(function(n){
+        flashSession = { book:book, notes:n, chapter:(chapterIdx == null ? -1 : chapterIdx),
+                         cards:[], idx:0, flipped:false, known:0, unknown:0, moved:false };
+        var sel = $("flashChapter");
+        var opts = '<option value="-1">পুরো বই</option>';
+        (n.ch || []).forEach(function(c, i){
+          opts += '<option value="' + i + '">অধ্যায় ' + bnNum(i + 1) + " · " +
+                  esc(String(c.h || "").slice(0, 60)) + "</option>";
+        });
+        sel.innerHTML = opts;
+        sel.value = String(flashSession.chapter);
+        flashRebuild();
+        go("flashcards");
+      }).catch(function(){ toast("বইটি লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"); });
+    }
+    function flashRebuild(){
+      if (!flashSession) return;
+      var b = flashSession.book;
+      flashSession.cards = buildFlashCards(flashSession.notes, b.di + "-" + b.idx,
+                                           flashSession.chapter >= 0 ? flashSession.chapter : null);
+      flashSession.idx = 0; flashSession.flipped = false;
+      flashSession.known = 0; flashSession.unknown = 0;
+      $("flashTitle").textContent = b.t;
+      renderFlashCard();
+    }
+    function renderFlashCard(){
+      if (!flashSession) return;
+      var cards = flashSession.cards, card = cards[flashSession.idx];
+      var done = flashSession.known + flashSession.unknown;
+      $("flashBarFill").style.width = (cards.length ? Math.min(100, done / cards.length * 100) : 0) + "%";
+      if (!card){
+        $("flashKindFront").textContent = "শেষ";
+        $("flashFront").textContent = cards.length
+          ? "এই সেট শেষ — জানি " + bnNum(flashSession.known) + "টি, জানি না " + bnNum(flashSession.unknown) + "টি। জানি না কার্ডগুলো আজকের রিভিশনে যোগ হয়েছে।"
+          : "এই বইয়ে ফ্ল্যাশকার্ড বানানোর মতো তথ্য পাওয়া যায়নি।";
+        $("flashKindBack").textContent = "";
+        $("flashBack").textContent = "";
+        $("flashProgress").textContent = "";
+        $("flashCard").classList.remove("flipped");
+        return;
+      }
+      $("flashKindFront").textContent = card.kind;
+      $("flashFront").textContent = card.front;
+      $("flashKindBack").textContent = card.kind + " · উত্তর";
+      $("flashBack").textContent = card.back;
+      $("flashCard").classList.toggle("flipped", !!flashSession.flipped);
+      $("flashProgress").textContent = "কার্ড " + bnNum(flashSession.idx + 1) + " / " + bnNum(cards.length) +
+        " · জানি " + bnNum(flashSession.known) + " · জানি না " + bnNum(flashSession.unknown);
+    }
+    function flashAnswer(known){
+      if (!flashSession) return;
+      var card = flashSession.cards[flashSession.idx];
+      if (!card) return;
+      if (!state.flash) state.flash = { prog:{} };
+      if (!state.flash.prog) state.flash.prog = {};
+      state.flash.prog[card.id] = { s: known ? "k" : "u", last:dayKey() };
+      var keys = Object.keys(state.flash.prog);
+      if (keys.length > 3000)
+        keys.slice(0, keys.length - 3000).forEach(function(k){ delete state.flash.prog[k]; });
+      if (known) flashSession.known++;
+      else { flashSession.unknown++; srsAddCard(card.kind === "মূল তথ্য" ? card.back : card.front, "ফ্ল্যাশকার্ড · " + flashSession.book.t); }
+      flashSession.idx++;
+      flashSession.flipped = false;
+      scheduleSave();
+      renderFlashCard();
+    }
+    document.addEventListener("click", function(e){
+      var t = e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest("#btnSrsQuiz")){ startQuiz({ category:"All", mode:"unlimited" }); return; }
+      if (t.closest("#btnSrsFlash")){
+        var lr = state.lastRead;
+        openFlashcards(lr ? flashBookByKey(lr.k) : null, lr ? lr.ch : null);
+        return;
+      }
+      var fb = t.closest("[data-flash-book]");
+      if (fb){ openFlashcards(flashBookByKey(fb.getAttribute("data-flash-book")), null); return; }
+      var fc = t.closest("[data-flash-ch]");
+      if (fc){
+        var cardEl = fc.closest(".book");
+        if (cardEl){
+          var dept = cardEl.getAttribute("data-dept");
+          var bk = (BOOKS_BY_DEPT[dept] || [])[+cardEl.getAttribute("data-idx")];
+          openFlashcards(bk, +fc.getAttribute("data-flash-ch"));
+        }
+        return;
+      }
+      if (t.closest("#flashCard")){
+        if (flashSession && !flashSession.moved){
+          flashSession.flipped = !flashSession.flipped;
+          renderFlashCard();
+        }
+        if (flashSession) flashSession.moved = false;
+        return;
+      }
+      if (t.closest("#btnFlashKnow")){ flashAnswer(true); return; }
+      if (t.closest("#btnFlashDont")){ flashAnswer(false); return; }
+      if (t.closest("#btnFlashPrev")){
+        if (flashSession && flashSession.idx > 0){
+          flashSession.idx--; flashSession.flipped = false; renderFlashCard();
+        }
+        return;
+      }
+      if (t.closest("#btnFlashShuffle")){ flashRebuild(); return; }
+    });
+    document.addEventListener("change", function(e){
+      if (e.target && e.target.id === "flashChapter" && flashSession){
+        flashSession.chapter = +e.target.value;
+        flashRebuild();
+      }
+    });
+    (function(){
+      var startX = null, startY = null;
+      document.addEventListener("touchstart", function(e){
+        if (!e.target.closest || !e.target.closest("#flashCard")) return;
+        var t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY;
+      }, { passive:true });
+      document.addEventListener("touchend", function(e){
+        if (startX === null || !e.target.closest || !e.target.closest("#flashCard")) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - startX, dy = t.clientY - startY;
+        startX = null; startY = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4 && flashSession){
+          flashSession.moved = true;
+          flashAnswer(dx > 0);
+        }
+      }, { passive:true });
+      document.addEventListener("keydown", function(e){
+        if (currentView !== "flashcards" || !flashSession) return;
+        if (e.key === "ArrowRight"){ e.preventDefault(); flashAnswer(true); }
+        else if (e.key === "ArrowLeft"){ e.preventDefault(); flashAnswer(false); }
+        else if (e.key === " "){ e.preventDefault(); flashSession.flipped = !flashSession.flipped; renderFlashCard(); }
+      });
+    })();
+
     /* ============================================================
        Lazy data layer (performance architecture for low-end phones)
        Book notes, the question bank and generated-question inputs
@@ -1902,7 +2265,7 @@
       var out = { state:{ goal:60, quizMinutes:0, quizzes:0, scores:[], best:null, bestStreak:0,
                     subjectQuiz:{}, week:[0,0,0,0,0,0,0], weekStart:weekStartKey(), notes:[],
                     topicQuiz:{}, readerFont:100, bookmarks:[], lastRead:null,
-                    rev:{}, retryQ:[],
+                    rev:{}, retryQ:[], srs:{}, flash:{ prog:{} },
                     activity:{ lastDay:"", streak:0, todayDay:"", todayCount:0 } },
                   userQuestions:[], reports:[], seen:null,
                   meta:{ savedAt:0, firstSeenAt:0, lastExportAt:0, backupOff:false, backupSnoozeUntil:0 } };
@@ -1963,6 +2326,31 @@
       if (Array.isArray(st.retryQ))
         out.state.retryQ = st.retryQ.filter(function(x){ return typeof x === "string" && x; })
           .map(function(x){ return x.slice(0, 600); }).slice(-100);
+      if (st.srs && typeof st.srs === "object" && !Array.isArray(st.srs)){
+        Object.keys(st.srs).slice(0, 600).forEach(function(k){
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+          var r = st.srs[k]; if (!r || typeof r !== "object") return;
+          var q = strCap(r.q, 600).trim(); if (!q) return;
+          var due = strCap(r.due, 12);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) due = dayKey();
+          var ease = Number(r.ease);
+          out.state.srs[String(k).slice(0, 40)] = { q:q, cat:strCap(r.cat, 80),
+            due:due, iv:Math.max(0, Math.min(60, numCap(r.iv, 60))),
+            ease:(isFinite(ease) ? Math.max(1.3, Math.min(2.8, ease)) : 2.5),
+            lapses:numCap(r.lapses, 100000), reps:numCap(r.reps, 100000),
+            last:/^\d{4}-\d{2}-\d{2}$/.test(strCap(r.last, 12)) ? strCap(r.last, 12) : "" };
+        });
+      }
+      if (st.flash && typeof st.flash === "object" && !Array.isArray(st.flash) &&
+          st.flash.prog && typeof st.flash.prog === "object" && !Array.isArray(st.flash.prog)){
+        Object.keys(st.flash.prog).slice(0, 3000).forEach(function(k){
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+          var r = st.flash.prog[k]; if (!r || typeof r !== "object") return;
+          if (r.s !== "k" && r.s !== "u") return;
+          out.state.flash.prog[String(k).slice(0, 60)] = { s:r.s,
+            last:/^\d{4}-\d{2}-\d{2}$/.test(strCap(r.last, 12)) ? strCap(r.last, 12) : "" };
+        });
+      }
       if (st.activity && typeof st.activity === "object" && !Array.isArray(st.activity)){
         out.state.activity = { lastDay:strCap(st.activity.lastDay, 12),
           streak:numCap(st.activity.streak, 100000),
@@ -2017,6 +2405,9 @@
       state.lastRead = norm.state.lastRead || null;
       state.rev = norm.state.rev || {};
       state.retryQ = norm.state.retryQ || [];
+      state.srs = norm.state.srs || {};
+      state.flash = norm.state.flash || { prog:{} };
+      srsMigrateRetry();
       state.activity = norm.state.activity || { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       state.editingNote = null;
       backupMeta = norm.meta || backupMeta;
@@ -2038,7 +2429,8 @@
                        subjectQuiz:state.subjectQuiz, week:state.week, weekStart:state.weekStart,
                        notes:state.notes, topicQuiz:state.topicQuiz, readerFont:state.readerFont,
                        bookmarks:state.bookmarks, lastRead:state.lastRead, rev:state.rev,
-                       retryQ:state.retryQ, activity:state.activity },
+                       retryQ:state.retryQ, srs:state.srs, flash:state.flash,
+                       activity:state.activity },
                userQuestions:userQuestions, reports:savedReports,
                seen:(typeof seenIds !== "undefined" && Array.isArray(seenIds)) ? seenIds.slice(-2000) : [],
                meta:{ savedAt:backupMeta.savedAt, firstSeenAt:backupMeta.firstSeenAt,
@@ -3400,6 +3792,7 @@
            in three, the rest stays varied. */
         var retry = {};
         (state.retryQ || []).forEach(function(t){ retry[t] = 1; });
+        srsDueList().forEach(function(r){ retry[r.q] = 1; });
         var weakKey = {};
         weakTopicRows().forEach(function(r){ weakKey[r.k] = 1; });
         var focus = [], rest = [];
@@ -3417,7 +3810,17 @@
           unseen = mixed;
         }
       }
-      return unseen.concat(seenList);
+      /* Due revision questions lead the deck, whatever tier or
+         seen-state they were in — today's review comes first. */
+      var dueTexts = {};
+      srsDueList().forEach(function(r){ dueTexts[r.q] = 1; });
+      var all = unseen.concat(seenList);
+      if (Object.keys(dueTexts).length){
+        var duePart = all.filter(function(q){ return dueTexts[q.q]; });
+        if (duePart.length)
+          all = duePart.concat(all.filter(function(q){ return !dueTexts[q.q]; }));
+      }
+      return all;
     }
     function pickClassicRound(deck, count){
       /* Deck is already unseen-first, so the opening set differs each session. */
@@ -3626,6 +4029,7 @@
       var retryAt = retryList.indexOf(item.q);
       if (!correct && retryAt === -1){ retryList.push(item.q); if (retryList.length > 100) retryList.splice(0, retryList.length - 100); }
       if (correct && retryAt !== -1) retryList.splice(retryAt, 1);
+      srsReview(item, correct);
       quiz.lastChosen = quiz.dispOpts[i];
       quiz.answers.push({ q: quiz.dispQ, bq: item.q, cat: item.cat, chosen: quiz.dispOpts[i], correctAns: quiz.dispOpts[quiz.dispA], ok: correct, gen: !!item.gen, ex: item.ex || "" });
       scheduleSave(); /* subject accuracy persists across reloads */
@@ -4322,6 +4726,7 @@ function librixCountUp(el, to, fmt){
         '<button type="button" class="rt-btn share-rt" data-share="book">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>শেয়ার করুন</button>' +
         '<input type="search" data-reader-search placeholder="এই বইয়ের ভেতরে খুঁজুন…" aria-label="বইয়ের ভেতরে সার্চ" />' +
         '<button type="button" class="rt-btn" data-reader-find>খুঁজুন</button>' +
+        '<button type="button" class="rt-btn" data-flash-book="' + key + '">ফ্ল্যাশকার্ড</button>' +
         '<button type="button" class="rt-btn" data-reader-next hidden>পরেরটি</button>' +
         '<span class="rt-count" data-reader-count></span></div>';
     }
@@ -4368,6 +4773,7 @@ function librixCountUp(el, to, fmt){
               (isBookmarked(book.di + "-" + book.idx, i) ? "বুকমার্ক করা আছে" : "বুকমার্ক করুন") +
               '</button>' : "") +
             '<button type="button" class="rt-btn" data-simplify-ch="' + i + '">সহজ করে বুঝিয়ে দাও</button>' +
+            (book ? '<button type="button" class="rt-btn" data-flash-ch="' + i + '">অধ্যায়ের ফ্ল্যাশকার্ড</button>' : "") +
             '</div></div>' +
             '<div class="lx-explain" data-simplify-out hidden></div>' +
             para(body);
@@ -5269,7 +5675,7 @@ function librixCountUp(el, to, fmt){
       state.notes = []; state.editingNote = null;
       state.topicQuiz = {}; state.readerFont = 100; state.bookmarks = [];
       state.lastRead = null;
-      state.rev = {}; state.retryQ = [];
+      state.rev = {}; state.retryQ = []; state.srs = {}; state.flash = { prog:{} };
       state.activity = { lastDay:"", streak:0, todayDay:"", todayCount:0 };
       userQuestions = []; savedReports = []; deckBankCache = {};
       if (saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
