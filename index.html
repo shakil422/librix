@@ -86,7 +86,7 @@
       "applicationSubCategory": "Study notes, MCQ quiz and BCS preparation",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
-      "softwareVersion": "6.6",
+      "softwareVersion": "6.7",
       "inLanguage": [
         "bn",
         "en"
@@ -1149,7 +1149,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v6.6</p>
+          <p class="muted small">Version v6.7</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
           <ul>
@@ -1334,7 +1334,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="mailto:shakil422@gmail.com">shakil422@gmail.com</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করুন</button>
-        <p class="footer-ver">Librix <strong>v6.6</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
+        <p class="footer-ver">Librix <strong>v6.7</strong> · Developed by <strong>Md. Shakil Ahmed</strong></p>
         <p class="footer-copy">© 2026 Librix. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -5577,7 +5577,7 @@ function librixCountUp(el, to, fmt){
       if (libMode === "level"){
         $("libBrowseHead").textContent = libCurrentLevel + " · " + levelBn(libCurrentLevel) + " — সব বই একসাথে";
         $("libBackBtn").textContent = "← সব স্তরের মেনু";
-        $("libCountLine").textContent = bnNum(foundCount) + "টি বই · গ্রুপ অনুযায়ী সাজানো";
+        $("libCountLine").textContent = bnNum(foundCount) + "টি বই · বিভাগ, বর্ষ ও কোর্স কোড অনুযায়ী সাজানো";
       } else if (libMode === "search"){
         $("libBrowseHead").textContent = "খোঁজার ফলাফল — সব স্তর থেকে";
         $("libBackBtn").textContent = libCurrentLevel ? "← " + libCurrentLevel + " মেনুতে ফিরুন" : "← সব স্তরের মেনু";
@@ -5675,6 +5675,32 @@ function librixCountUp(el, to, fmt){
       var t = normQ((b.topic||"") + " " + (b.t||""));
       var m = /(?:অনার্স|honours|honors)\s*([1-4])/.exec(t) || /\b([1-4])(?:st|nd|rd|th)\s*(?:year|বর্ষ)/.exec(t) || /([1-4])(?:ম|য়|র্থ)\s*বর্ষ/.exec(t);
       return m ? parseInt(m[1],10) : 0;
+    }
+    /* v6.7 book serial: inside a department-year group, books follow
+       course-code order. Books without a code come after the coded
+       major/compulsory courses, ordered compulsory -> major ->
+       non-major -> optional -> reference. Display-time sort only:
+       b.idx/di (deep links, data files) never change. */
+    function bookSerial(b){
+      if (b._serial) return b._serial;
+      var t = normQ((b.topic||"") + " " + (b.t||""));
+      var m = /কোর্স কোড\s*(\d{4,})/.exec(t) || /course code\s*(\d{4,})/.exec(t);
+      var code = m ? parseInt(m[1], 10) : 0;
+      var cat = /আবশ্যিক|বাধ্যতামূলক/.test(t) ? 0
+        : /নন-মেজর|non-major/.test(t) ? 2
+        : /ঐচ্ছিক|optional/.test(t) ? 3
+        : /সহায়ক/.test(b.grp||"") ? 4 : 1;
+      /* Coded major/compulsory courses lead in code order; non-major
+         and optional courses follow even when they carry a code. */
+      var bucket = (code && cat <= 1) ? 0 : 1 + cat;
+      b._serial = { bucket: bucket, code: code || 99999999 };
+      return b._serial;
+    }
+    function bookSerialCmp(x, y){
+      var a = bookSerial(x.b), c = bookSerial(y.b);
+      if (a.bucket !== c.bucket) return a.bucket - c.bucket;
+      if (a.code !== c.code) return a.code - c.code;
+      return x.seq - y.seq;
     }
     function parseLibQuery(raw){
       var q = " " + normQ(raw).trim() + " ";
@@ -5821,7 +5847,7 @@ function librixCountUp(el, to, fmt){
       items.forEach(function(item, i){
         if (item.b.grp !== libLastGroup){
           libLastGroup = item.b.grp;
-          var head = libMode === "level" ? item.b.grp.replace(/^[^\u00b7]+ \u00b7 /, "") : item.b.grp;
+          var head = item.b.grp.replace(/^Honours \u00b7 /, "");
           html += '<h3 class="lib-group-head">' + esc(head) + "</h3>";
         }
         html += bookCardHTML(item.dept, item.b, uniName, withRise ? i : -1);
@@ -5876,7 +5902,7 @@ function librixCountUp(el, to, fmt){
         var g = LX_META.groupRank[x.b.grp] - LX_META.groupRank[y.b.grp];
         if (g) return g;
         if (y.score !== x.score) return y.score - x.score;
-        return x.seq - y.seq;
+        return bookSerialCmp(x, y);
       });
       libFoundCache = found;
       /* Every list pages 24 cards at a time. Rendering a whole level
