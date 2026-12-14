@@ -13,7 +13,7 @@
    caches are deleted on activate. */
 "use strict";
 
-var CACHE_VERSION = "librix-v26.1";
+var CACHE_VERSION = "librix-v26.3";
 var SHELL_CACHE = CACHE_VERSION + "-shell";
 var RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
