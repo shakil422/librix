@@ -13,7 +13,7 @@
    caches are deleted on activate. */
 "use strict";
 
-var CACHE_VERSION = "librix-v8.2";
+var CACHE_VERSION = "librix-v25.1";
 var SHELL_CACHE = CACHE_VERSION + "-shell";
 var RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
@@ -27,6 +27,7 @@ function rootUrl(path) { return new URL(ROOT + path, self.location.href).href; }
 var SHELL_FILES = [
   "",
   "index.html",
+  "offline.html",
   "assets/manifest.json",
   "assets/icon-192.png",
   "assets/icon-512.png",
@@ -79,7 +80,10 @@ function networkFirst(request) {
       if (request.mode === "navigate") {
         /* Offline shell: the app itself opens; data files that were
            never fetched will show the app's own retry message. */
-        return caches.match(rootUrl("index.html"), { ignoreSearch: true });
+        return caches.match(rootUrl("index.html"), { ignoreSearch: true })
+          .then(function (shell) {
+            return shell || caches.match(rootUrl("offline.html"), { ignoreSearch: true });
+          });
       }
       throw new Error("offline and not cached");
     });

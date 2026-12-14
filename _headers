@@ -1,0 +1,36 @@
+# Librix — Cloudflare Pages headers (ignored harmlessly by GitHub Pages).
+# Security headers on every response.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
+
+# App shell: short cache so updates reach students fast; SW handles offline.
+/index.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/offline.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Book/question JSON: filenames are stable (not content-hashed) and books
+# are deepened over time, so long-but-revalidating cache instead of
+# immutable — edge serves instantly, updates land within the SWR window.
+/assets/data/*.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Truly static assets (icons, images, manifest): long cache.
+/assets/*.png
+  Cache-Control: public, max-age=2592000, immutable
+/assets/*.webp
+  Cache-Control: public, max-age=2592000, immutable
+/assets/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/manifest.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icon.webp
+  Cache-Control: public, max-age=2592000, immutable
