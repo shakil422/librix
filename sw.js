@@ -3,7 +3,7 @@
    deleted on activate and the new worker takes over immediately
    (skipWaiting + clients.claim), so students never stick on a stale
    version. The page reloads once on controllerchange (quiz-safe). */
-var CACHE_NAME = "librix-v32.8";
+var CACHE_NAME = "librix-v32.9";
 var SCOPE = self.registration.scope; /* root on live site, assets/ in fallback */
 var BASE = SCOPE.replace(/assets\/$/, ""); /* app root either way */
 var SHELL = [
