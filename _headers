@@ -7,15 +7,18 @@
   X-Frame-Options: SAMEORIGIN
   Cross-Origin-Opener-Policy: same-origin
 
-# App shell: short cache so updates reach students fast; SW handles offline.
+# App shell + service worker: never cache, so a new version is picked
+# up immediately (audit 2026-12-15 point 9); SW handles offline.
 /index.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: no-cache, no-store, must-revalidate
 /
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: no-cache, no-store, must-revalidate
 /offline.html
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /sw.js
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: no-cache, no-store, must-revalidate
+/assets/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
 
 # Book/question JSON: filenames are stable (not content-hashed) and books
 # are deepened over time, so long-but-revalidating cache instead of
