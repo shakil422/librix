@@ -128,8 +128,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://ucgvspbnlfekulssduby.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://text.pollinations.ai" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Merriweather:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root{
         --bg:#F3F5FA; --surface:#FFFFFF; --surface-2:#EBEEF6; --ink:#131A2C; --muted:#5A6579;
@@ -634,8 +634,14 @@
           <div class="qbar" style="margin-top:10px"><i id="goalBarFill" style="width:0%"></i></div>
         </div>
 
+        <button type="button" class="bcs-shortcut" id="bcsShortcut" data-goto="bcs">
+          <span><b>BCS Extreme — চাকরির প্রস্তুতি</b>
+          <small>১,০০,০০০+ BCS প্রশ্ন · 2,000 যাচাইকৃত · মিনি মডেল টেস্ট</small></span>
+          <span class="bcs-go">শুরু করো →</span>
+        </button>
+
         <div class="card" id="resumeCard" hidden style="margin-bottom:16px;padding:16px 18px">
-          <p class="founder-role">যেখানে থেমেছিলেন</p>
+          <p class="founder-role">পড়া চালিয়ে যাও — Continue Reading</p>
           <p style="font-weight:700;margin-top:4px" id="resumeText"></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
             <button type="button" class="btn primary" id="btnResume" style="padding:8px 16px;min-height:2.5rem">আবার শুরু করো</button>
@@ -1117,6 +1123,7 @@
           </div>
         </div>
 
+        <h3 class="gs-head" id="libBooksHead" hidden>বই <span class="gs-count" id="libBooksCount"></span></h3>
         <div class="grid lib-grid" id="libGrid" style="margin-top:16px"></div>
         <button type="button" class="btn primary" id="libMoreBtn" style="margin-top:16px;width:100%" hidden>আরও বই দেখো — Show more</button>
         <!-- Search order: matching books first (grid above), chapter/note hits after. -->
@@ -1149,7 +1156,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v31.4 · A Kinalo company</p>
+          <p class="muted small">Version v31.5 · A Kinalo company</p>
           <p>Librix is developed by <strong>Kinalo</strong>, its mother company. Future apps will also be published under Kinalo.</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
@@ -1359,7 +1366,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="contact/">Kinalo যোগাযোগ ফর্ম</a> · <a href="about/">About</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করো</button>
-        <p class="footer-ver">Librix <strong>v31.4</strong> · Developed by <strong>Kinalo</strong></p>
+        <p class="footer-ver">Librix <strong>v31.5</strong> · Developed by <strong>Kinalo</strong></p>
         <p class="footer-copy">© 2026 Kinalo. Librix is a Kinalo company. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -1783,7 +1790,7 @@
 
       /* ---- Roadmap step 3: themes, typography, soft cards ---- */
       :root, :root[data-theme="light"]{
-        --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#EEF2F7; --ink:#1E293B; --muted:#5B6B84;
+        --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#EEF2F7; --ink:#0F172A; --muted:#5B6B84;
         --line:#E2E8F0; --brand:#2563EB; --brand-strong:#1E3A8A; --brand-soft:#E3EBFD;
         --brand-solid:#2563EB; --brand-solid-hover:#1E3A8A; --on-brand:#FFFFFF;
         --accent:#92400E; --accent-soft:#FDF0DC; --green:#047857; --green-soft:#D1FAE5;
@@ -1791,7 +1798,7 @@
         --shadow:0 4px 20px rgba(0,0,0,.05); --radius:16px; color-scheme:light;
       }
       :root[data-theme="dark"]{
-        --bg:#0F172A; --surface:#1E293B; --surface-2:#273449; --ink:#F1F5F9; --muted:#A8B6C8;
+        --bg:#0B1120; --surface:#1E293B; --surface-2:#273449; --ink:#F1F5F9; --muted:#A8B6C8;
         --line:#334155; --brand:#60A5FA; --brand-strong:#93C5FD; --brand-soft:#1E3A5F;
         --brand-solid:#2563EB; --brand-solid-hover:#1D4ED8; --on-brand:#FFFFFF;
         --accent:#F5A623; --accent-soft:#33270F; --green:#34D399; --green-soft:#0B2E25;
@@ -1799,7 +1806,7 @@
         --shadow:0 4px 20px rgba(0,0,0,.35); --radius:16px; color-scheme:dark;
       }
       :root[data-theme="sepia"]{
-        --bg:#FBF0D9; --surface:#FFF8E8; --surface-2:#F3E3C2; --ink:#5F4B32; --muted:#8A7355;
+        --bg:#F4ECD8; --surface:#FBF5E4; --surface-2:#EFE2C4; --ink:#3E2723; --muted:#8A7355;
         --line:#E4D2AC; --brand:#9A6B2F; --brand-strong:#7C5524; --brand-soft:#F1E0BC;
         --brand-solid:#8A5A2B; --brand-solid-hover:#74491F; --on-brand:#FFF8E8;
         --accent:#92400E; --accent-soft:#F6E3C0; --green:#047857; --green-soft:#E2EFD9;
@@ -2032,6 +2039,30 @@
         color:var(--ink); border-radius:12px; padding:10px 14px; margin-top:8px; cursor:pointer; }
       .gs-row small{ display:block; color:var(--muted); margin-top:2px; }
       .gs-kind{ font-size:.72rem; font-weight:800; letter-spacing:.06em; color:var(--brand); text-transform:uppercase; }
+
+      /* ---- UI polish v31.5: indigo/emerald, serif reading, home cards, grouped search ---- */
+      body{ font-family:"Inter","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif; }
+      .notes-panel .chapter, .notes-panel .prose, .prose{
+        font-family:"Noto Serif Bengali","Merriweather","Hind Siliguri",Georgia,serif; }
+      .notes-panel .chapter p, .notes-panel .chapter li{ line-height:1.85; }
+      .qbar > i{ background:var(--emerald,#10B981); }
+      .gs-filter.on{ background:#2563EB; border-color:#2563EB; color:#fff; }
+      .gs-head{ font-size:1.05rem; font-weight:800; margin:18px 0 8px; color:var(--ink); }
+      .gs-head .gs-count{ color:var(--muted); font-weight:600; font-size:.85rem; }
+      #resumeCard{ border:2px solid #2563EB; background:linear-gradient(135deg,var(--brand-soft),var(--surface) 70%); }
+      #resumeCard .founder-role{ color:#1E3A8A; font-weight:800; letter-spacing:.02em; }
+      :root[data-theme="dark"] #resumeCard .founder-role{ color:#93C5FD; }
+      :root[data-theme="sepia"] #resumeCard{ border-color:#9A6B2F; }
+      :root[data-theme="sepia"] #resumeCard .founder-role{ color:#7C5524; }
+      .bcs-shortcut{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer;
+        margin-bottom:16px; padding:16px 18px; border:none; border-radius:var(--radius); color:#fff;
+        background:linear-gradient(130deg,#1E3A8A 0%,#2563EB 60%,#0E7490 130%); box-shadow:var(--shadow);
+        font-family:inherit; }
+      .bcs-shortcut b{ display:block; font-size:1.05rem; line-height:1.35; }
+      .bcs-shortcut small{ display:block; opacity:.92; font-size:.86rem; line-height:1.45; margin-top:2px; }
+      .bcs-shortcut .bcs-go{ margin-left:auto; flex:none; font-weight:800; background:rgba(255,255,255,.18);
+        padding:8px 14px; border-radius:999px; }
+      .bcs-shortcut:focus-visible{ outline:3px solid #10B981; outline-offset:2px; }
 </style>
 
     
@@ -2428,7 +2459,7 @@
       var todayCount = act.todayDay === dayKey() ? (act.todayCount || 0) : 0;
       line.textContent = "দৈনিক স্ট্রিক: " + bnNumHome(currentStreak()) + " দিন";
       $("goalLine").textContent = todayCount >= DAILY_GOAL
-        ? "আজকের ছোট লক্ষ্য পূরণ হয়েছে — " + bnNumHome(todayCount) + "টি প্রশ্নের উত্তর দিয়েছেন।"
+        ? "আজকের ছোট লক্ষ্য পূরণ হয়েছে — " + bnNumHome(todayCount) + "টি প্রশ্নের উত্তর দিয়েছ।"
         : "আজকের ছোট লক্ষ্য: " + bnNumHome(DAILY_GOAL) + "টি প্রশ্ন · এখন পর্যন্ত " + bnNumHome(todayCount) + "টি";
       $("goalBarFill").style.width = Math.min(100, todayCount / DAILY_GOAL * 100) + "%";
     }
@@ -5978,6 +6009,7 @@ function librixCountUp(el, to, fmt){
       var search = $("libSearch"); if (search) search.value = "";
       libFoundCache = []; libShownCount = 0; libLastGroup = null;
       $("libGrid").innerHTML = "";
+      var bh0 = $("libBooksHead"); if (bh0) bh0.hidden = true;
       var gr = $("globalResults"); if (gr){ gr.hidden = true; gr.innerHTML = ""; }
       $("libEmpty").hidden = true;
       $("libMaterialsCard").hidden = true;
@@ -6326,6 +6358,10 @@ function librixCountUp(el, to, fmt){
          book pages forward until its card exists. */
       libShownCount = Math.min(LIB_PAGE, found.length);
       libLastGroup = null;
+      var bh = $("libBooksHead");
+      if (bh){ var searching = libMode === "search" && ($("libSearch").value || "").trim().length >= 2;
+        bh.hidden = !(searching && found.length && (typeof gsFilter === "undefined" || gsFilter === "all" || gsFilter === "books"));
+        if (!bh.hidden) $("libBooksCount").textContent = "(" + found.length + "টি)"; }
       $("libGrid").innerHTML = libSliceHTML(found.slice(0, libShownCount), uniName, false);
       $("libEmpty").hidden = found.length !== 0;
       libRendered = true;
@@ -7377,6 +7413,9 @@ function librixCountUp(el, to, fmt){
       var grid = $("libGrid"), more = $("libMoreBtn");
       var showBooks = gsFilter === "all" || gsFilter === "books";
       if (grid) grid.style.display = showBooks ? "" : "none";
+      var bh2 = $("libBooksHead");
+      if (bh2 && !showBooks) bh2.hidden = true;
+      else if (bh2 && showBooks && q.length >= 2 && libFoundCache.length) bh2.hidden = false;
       if (more && !showBooks) more.hidden = true;
       if (!q || q.length < 2 || gsFilter === "books"){ box.hidden = true; box.innerHTML = ""; return; }
       var toks = searchNorm(q).split(/\s+/).filter(Boolean);
@@ -7399,7 +7438,8 @@ function librixCountUp(el, to, fmt){
           });
       }
       var paint = function(chapterHtml){
-        box.innerHTML = html + chapterHtml;
+        var notesHtml = html ? '<h3 class="gs-head">আমার নোট ও হাইলাইট</h3>' + html : "";
+        box.innerHTML = chapterHtml + notesHtml;
         box.hidden = !(html || chapterHtml);
         var emp = $("libEmpty");
         if (emp){
@@ -7409,7 +7449,7 @@ function librixCountUp(el, to, fmt){
       };
       if (gsFilter === "notes"){ paint(""); return; }
       box.hidden = false;
-      box.innerHTML = html + '<p class="muted small" style="margin-top:8px">অধ্যায়ের শিরোনামে খোঁজা হচ্ছে…</p>';
+      box.innerHTML = '<p class="muted small" style="margin-top:8px">অধ্যায়ের শিরোনামে খোঁজা হচ্ছে…</p>';
       loadChapterIndex().then(function(index){
         if (($("libSearch").value || "").trim() !== q) return;
         if (!index){ paint(""); return; }
@@ -7427,7 +7467,7 @@ function librixCountUp(el, to, fmt){
           }
         });
         paint(rows.length
-          ? '<p class="muted small" style="margin-top:10px">অধ্যায়ের শিরোনামে পাওয়া গেছে (' + count + 'টি' + (count >= 30 ? "+, প্রথম 30টি" : "") + "):</p>" + rows.join("")
+          ? '<h3 class="gs-head">অধ্যায় <span class="gs-count">(' + count + 'টি' + (count >= 30 ? "+, প্রথম 30টি" : "") + ")</span></h3>" + rows.join("")
           : "");
       });
     }
