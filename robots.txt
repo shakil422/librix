@@ -1,5 +1,4 @@
 # Librix — free study app for Bangladeshi students
-# https://shakil422.github.io/librix/
 User-agent: *
 Allow: /
 Disallow: /librix/admin.html
