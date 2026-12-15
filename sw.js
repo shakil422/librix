@@ -1,9 +1,9 @@
-/* Librix service worker — v36.0 (audit 2026-12-15 point 9).
+/* Librix service worker — v36.1 (audit 2026-12-15 point 9).
    Versioned cache: bump CACHE_NAME with every release; old caches are
    deleted on activate and the new worker takes over immediately
    (skipWaiting + clients.claim), so students never stick on a stale
    version. The page reloads once on controllerchange (quiz-safe). */
-var CACHE_NAME = "librix-v36.0";
+var CACHE_NAME = "librix-v36.1";
 var SCOPE = self.registration.scope; /* root on live site, assets/ in fallback */
 var BASE = SCOPE.replace(/assets\/$/, ""); /* app root either way */
 var SHELL = [
