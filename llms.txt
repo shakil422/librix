@@ -1,0 +1,7 @@
+# Librix
+
+> Librix is a free study app for Bangladeshi students (SSC, HSC, Degree Pass, Honours, Masters), developed by Kinalo. It contains 2,000+ books with chapter-wise notes, MCQ question banks (including BCS practice), flashcards, and search by department and year.
+
+## Key pages
+- [Librix app](https://librix.pages.dev/): main study app
+- [Sitemap](https://librix.pages.dev/sitemap.xml): all book and department pages
