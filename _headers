@@ -6,6 +6,7 @@
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
   X-Frame-Options: SAMEORIGIN
   Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 # App shell + service worker: never cache, so a new version is picked
 # up immediately (audit 2026-12-15 point 9); SW handles offline.

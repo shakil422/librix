@@ -1172,7 +1172,7 @@
       <section class="view" id="view-about">
         <div class="card prose">
           <h2 style="font-size:1.35rem">About Librix</h2>
-          <p class="muted small">Version v56.1 · A Kinalo company</p>
+          <p class="muted small">Version v56.2 · A Kinalo company</p>
           <p>Librix is developed by <strong>Kinalo</strong>, its mother company. Future apps will also be published under Kinalo.</p>
           <p>Librix is a focused study companion built for students who want structure without distraction. It combines proven learning tools in one place: a university library with chapter-wise notes, a quiz arena that tests recall with instant feedback and explanations, a dedicated BCS preparation section with timed mini model tests, and a clean notes space for capturing key points while they are fresh.</p>
           <h3>What you can do here</h3>
@@ -1287,6 +1287,7 @@
                   <button type="button" class="btn primary" id="btnSyncPush">এখন আপলোড করো</button>
                   <button type="button" class="btn" id="btnSyncPull">ক্লাউড থেকে নামান</button>
                   <button type="button" class="btn" id="btnSyncLogout">লগআউট</button>
+                  <button type="button" class="btn" id="btnSyncDelete">ক্লাউডের ডেটা মুছুন</button>
                 </div>
               </div>
               <p class="muted small" id="syncStatus" style="margin-top:10px" role="status"></p>
@@ -1387,7 +1388,7 @@
         </nav>
         <p class="footer-contact">Contact: <a href="contact/">Kinalo যোগাযোগ ফর্ম</a> · <a href="about/">About</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a></p>
         <button type="button" class="footer-share" data-share="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>বন্ধুদের সঙ্গে Librix শেয়ার করো</button>
-        <p class="footer-ver">Librix <strong>v56.1</strong> · Developed by <strong>Kinalo</strong></p>
+        <p class="footer-ver">Librix <strong>v56.2</strong> · Developed by <strong>Kinalo</strong></p>
         <p class="footer-copy">© 2026 Kinalo. Librix is a Kinalo company. Original notes by Librix; reference books &amp; syllabi belong to their respective owners.</p>
       </footer>
     </main>
@@ -7418,6 +7419,29 @@ function librixCountUp(el, to, fmt){
         syncPush(true);
       });
       $("btnSyncPull").addEventListener("click", syncPull);
+      $("btnSyncDelete").addEventListener("click", function(){
+        if (!syncSession || !syncSession.access_token) return;
+        if (!window.confirm("ক্লাউডে সেভ করা তোমার নোট, প্রশ্ন ও স্কোর স্থায়ীভাবে মুছে যাবে। এই ডিভাইসের ডেটা থাকবে। চালিয়ে যাবেন?")) return;
+        syncStatus("ক্লাউডের ডেটা মোছা হচ্ছে…");
+        function attempt(){
+          return syncFetch("/rest/v1/user_data?user_id=eq." +
+            encodeURIComponent(syncSession.userId), { method: "DELETE",
+              headers: { Prefer: "return=minimal" } });
+        }
+        attempt().then(function(r){
+          if (r.status === 401) return syncRefresh().then(function(ok){ return ok ? attempt() : r; });
+          return r;
+        }).then(function(r){
+          if (r && r.ok){
+            syncSession.syncOn = false; syncSaveSession(); syncRender();
+            syncStatus("ক্লাউডের ডেটা মোছা হয়েছে ✓ Cloud sync বন্ধ করা হয়েছে, এই ডিভাইসের ডেটা অপরিবর্তিত।");
+          } else {
+            syncStatus("ক্লাউডের ডেটা মোছা যায়নি — কিছুক্ষণ পর আবার চেষ্টা করো।");
+          }
+        }).catch(function(){
+          syncStatus("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — ক্লাউডের ডেটা মোছা হয়নি।");
+        });
+      });
       $("btnSyncLogout").addEventListener("click", function(){
         syncFetch("/auth/v1/logout", { method: "POST" }).catch(function(){});
         syncSession = null; syncSaveSession(); syncRender();
